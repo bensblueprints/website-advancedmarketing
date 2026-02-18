@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1397025095456457');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1397025095456457&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumiere Aesthetics | Luxury Skincare Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blush: #f5e6e0;
+            --blush-dark: #e8d5cd;
+            --rose: #c9a396;
+            --rose-dark: #a67c6d;
+            --cream: #fdfbf9;
+            --sage: #a8b5a0;
+            --charcoal: #2d2d2d;
+            --charcoal-light: #4a4a4a;
+            --white: #ffffff;
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background: var(--cream); color: var(--charcoal); font-weight: 400; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.25rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(253, 251, 249, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(201, 163, 150, 0.15);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-mark {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-mark img {
+            width: 20px;
+            height: 20px;
+            filter: brightness(0) invert(1);
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            color: var(--charcoal);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--charcoal-light);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--rose); }
+
+        .nav-cta {
+            background: var(--rose);
+            color: var(--white);
+            padding: 0.875rem 1.75rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--rose-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .hero-content {
+            padding: 10rem 5% 5rem 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--cream);
+        }
+
+        .hero-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 3.75rem;
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--rose);
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            line-height: 1.9;
+            color: var(--charcoal-light);
+            max-width: 420px;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--rose);
+            color: var(--white);
+            padding: 1.125rem 2rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--rose-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 163, 150, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--charcoal);
+            padding: 1.125rem 2rem;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: 1px solid var(--blush-dark);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--rose);
+            color: var(--rose);
+        }
+
+        .hero-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+        }
+
+        .hero-img {
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-img-1 { background-image: url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80&auto=format&fit=crop'); }
+        .hero-img-2 { background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80&auto=format&fit=crop'); }
+        .hero-img-3 { background-image: url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80&auto=format&fit=crop'); }
+        .hero-img-4 { background-image: url('https://images.unsplash.com/photo-1552693673-1bf958298935?w=600&q=80&auto=format&fit=crop'); }
+
+        /* Services */
+        .services {
+            padding: 7rem 5%;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.75rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            position: relative;
+            height: 420px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .service-card-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s ease;
+        }
+
+        .service-card:hover .service-card-bg {
+            transform: scale(1.08);
+        }
+
+        .service-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(45, 45, 45, 0.95) 0%, rgba(45, 45, 45, 0.2) 100%);
+            transition: background 0.4s;
+        }
+
+        .service-card:hover .service-card-overlay {
+            background: linear-gradient(to top, rgba(201, 163, 150, 0.95) 0%, rgba(45, 45, 45, 0.3) 100%);
+        }
+
+        .service-card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            color: var(--white);
+        }
+
+        .service-card-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            transition: background 0.4s;
+        }
+
+        .service-card:hover .service-card-icon {
+            background: var(--white);
+        }
+
+        .service-card-icon img {
+            width: 22px;
+            height: 22px;
+            filter: brightness(0) invert(1);
+            transition: filter 0.4s;
+        }
+
+        .service-card:hover .service-card-icon img {
+            filter: brightness(0);
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            font-size: 0.85rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 1rem;
+        }
+
+        .service-price {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--white);
+            opacity: 0.9;
+        }
+
+        /* Team */
+        .team {
+            padding: 7rem 5%;
+            background: var(--blush);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .team-card {
+            text-align: center;
+        }
+
+        .team-photo {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background-size: cover;
+            background-position: center top;
+            margin-bottom: 1.5rem;
+            border-radius: 200px 200px 0 0;
+        }
+
+        .team-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .team-card .role {
+            font-size: 0.75rem;
+            color: var(--rose);
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* Gallery */
+        .gallery {
+            padding: 7rem 5%;
+            background: var(--white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 4rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(201, 163, 150, 0.4);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* About */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+        }
+
+        .about-img {
+            background-size: cover;
+            background-position: center;
+        }
+
+        .about-img-1 { background-image: url('https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=500&q=80&auto=format&fit=crop'); }
+        .about-img-2 { background-image: url('https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=500&q=80&auto=format&fit=crop'); }
+        .about-img-3 { background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80&auto=format&fit=crop'); }
+        .about-img-4 { background-image: url('https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=500&q=80&auto=format&fit=crop'); }
+
+        .about-content {
+            background: var(--sage);
+            padding: 5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: var(--white);
+        }
+
+        .about-content .section-label {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .about-content h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .about-content p {
+            line-height: 1.9;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .feature-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-icon img {
+            width: 16px;
+            height: 16px;
+            filter: brightness(0) invert(1);
+        }
+
+        .feature-list span {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 7rem 5%;
+            background: var(--cream);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .testimonial-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            margin: 0 auto 1.5rem;
+            border: 3px solid var(--blush);
+        }
+
+        .testimonial-quote {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-style: italic;
+            line-height: 1.7;
+            color: var(--charcoal-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-role {
+            font-size: 0.75rem;
+            color: var(--rose);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* Contact */
+        .contact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .contact-image {
+            background: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1000&q=80&auto=format&fit=crop') center/cover;
+            position: relative;
+        }
+
+        .contact-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(201, 163, 150, 0.3);
+        }
+
+        .contact-content {
+            background: var(--charcoal);
+            padding: 5rem;
+            color: var(--white);
+        }
+
+        .contact-content .section-label {
+            color: var(--rose);
+        }
+
+        .contact-content h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-content > p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .contact-details {
+            list-style: none;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-details li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .contact-details .icon {
+            width: 40px;
+            height: 40px;
+            background: var(--rose);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-details .icon img {
+            width: 18px;
+            height: 18px;
+            filter: brightness(0) invert(1);
+        }
+
+        .contact-details .text .label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-details .text .value {
+            font-size: 0.95rem;
+        }
+
+        .contact-form {
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--rose);
+        }
+
+        .form-group select option {
+            background: var(--charcoal);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            padding: 4rem 5%;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--white);
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-logo .logo-mark {
+            width: 36px;
+            height: 36px;
+        }
+
+        .footer-logo span {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--rose); }
+
+        .footer-copyright {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero-images { display: none; }
+            .hero-content { padding: 8rem 5% 5rem; }
+            .hero h1 { font-size: 2.75rem; }
+
+            .services-grid { grid-template-columns: 1fr; }
+            .service-card { height: 350px; }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .about { grid-template-columns: 1fr; }
+            .about-images { display: none; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .contact { grid-template-columns: 1fr; }
+            .contact-image { display: none; }
+
+            nav { padding: 1rem 5%; }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.25rem; }
+            .services, .team, .gallery, .testimonials { padding: 4rem 5%; }
+            .about-content, .contact-content { padding: 3rem 5%; }
+            .section-title { font-size: 2rem; }
+            .feature-list { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+
+            footer { padding: 3rem 5%; }
+            .footer-content { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content > * {
+            animation: fadeUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+        .hero-content > *:nth-child(2) { animation-delay: 0.2s; }
+        .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+        .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <div class="logo-mark">
+                <img src="https://api.iconify.design/lucide:sparkles.svg" alt="">
+            </div>
+            <span class="logo-text">Lumiere</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-cta">Book Now</button>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-label">Luxury Aesthetics Studio</div>
+            <h1>Where Beauty Meets <em>Artistry</em></h1>
+            <p class="hero-description">Experience transformative skincare and aesthetic treatments in our serene, luxurious sanctuary. Your journey to radiant confidence begins here.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary">Book Consultation</button>
+                <button class="btn-outline">View Services</button>
+            </div>
+        </div>
+        <div class="hero-images">
+            <div class="hero-img hero-img-1"></div>
+            <div class="hero-img hero-img-2"></div>
+            <div class="hero-img hero-img-3"></div>
+            <div class="hero-img hero-img-4"></div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-header">
+            <div class="section-label">Our Services</div>
+            <h2 class="section-title">Signature Treatments</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=600&q=80&auto=format&fit=crop')"></div>
+                <div class="service-card-overlay"></div>
+                <div class="service-card-content">
+                    <div class="service-card-icon">
+                        <img src="https://api.iconify.design/lucide:droplets.svg" alt="">
+                    </div>
+                    <h3>HydraFacial</h3>
+                    <p>Deep cleansing, exfoliation, and hydration for instantly glowing skin.</p>
+                    <div class="service-price">From $199</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=600&q=80&auto=format&fit=crop')"></div>
+                <div class="service-card-overlay"></div>
+                <div class="service-card-content">
+                    <div class="service-card-icon">
+                        <img src="https://api.iconify.design/lucide:gem.svg" alt="">
+                    </div>
+                    <h3>Microneedling</h3>
+                    <p>Stimulate collagen for smoother, more youthful-looking skin.</p>
+                    <div class="service-price">From $350</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80&auto=format&fit=crop')"></div>
+                <div class="service-card-overlay"></div>
+                <div class="service-card-content">
+                    <div class="service-card-icon">
+                        <img src="https://api.iconify.design/lucide:flower-2.svg" alt="">
+                    </div>
+                    <h3>Chemical Peels</h3>
+                    <p>Reveal fresh, renewed skin with customized peel treatments.</p>
+                    <div class="service-price">From $150</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1629196911514-e7e1a07e3a19?w=600&q=80&auto=format&fit=crop')"></div>
+                <div class="service-card-overlay"></div>
+                <div class="service-card-content">
+                    <div class="service-card-icon">
+                        <img src="https://api.iconify.design/lucide:sparkles.svg" alt="">
+                    </div>
+                    <h3>Botox & Fillers</h3>
+                    <p>Expert injections for subtle, natural-looking enhancement.</p>
+                    <div class="service-price">From $299</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&q=80&auto=format&fit=crop')"></div>
+                <div class="service-card-overlay"></div>
+                <div class="service-card-content">
+                    <div class="service-card-icon">
+                        <img src="https://api.iconify.design/lucide:sun.svg" alt="">
+                    </div>
+                    <h3>LED Light Therapy</h3>
+                    <p>Heal and rejuvenate with targeted light wavelengths.</p>
+                    <div class="service-price">From $99</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80&auto=format&fit=crop')"></div>
+                <div class="service-card-overlay"></div>
+                <div class="service-card-content">
+                    <div class="service-card-icon">
+                        <img src="https://api.iconify.design/lucide:heart.svg" alt="">
+                    </div>
+                    <h3>Luxury Facials</h3>
+                    <p>Indulgent, customized facial experiences for ultimate relaxation.</p>
+                    <div class="service-price">From $175</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team" id="team">
+        <div class="section-header">
+            <div class="section-label">Meet Our Experts</div>
+            <h2 class="section-title">Our Aestheticians</h2>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-photo" style="background-image: url('https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=500&q=80&auto=format&fit=crop')"></div>
+                <h4>Dr. Sarah Mitchell</h4>
+                <div class="role">Founder & Lead Aesthetician</div>
+            </div>
+            <div class="team-card">
+                <div class="team-photo" style="background-image: url('https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80&auto=format&fit=crop')"></div>
+                <h4>Emma Rodriguez</h4>
+                <div class="role">Senior Esthetician</div>
+            </div>
+            <div class="team-card">
+                <div class="team-photo" style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80&auto=format&fit=crop')"></div>
+                <h4>Jennifer Kim</h4>
+                <div class="role">Injection Specialist</div>
+            </div>
+            <div class="team-card">
+                <div class="team-photo" style="background-image: url('https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=500&q=80&auto=format&fit=crop')"></div>
+                <h4>Ashley Chen</h4>
+                <div class="role">Skincare Therapist</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <div class="section-header">
+            <div class="section-label">Our Space</div>
+            <h2 class="section-title">The Studio</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=400&q=80&auto=format&fit=crop')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400&q=80&auto=format&fit=crop')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=400&q=80&auto=format&fit=crop')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=400&q=80&auto=format&fit=crop')"></div>
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="about-images">
+            <div class="about-img about-img-1"></div>
+            <div class="about-img about-img-2"></div>
+            <div class="about-img about-img-3"></div>
+            <div class="about-img about-img-4"></div>
+        </div>
+        <div class="about-content">
+            <div class="section-label">The Lumiere Experience</div>
+            <h2>Beauty is Our Passion & Purpose</h2>
+            <p>At Lumiere, we believe in enhancing your natural beauty through personalized, results-driven treatments. Our team combines artistry with advanced techniques to help you look and feel your absolute best.</p>
+            <ul class="feature-list">
+                <li>
+                    <div class="feature-icon">
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                    </div>
+                    <span>Licensed Professionals</span>
+                </li>
+                <li>
+                    <div class="feature-icon">
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                    </div>
+                    <span>Premium Products</span>
+                </li>
+                <li>
+                    <div class="feature-icon">
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                    </div>
+                    <span>Personalized Care</span>
+                </li>
+                <li>
+                    <div class="feature-icon">
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                    </div>
+                    <span>Serene Environment</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="section-header">
+            <div class="section-label">Reviews</div>
+            <h2 class="section-title">Client Love</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-photo" style="background-image: url('https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&q=80&auto=format&fit=crop')"></div>
+                <p class="testimonial-quote">"Lumiere has completely transformed my skin. The personalized attention made all the difference."</p>
+                <div class="testimonial-name">Jessica Thompson</div>
+                <div class="testimonial-role">Client Since 2021</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-photo" style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80&auto=format&fit=crop')"></div>
+                <p class="testimonial-quote">"The best facial I've ever had. The studio is gorgeous and the team is incredibly skilled."</p>
+                <div class="testimonial-name">Amanda Collins</div>
+                <div class="testimonial-role">Client Since 2022</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-photo" style="background-image: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80&auto=format&fit=crop')"></div>
+                <p class="testimonial-quote">"I've never felt more confident. Dr. Mitchell's expertise with injectables is unmatched."</p>
+                <div class="testimonial-name">Rachel Kim</div>
+                <div class="testimonial-role">Client Since 2020</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="contact-image"></div>
+        <div class="contact-content">
+            <div class="section-label">Get in Touch</div>
+            <h2>Begin Your Journey</h2>
+            <p>Schedule your complimentary consultation and let us create a personalized treatment plan just for you.</p>
+
+            <ul class="contact-details">
+                <li>
+                    <div class="icon">
+                        <img src="https://api.iconify.design/lucide:map-pin.svg" alt="">
+                    </div>
+                    <div class="text">
+                        <div class="label">Location</div>
+                        <div class="value">456 Beauty Lane, Suite 100</div>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">
+                        <img src="https://api.iconify.design/lucide:phone.svg" alt="">
+                    </div>
+                    <div class="text">
+                        <div class="label">Phone</div>
+                        <div class="value">(555) 987-6543</div>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">
+                        <img src="https://api.iconify.design/lucide:clock.svg" alt="">
+                    </div>
+                    <div class="text">
+                        <div class="label">Hours</div>
+                        <div class="value">Tue - Sat: 10AM - 7PM</div>
+                    </div>
+                </li>
+            </ul>
+
+            <form class="contact-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" placeholder="Your first name">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" placeholder="Your last name">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Service Interest</label>
+                    <select>
+                        <option>Select a service...</option>
+                        <option>HydraFacial</option>
+                        <option>Microneedling</option>
+                        <option>Chemical Peels</option>
+                        <option>Botox & Fillers</option>
+                        <option>LED Light Therapy</option>
+                        <option>Luxury Facial</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Request Consultation</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo-mark">
+                    <img src="https://api.iconify.design/lucide:sparkles.svg" alt="">
+                </div>
+                <span>Lumiere</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+                <a href="#">Pinterest</a>
+            </div>
+            <div class="footer-copyright">© 2024 Lumiere Aesthetics. All rights reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

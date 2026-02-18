@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Accountant",
+    "campaignId": "120238806797870430",
+    "error": "Invalid parameter"
+  },
+  {
+    "name": "Aesthetician",
+    "campaignId": "120238806798110430",
+    "error": "Invalid parameter"
+  },
+  {
+    "name": "Auto Repair",
+    "campaignId": "120238806798630430",
+    "error": "Invalid parameter"
+  },
+  {
+    "name": "Chiropractor",
+    "campaignId": "120238806798730430",
+    "error": "Invalid parameter"
+  },
+  {
+    "name": "Dentist",
+    "campaignId": "120238806799040430",
+    "error": "Invalid parameter"
+  },
+  {
+    "name": "Doctor",
+    "campaignId": "120238806799480430",
+    "error": "Invalid parameter"
+  },
+  {
+    "name": "Financial Advisor",
+    "campaignId": "120238806799700430",
+    "error": "Invalid parameter"
+  },
+  {
+    "name": "HVAC",
+    "campaignId": "120238806799860430",
+    "error": "Invalid parameter"
+  },
+  {
+    "name": "Lawyer",
+    "campaignId": "120238806800190430",
+    "error": "Invalid parameter"
+  },
+  {
+    "name": "Personal Trainer",
+    "campaignId": "120238806800410430",
+    "error": "Invalid parameter"
+  },
+  {
+    "name": "Plumber",
+    "campaignId": "120238806800670430",
+    "error": "Invalid parameter"
+  },
+  {
+    "name": "Real Estate",
+    "campaignId": "120238806801250430",
+    "error": "Invalid parameter"
+  },
+  {
+    "name": "Restaurant",
+    "campaignId": "120238806801400430",
+    "error": "Invalid parameter"
+  },
+  {
+    "name": "Roofer",
+    "campaignId": "120238806801590430",
+    "error": "Invalid parameter"
+  },
+  {
+    "name": "Wedding Photographer",
+    "campaignId": "120238806801890430",
+    "error": "Invalid parameter"
+  }
+]

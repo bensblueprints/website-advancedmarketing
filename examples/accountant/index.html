@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1397025095456457');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1397025095456457&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precision CPA | Strategic Financial Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Fraunces:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --slate: #334155;
+            --slate-light: #64748b;
+            --emerald: #059669;
+            --emerald-light: #10b981;
+            --emerald-dark: #047857;
+            --white: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --font-display: 'Fraunces', Georgia, serif;
+            --font-body: 'IBM Plex Sans', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background: var(--white); color: var(--navy); }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.25rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-mark {
+            width: 40px;
+            height: 40px;
+            background: var(--emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-mark img {
+            width: 22px;
+            height: 22px;
+            filter: brightness(0) invert(1);
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--slate);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--emerald); }
+
+        .nav-cta {
+            background: var(--emerald);
+            color: var(--white);
+            padding: 0.875rem 1.75rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--emerald-dark);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            padding: 8rem 4rem 5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--gray-50);
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero-content h1 span { color: var(--emerald); }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--slate-light);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .hero-buttons { display: flex; gap: 1rem; }
+
+        .btn-primary {
+            background: var(--emerald);
+            color: var(--white);
+            padding: 1rem 2rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--emerald-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(5, 150, 105, 0.25);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--navy);
+            padding: 1rem 2rem;
+            font-weight: 600;
+            border: 2px solid var(--gray-100);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--emerald);
+            color: var(--emerald);
+        }
+
+        .hero-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .hero-img {
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 15px 40px rgba(15, 23, 42, 0.1);
+        }
+
+        .hero-img:nth-child(1) {
+            height: 280px;
+            background-image: url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=500&q=80&auto=format&fit=crop');
+        }
+
+        .hero-img:nth-child(2) {
+            height: 280px;
+            background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=500&q=80&auto=format&fit=crop');
+            transform: translateY(2rem);
+        }
+
+        .hero-img:nth-child(3) {
+            grid-column: 1 / -1;
+            height: 180px;
+            background-image: url('https://images.unsplash.com/photo-1664575602554-2087b04935a5?w=800&q=80&auto=format&fit=crop');
+        }
+
+        .stats {
+            padding: 4rem;
+            background: var(--white);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--emerald);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--slate-light);
+            margin-top: 0.5rem;
+        }
+
+        .about {
+            padding: 6rem 4rem;
+            background: var(--gray-50);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .about-content h2 span { color: var(--emerald); }
+
+        .about-content p {
+            color: var(--slate-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--white);
+        }
+
+        .about-feature img {
+            width: 20px;
+            height: 20px;
+            filter: brightness(0) saturate(100%) invert(42%) sepia(73%) saturate(435%) hue-rotate(114deg) brightness(95%) contrast(96%);
+        }
+
+        .about-feature span {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .about-img {
+            background-size: cover;
+            background-position: center;
+        }
+
+        .about-img:nth-child(1) {
+            height: 250px;
+            background-image: url('https://images.unsplash.com/photo-1556761175-4b46a572b786?w=500&q=80&auto=format&fit=crop');
+        }
+
+        .about-img:nth-child(2) {
+            height: 250px;
+            background-image: url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=500&q=80&auto=format&fit=crop');
+            transform: translateY(1.5rem);
+        }
+
+        .about-img-full {
+            grid-column: 1 / -1;
+            height: 160px;
+            background-image: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=800&q=80&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .services {
+            padding: 6rem 4rem;
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--emerald-light);
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 600;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--navy-light);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--emerald);
+            transform: translateY(-5px);
+        }
+
+        .service-image {
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-1-img { background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80&auto=format&fit=crop'); }
+        .service-2-img { background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=80&auto=format&fit=crop'); }
+        .service-3-img { background-image: url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&q=80&auto=format&fit=crop'); }
+        .service-4-img { background-image: url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&q=80&auto=format&fit=crop'); }
+
+        .service-content {
+            padding: 2rem;
+        }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            margin-top: -40px;
+        }
+
+        .service-icon img {
+            width: 26px;
+            height: 26px;
+            filter: brightness(0) invert(1);
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--slate-light);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .team {
+            padding: 6rem 4rem;
+            background: var(--white);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .team-card {
+            text-align: center;
+        }
+
+        .team-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background-size: cover;
+            background-position: center;
+            border: 4px solid var(--emerald-light);
+        }
+
+        .team-1-img { background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80&auto=format&fit=crop'); }
+        .team-2-img { background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80&auto=format&fit=crop'); }
+        .team-3-img { background-image: url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80&auto=format&fit=crop'); }
+
+        .team-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-card .role {
+            color: var(--emerald);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .team-card p {
+            color: var(--slate-light);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .testimonials {
+            padding: 6rem 4rem;
+            background: var(--gray-50);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .stars img {
+            width: 20px;
+            height: 20px;
+            filter: brightness(0) saturate(100%) invert(77%) sepia(68%) saturate(467%) hue-rotate(358deg) brightness(101%) contrast(97%);
+        }
+
+        .testimonial-card p {
+            color: var(--slate-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .author-1-img { background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80&auto=format&fit=crop'); }
+        .author-2-img { background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80&auto=format&fit=crop'); }
+        .author-3-img { background-image: url('https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&q=80&auto=format&fit=crop'); }
+
+        .author-info h4 { font-weight: 600; margin-bottom: 0.2rem; }
+        .author-info span { color: var(--slate-light); font-size: 0.85rem; }
+
+        .cta {
+            padding: 6rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            background: var(--emerald);
+            color: var(--white);
+        }
+
+        .cta-image {
+            height: 350px;
+            background-image: url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800&q=80&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .cta-content h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-content p {
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 450px;
+        }
+
+        .cta-btn {
+            background: var(--white);
+            color: var(--emerald-dark);
+            padding: 1.25rem 2.5rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cta-btn img {
+            width: 20px;
+            height: 20px;
+            filter: brightness(0) saturate(100%) invert(30%) sepia(86%) saturate(611%) hue-rotate(122deg) brightness(94%) contrast(96%);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            padding: 3rem 4rem;
+            background: var(--navy);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer .logo-mark {
+            background: var(--emerald);
+        }
+
+        .footer-links { display: flex; gap: 2rem; }
+        .footer-links a { color: var(--slate-light); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--emerald-light); }
+
+        @media (max-width: 1024px) {
+            .hero { grid-template-columns: 1fr; padding: 6rem 2rem 4rem; }
+            .hero-images { max-width: 500px; margin: 0 auto; }
+            .about-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .team-grid, .testimonials-grid { grid-template-columns: 1fr; }
+            .cta { grid-template-columns: 1fr; text-align: center; }
+            .cta-image { display: none; }
+            .cta-content p { margin-left: auto; margin-right: auto; }
+            nav { padding: 1rem 2rem; }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .services-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-images { grid-template-columns: 1fr; }
+            .hero-img:nth-child(2) { transform: none; }
+            .about-images { grid-template-columns: 1fr; }
+            .about-img:nth-child(2) { transform: none; }
+            .about-features { grid-template-columns: 1fr; }
+            footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <div class="logo-mark">
+                <img src="https://api.iconify.design/lucide:calculator.svg" alt="">
+            </div>
+            <div class="logo-text">Precision CPA</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+        </ul>
+        <button class="nav-cta">Free Consultation</button>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Financial Clarity for <span>Business Growth</span></h1>
+            <p>Strategic tax planning, bookkeeping, and advisory services that help small businesses and entrepreneurs maximize profits and minimize stress.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">
+                    Schedule Consultation
+                    <img src="https://api.iconify.design/lucide:arrow-right.svg" alt="" style="width: 18px; height: 18px; filter: brightness(0) invert(1);">
+                </a>
+                <a href="#services" class="btn-secondary">View Services</a>
+            </div>
+        </div>
+        <div class="hero-images">
+            <div class="hero-img"></div>
+            <div class="hero-img"></div>
+            <div class="hero-img"></div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">$2.4M</div>
+                <div class="stat-label">Average Tax Savings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Business Clients</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Client Retention</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-grid">
+            <div class="about-content">
+                <h2>Your Partner in <span>Financial Success</span></h2>
+                <p>For over 15 years, Precision CPA has been helping businesses navigate the complex world of finance. We combine deep expertise with personalized attention to deliver results that matter.</p>
+                <p>Our proactive approach means we don't just process numbers - we uncover opportunities, identify risks, and provide strategic guidance to help your business thrive.</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <img src="https://api.iconify.design/lucide:check-circle.svg" alt="">
+                        <span>Proactive Tax Planning</span>
+                    </div>
+                    <div class="about-feature">
+                        <img src="https://api.iconify.design/lucide:clock.svg" alt="">
+                        <span>Quick Response Time</span>
+                    </div>
+                    <div class="about-feature">
+                        <img src="https://api.iconify.design/lucide:shield-check.svg" alt="">
+                        <span>IRS Representation</span>
+                    </div>
+                    <div class="about-feature">
+                        <img src="https://api.iconify.design/lucide:users.svg" alt="">
+                        <span>Dedicated Team</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-images">
+                <div class="about-img"></div>
+                <div class="about-img"></div>
+                <div class="about-img-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-header">
+            <span class="section-tag">Our Services</span>
+            <h2 class="section-title">Comprehensive Financial Solutions</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-image service-1-img"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:bar-chart-3.svg" alt="">
+                    </div>
+                    <h3>Tax Planning</h3>
+                    <p>Strategic year-round planning to minimize your tax liability and maximize deductions.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image service-2-img"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:book-open.svg" alt="">
+                    </div>
+                    <h3>Bookkeeping</h3>
+                    <p>Accurate, timely financial records that give you clear insight into your business.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image service-3-img"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:briefcase.svg" alt="">
+                    </div>
+                    <h3>Business Advisory</h3>
+                    <p>Strategic guidance to help you make informed decisions and achieve your goals.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image service-4-img"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:trending-up.svg" alt="">
+                    </div>
+                    <h3>CFO Services</h3>
+                    <p>Fractional CFO support for growing businesses that need financial leadership.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team" id="team">
+        <div class="section-header">
+            <span class="section-tag" style="background: rgba(5, 150, 105, 0.1); color: var(--emerald);">Our Team</span>
+            <h2 class="section-title" style="color: var(--navy);">Expert Financial Professionals</h2>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-img team-1-img"></div>
+                <h3>Michael Anderson</h3>
+                <p class="role">Managing Partner, CPA</p>
+                <p>20+ years of experience specializing in tax strategy and business advisory for growing companies.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-img team-2-img"></div>
+                <h3>Sarah Mitchell</h3>
+                <p class="role">Senior Tax Manager</p>
+                <p>Expert in multi-state taxation and strategic planning for small to mid-size businesses.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-img team-3-img"></div>
+                <h3>David Chen</h3>
+                <p class="role">CFO Services Director</p>
+                <p>Specializing in fractional CFO services and financial forecasting for high-growth startups.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="reviews">
+        <div class="section-header">
+            <span class="section-tag" style="background: rgba(5, 150, 105, 0.1); color: var(--emerald);">Client Stories</span>
+            <h2 class="section-title" style="color: var(--navy);">What Our Clients Say</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                </div>
+                <p>"Precision CPA saved us over $150K in taxes last year through their proactive planning. They truly understand our business and anticipate our needs."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar author-1-img"></div>
+                    <div class="author-info">
+                        <h4>Thomas Richards</h4>
+                        <span>CEO, TechStart Inc.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                </div>
+                <p>"Finally, an accounting firm that feels like a true partner. They respond quickly, explain things clearly, and always go above and beyond."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar author-2-img"></div>
+                    <div class="author-info">
+                        <h4>Jennifer Lee</h4>
+                        <span>Owner, Lee Consulting</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                </div>
+                <p>"Their CFO services helped us secure our Series A funding. The financial insights and reporting they provided were invaluable to investors."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar author-3-img"></div>
+                    <div class="author-info">
+                        <h4>Robert Martinez</h4>
+                        <span>Founder, GrowthLabs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta" id="contact">
+        <div class="cta-image"></div>
+        <div class="cta-content">
+            <h2>Ready to Take Control of Your Finances?</h2>
+            <p>Schedule a free consultation to discuss your needs and discover how we can help your business thrive.</p>
+            <button class="cta-btn">
+                Book Free Consultation
+                <img src="https://api.iconify.design/lucide:calendar.svg" alt="">
+            </button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo">
+            <div class="logo-mark">
+                <img src="https://api.iconify.design/lucide:calculator.svg" alt="">
+            </div>
+            <div class="logo-text">Precision CPA</div>
+        </div>
+        <div class="footer-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Careers</a>
+        </div>
+        <div style="color: var(--slate-light); font-size: 0.85rem;">© 2024 Precision CPA</div>
+    </footer>
+</body>
+</html>

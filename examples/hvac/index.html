@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1397025095456457');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1397025095456457&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arctic Air HVAC | Heating & Cooling Experts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ice-blue: #e0f4ff;
+            --sky-blue: #0284c7;
+            --deep-blue: #0c4a6e;
+            --navy: #0f172a;
+            --orange: #f97316;
+            --orange-light: #fdba74;
+            --white: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-500: #64748b;
+            --gray-900: #0f172a;
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background: var(--white); color: var(--navy); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 20px rgba(12, 74, 110, 0.08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--sky-blue) 0%, var(--deep-blue) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon img {
+            width: 26px;
+            height: 26px;
+            filter: invert(1);
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--deep-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray-500);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--sky-blue); }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--sky-blue) 0%, var(--deep-blue) 100%);
+            color: var(--white);
+            padding: 0.875rem 1.75rem;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-cta img {
+            width: 18px;
+            height: 18px;
+            filter: invert(1);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(2, 132, 199, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 9rem 5rem 6rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            background: var(--gray-50);
+        }
+
+        .hero-content {
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--ice-blue);
+            color: var(--deep-blue);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-tag img {
+            width: 16px;
+            height: 16px;
+            filter: brightness(0) saturate(100%) invert(27%) sepia(74%) saturate(790%) hue-rotate(171deg) brightness(93%) contrast(95%);
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 3.75rem;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            color: var(--gray-900);
+        }
+
+        .hero h1 .cool { color: var(--sky-blue); }
+        .hero h1 .warm { color: var(--orange); }
+
+        .hero-description {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--gray-500);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--sky-blue) 0%, var(--deep-blue) 100%);
+            color: var(--white);
+            padding: 1.125rem 2rem;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary img {
+            width: 18px;
+            height: 18px;
+            filter: invert(1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--deep-blue);
+            padding: 1.125rem 2rem;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid var(--gray-100);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--sky-blue);
+            color: var(--sky-blue);
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .hero-feature-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .hero-feature-icon img {
+            width: 22px;
+            height: 22px;
+            filter: brightness(0) saturate(100%) invert(27%) sepia(74%) saturate(790%) hue-rotate(171deg) brightness(93%) contrast(95%);
+        }
+
+        .hero-feature span {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        /* Hero Images */
+        .hero-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .hero-img {
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+        }
+
+        .hero-img-1 {
+            height: 280px;
+            grid-column: span 2;
+            background-image: url('https://images.unsplash.com/photo-1631545806609-3c480cba2a6b?w=800&q=80&auto=format&fit=crop');
+        }
+
+        .hero-img-2 {
+            height: 200px;
+            background-image: url('https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&q=80&auto=format&fit=crop');
+        }
+
+        .hero-img-3 {
+            height: 200px;
+            background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80&auto=format&fit=crop');
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 5rem;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--ice-blue);
+            color: var(--deep-blue);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-tag img {
+            width: 16px;
+            height: 16px;
+            filter: brightness(0) saturate(100%) invert(27%) sepia(74%) saturate(790%) hue-rotate(171deg) brightness(93%) contrast(95%);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--gray-50);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 2px solid transparent;
+        }
+
+        .service-card:hover {
+            background: var(--white);
+            border-color: var(--sky-blue);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(12, 74, 110, 0.12);
+        }
+
+        .service-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-1-img { background-image: url('https://images.unsplash.com/photo-1631545806609-3c480cba2a6b?w=500&q=80&auto=format&fit=crop'); }
+        .service-2-img { background-image: url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=500&q=80&auto=format&fit=crop'); }
+        .service-3-img { background-image: url('https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&q=80&auto=format&fit=crop'); }
+        .service-4-img { background-image: url('https://images.unsplash.com/photo-1597168926885-f091982b3ef7?w=500&q=80&auto=format&fit=crop'); }
+        .service-5-img { background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80&auto=format&fit=crop'); }
+        .service-6-img { background-image: url('https://images.unsplash.com/photo-1613685703305-2f77bf9d3d95?w=500&q=80&auto=format&fit=crop'); }
+
+        .service-content {
+            padding: 1.5rem;
+        }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--sky-blue) 0%, var(--deep-blue) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            margin-top: -2.5rem;
+            position: relative;
+        }
+
+        .service-icon img {
+            width: 24px;
+            height: 24px;
+            filter: invert(1);
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--gray-900);
+        }
+
+        .service-card p {
+            color: var(--gray-500);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Why Choose Us */
+        .why-us {
+            padding: 6rem 5rem;
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--navy) 100%);
+            color: var(--white);
+        }
+
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .why-us-content h2 {
+            font-family: var(--font-display);
+            font-size: 2.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .why-us-content h2 span {
+            color: var(--sky-blue);
+        }
+
+        .why-us-content > p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+        }
+
+        .why-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .why-feature {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .why-feature-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(2, 132, 199, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .why-feature-icon img {
+            width: 22px;
+            height: 22px;
+            filter: brightness(0) saturate(100%) invert(72%) sepia(84%) saturate(4851%) hue-rotate(176deg) brightness(99%) contrast(93%);
+        }
+
+        .why-feature h4 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .why-feature p {
+            font-size: 0.85rem;
+            opacity: 0.75;
+        }
+
+        .why-us-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .why-img {
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+        }
+
+        .why-img-1 {
+            height: 220px;
+            grid-column: span 2;
+            background-image: url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=700&q=80&auto=format&fit=crop');
+        }
+
+        .why-img-2 {
+            height: 180px;
+            background-image: url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&q=80&auto=format&fit=crop');
+        }
+
+        .why-img-3 {
+            height: 180px;
+            background-image: url('https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&q=80&auto=format&fit=crop');
+        }
+
+        /* Stats */
+        .stats {
+            padding: 5rem;
+            background: var(--white);
+            display: flex;
+            justify-content: center;
+            gap: 8rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--sky-blue);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 5rem;
+            background: var(--gray-50);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .testimonial-rating {
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-rating img {
+            width: 18px;
+            height: 18px;
+            filter: brightness(0) saturate(100%) invert(60%) sepia(94%) saturate(1279%) hue-rotate(360deg) brightness(101%) contrast(96%);
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--gray-500);
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-photo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .author-1 { background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80&auto=format&fit=crop'); }
+        .author-2 { background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80&auto=format&fit=crop'); }
+        .author-3 { background-image: url('https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80&auto=format&fit=crop'); }
+
+        .author-info h5 {
+            font-size: 0.95rem;
+            color: var(--gray-900);
+            margin-bottom: 0.15rem;
+        }
+
+        .author-info p {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 6rem 5rem;
+            background: var(--sky-blue);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .cta-content h2 {
+            font-family: var(--font-display);
+            font-size: 2.75rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .cta-content p {
+            font-size: 1.15rem;
+            color: var(--white);
+            opacity: 0.95;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+        }
+
+        .cta-btn {
+            background: var(--white);
+            color: var(--deep-blue);
+            padding: 1.25rem 2.5rem;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cta-btn img {
+            width: 18px;
+            height: 18px;
+            filter: brightness(0) saturate(100%) invert(27%) sepia(74%) saturate(790%) hue-rotate(171deg) brightness(93%) contrast(95%);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .cta-image {
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1631545806609-3c480cba2a6b?w=800&q=80&auto=format&fit=crop') center/cover;
+            border-radius: 12px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 5rem;
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-500);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--sky-blue); }
+
+        .footer-copyright {
+            color: var(--gray-500);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero { grid-template-columns: 1fr; padding: 8rem 3rem 4rem; }
+            .hero-images { display: none; }
+            .why-us-grid { grid-template-columns: 1fr; }
+            .why-us-images { display: none; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .cta { grid-template-columns: 1fr; }
+            .cta-image { display: none; }
+        }
+
+        @media (max-width: 1024px) {
+            nav { padding: 1rem 2rem; }
+            .nav-links { display: none; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 7rem 1.5rem 3rem; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-features { flex-direction: column; gap: 1rem; }
+            .services, .why-us, .testimonials, .cta { padding: 4rem 1.5rem; }
+            .section-title { font-size: 2rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .why-features { grid-template-columns: 1fr; }
+            .stats { gap: 3rem; padding: 3rem 1.5rem; }
+            footer { padding: 3rem 1.5rem; }
+            .footer-content { flex-direction: column; gap: 2rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="https://api.iconify.design/lucide:snowflake.svg" alt="">
+            </div>
+            <div class="logo-text">Arctic Air</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-cta">
+            <img src="https://api.iconify.design/lucide:phone.svg" alt="">
+            Get Free Estimate
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">
+                <img src="https://api.iconify.design/lucide:thermometer.svg" alt="">
+                Heating & Cooling Experts
+            </div>
+            <h1>Stay <span class="cool">Cool</span> in Summer, <span class="warm">Warm</span> in Winter</h1>
+            <p class="hero-description">Professional heating and cooling services you can trust. From installation to repair, we keep your home comfortable all year round with energy-efficient solutions.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary">
+                    <img src="https://api.iconify.design/lucide:calendar.svg" alt="">
+                    Schedule Service
+                </button>
+                <button class="btn-secondary">View Plans</button>
+            </div>
+            <div class="hero-features">
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">
+                        <img src="https://api.iconify.design/lucide:clock.svg" alt="">
+                    </div>
+                    <span>24/7 Emergency</span>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">
+                        <img src="https://api.iconify.design/lucide:shield-check.svg" alt="">
+                    </div>
+                    <span>Licensed & Insured</span>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">
+                        <img src="https://api.iconify.design/lucide:leaf.svg" alt="">
+                    </div>
+                    <span>Energy Efficient</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-images">
+            <div class="hero-img hero-img-1"></div>
+            <div class="hero-img hero-img-2"></div>
+            <div class="hero-img hero-img-3"></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <span class="section-tag">
+                <img src="https://api.iconify.design/lucide:settings.svg" alt="">
+                Our Services
+            </span>
+            <h2 class="section-title">Complete HVAC Solutions</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-image service-1-img"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:wind.svg" alt="">
+                    </div>
+                    <h3>AC Installation</h3>
+                    <p>Expert installation of energy-efficient air conditioning systems tailored to your home's needs.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image service-2-img"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:wrench.svg" alt="">
+                    </div>
+                    <h3>System Repair</h3>
+                    <p>Fast, reliable repairs for all HVAC brands. We diagnose and fix issues the first time.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image service-3-img"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:clipboard-list.svg" alt="">
+                    </div>
+                    <h3>Maintenance Plans</h3>
+                    <p>Preventive maintenance to extend system life and maintain peak efficiency year-round.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image service-4-img"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:flame.svg" alt="">
+                    </div>
+                    <h3>Heating Systems</h3>
+                    <p>Furnace and heat pump installation, repair, and replacement services.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image service-5-img"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:fan.svg" alt="">
+                    </div>
+                    <h3>Air Quality</h3>
+                    <p>Indoor air quality solutions including filtration, purification, and humidity control.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image service-6-img"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:smartphone.svg" alt="">
+                    </div>
+                    <h3>Smart Thermostats</h3>
+                    <p>Installation and setup of smart thermostats for ultimate comfort and energy savings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us" id="about">
+        <div class="why-us-grid">
+            <div class="why-us-content">
+                <h2>Why Choose <span>Arctic Air?</span></h2>
+                <p>For over 20 years, we've been the trusted HVAC partner for homeowners across the region. Our commitment to quality workmanship and customer satisfaction sets us apart.</p>
+                <div class="why-features">
+                    <div class="why-feature">
+                        <div class="why-feature-icon">
+                            <img src="https://api.iconify.design/lucide:clock.svg" alt="">
+                        </div>
+                        <div>
+                            <h4>24/7 Emergency</h4>
+                            <p>Service when you need it</p>
+                        </div>
+                    </div>
+                    <div class="why-feature">
+                        <div class="why-feature-icon">
+                            <img src="https://api.iconify.design/lucide:award.svg" alt="">
+                        </div>
+                        <div>
+                            <h4>NATE Certified</h4>
+                            <p>Trained professionals</p>
+                        </div>
+                    </div>
+                    <div class="why-feature">
+                        <div class="why-feature-icon">
+                            <img src="https://api.iconify.design/lucide:dollar-sign.svg" alt="">
+                        </div>
+                        <div>
+                            <h4>Upfront Pricing</h4>
+                            <p>No hidden fees</p>
+                        </div>
+                    </div>
+                    <div class="why-feature">
+                        <div class="why-feature-icon">
+                            <img src="https://api.iconify.design/lucide:shield.svg" alt="">
+                        </div>
+                        <div>
+                            <h4>Satisfaction Guaranteed</h4>
+                            <p>100% money-back promise</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="why-us-images">
+                <div class="why-img why-img-1"></div>
+                <div class="why-img why-img-2"></div>
+                <div class="why-img why-img-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stat-item">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">12K+</div>
+            <div class="stat-label">Systems Installed</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">4.9</div>
+            <div class="stat-label">Star Rating</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">Same Day</div>
+            <div class="stat-label">Service Available</div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header">
+            <span class="section-tag">
+                <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                Reviews
+            </span>
+            <h2 class="section-title">What Customers Say</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-rating">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                </div>
+                <p class="testimonial-text">"Our AC died during a heat wave and Arctic Air came out the same day. They replaced the entire system and our house has never been more comfortable!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-photo author-1"></div>
+                    <div class="author-info">
+                        <h5>Robert Chen</h5>
+                        <p>Homeowner</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-rating">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                </div>
+                <p class="testimonial-text">"Professional, on-time, and the work was impeccable. They even cleaned up after themselves. This is how all contractors should operate!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-photo author-2"></div>
+                    <div class="author-info">
+                        <h5>Maria Garcia</h5>
+                        <p>Homeowner</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-rating">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                </div>
+                <p class="testimonial-text">"Been on their maintenance plan for 3 years. Our energy bills dropped 30% and we haven't had a single breakdown. Best investment ever!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-photo author-3"></div>
+                    <div class="author-info">
+                        <h5>Jennifer Smith</h5>
+                        <p>Homeowner</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contact">
+        <div class="cta-content">
+            <h2>Ready to Upgrade Your Comfort?</h2>
+            <p>Get a free estimate on new system installation or schedule a service call. Our certified technicians are ready to help you stay comfortable all year round.</p>
+            <button class="cta-btn">
+                <img src="https://api.iconify.design/lucide:calendar.svg" alt="">
+                Get Free Estimate
+            </button>
+        </div>
+        <div class="cta-image"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="https://api.iconify.design/lucide:snowflake.svg" alt="">
+                </div>
+                <div class="logo-text" style="color: var(--white);">Arctic Air</div>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Service Areas</a>
+                <a href="#">Careers</a>
+            </div>
+            <div class="footer-copyright">© 2024 Arctic Air HVAC. All rights reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

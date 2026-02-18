@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1397025095456457');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1397025095456457&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ironclad Auto | Trusted Auto Repair</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --charcoal: #141414;
+            --steel: #1f1f1f;
+            --gray: #3a3a3a;
+            --gray-light: #888;
+            --gray-lighter: #aaa;
+            --red: #e11d48;
+            --red-dark: #be123c;
+            --orange: #f97316;
+            --yellow: #fbbf24;
+            --white: #ffffff;
+            --font-display: 'Bebas Neue', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background: var(--black); color: var(--white); }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: skewX(-6deg);
+        }
+
+        .logo-icon img {
+            width: 24px;
+            height: 24px;
+            filter: brightness(0) invert(1);
+            transform: skewX(6deg);
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            letter-spacing: 0.05em;
+        }
+
+        .logo-text span { color: var(--red); }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray-lighter);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--red); }
+
+        .nav-cta {
+            background: var(--red);
+            color: var(--white);
+            padding: 1rem 2rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            transform: skewX(-6deg);
+        }
+
+        .nav-cta span {
+            display: block;
+            transform: skewX(6deg);
+        }
+
+        .nav-cta:hover {
+            background: var(--red-dark);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+        }
+
+        .hero-content {
+            padding: 10rem 5% 5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--black);
+            position: relative;
+        }
+
+        .hero-content::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 100px;
+            background: linear-gradient(to right, var(--black), transparent);
+            z-index: 10;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--steel);
+            padding: 0.75rem 1.25rem;
+            margin-bottom: 2rem;
+            width: fit-content;
+        }
+
+        .hero-badge img {
+            width: 18px;
+            height: 18px;
+            filter: brightness(0) saturate(100%) invert(71%) sepia(98%) saturate(1548%) hue-rotate(343deg) brightness(101%) contrast(101%);
+        }
+
+        .hero-badge span {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--yellow);
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 5.5rem;
+            line-height: 0.95;
+            letter-spacing: 0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span { color: var(--red); }
+
+        .hero-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--gray-light);
+            margin-bottom: 2.5rem;
+            max-width: 480px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--red);
+            color: var(--white);
+            padding: 1.25rem 2.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            transform: skewX(-6deg);
+        }
+
+        .btn-primary span {
+            display: block;
+            transform: skewX(6deg);
+        }
+
+        .btn-primary:hover {
+            background: var(--red-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            padding: 1.25rem 2.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: 2px solid var(--gray);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .hero-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 3px;
+        }
+
+        .hero-img {
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.1), transparent);
+        }
+
+        .hero-img:nth-child(1) {
+            background-image: url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=800&q=80&auto=format&fit=crop');
+        }
+
+        .hero-img:nth-child(2) {
+            background-image: url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=800&q=80&auto=format&fit=crop');
+        }
+
+        .hero-img:nth-child(3) {
+            background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&auto=format&fit=crop');
+        }
+
+        .hero-img:nth-child(4) {
+            background-image: url('https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=800&q=80&auto=format&fit=crop');
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: var(--charcoal);
+            border-top: 3px solid var(--red);
+        }
+
+        .stat {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-right: 1px solid var(--gray);
+            transition: background 0.3s;
+        }
+
+        .stat:last-child { border-right: none; }
+
+        .stat:hover { background: var(--steel); }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 1rem;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: skewX(-6deg);
+        }
+
+        .stat-icon img {
+            width: 20px;
+            height: 20px;
+            filter: brightness(0) invert(1);
+            transform: skewX(6deg);
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--white);
+            letter-spacing: 0.02em;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray-light);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 0.5rem;
+        }
+
+        /* Services */
+        .services {
+            padding: 7rem 5%;
+            background: var(--black);
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--red);
+            margin-bottom: 1rem;
+        }
+
+        .section-tag::before {
+            content: '';
+            width: 30px;
+            height: 2px;
+            background: var(--red);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--charcoal);
+            overflow: hidden;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--red);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-1 { background-image: url('https://images.unsplash.com/photo-1596658951015-0f4a7f7a8c6f?w=500&q=80&auto=format&fit=crop'); }
+        .service-2 { background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80&auto=format&fit=crop'); }
+        .service-3 { background-image: url('https://images.unsplash.com/photo-1625758476104-f2ed6c81248f?w=500&q=80&auto=format&fit=crop'); }
+        .service-4 { background-image: url('https://images.unsplash.com/photo-1620230874645-0d85c6e8d3c7?w=500&q=80&auto=format&fit=crop'); }
+
+        .service-content {
+            padding: 1.75rem;
+        }
+
+        .service-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--steel);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: skewX(-6deg);
+            margin-bottom: 1rem;
+        }
+
+        .service-icon img {
+            width: 22px;
+            height: 22px;
+            filter: brightness(0) saturate(100%) invert(36%) sepia(83%) saturate(2637%) hue-rotate(330deg) brightness(96%) contrast(96%);
+            transform: skewX(6deg);
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-card p {
+            color: var(--gray-light);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* About / Why Us */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 700px;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 3px;
+        }
+
+        .about-img {
+            background-size: cover;
+            background-position: center;
+        }
+
+        .about-img:nth-child(1) {
+            background-image: url('https://images.unsplash.com/photo-1507136566006-cfc505b114fc?w=600&q=80&auto=format&fit=crop');
+        }
+
+        .about-img:nth-child(2) {
+            background-image: url('https://images.unsplash.com/photo-1616789916437-bbf724d10dfc?w=600&q=80&auto=format&fit=crop');
+        }
+
+        .about-img:nth-child(3) {
+            background-image: url('https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=600&q=80&auto=format&fit=crop');
+        }
+
+        .about-img:nth-child(4) {
+            background-image: url('https://images.unsplash.com/photo-1540932239986-30128078f3c5?w=600&q=80&auto=format&fit=crop');
+        }
+
+        .about-content {
+            background: var(--charcoal);
+            padding: 5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .about-content .section-title {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text {
+            color: var(--gray-light);
+            font-size: 1rem;
+            line-height: 1.9;
+            margin-bottom: 2.5rem;
+        }
+
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .features-list li:last-child { border-bottom: none; }
+
+        .feature-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: skewX(-6deg);
+            flex-shrink: 0;
+        }
+
+        .feature-icon img {
+            width: 18px;
+            height: 18px;
+            filter: brightness(0) invert(1);
+            transform: skewX(6deg);
+        }
+
+        .feature-text {
+            font-weight: 500;
+        }
+
+        /* Team */
+        .team {
+            padding: 7rem 5%;
+            background: var(--black);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .team-card {
+            background: var(--charcoal);
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .team-image {
+            height: 280px;
+            background-size: cover;
+            background-position: center top;
+            position: relative;
+        }
+
+        .team-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(to top, var(--charcoal), transparent);
+        }
+
+        .team-1 { background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80&auto=format&fit=crop'); }
+        .team-2 { background-image: url('https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&q=80&auto=format&fit=crop'); }
+        .team-3 { background-image: url('https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80&auto=format&fit=crop'); }
+        .team-4 { background-image: url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500&q=80&auto=format&fit=crop'); }
+
+        .team-info {
+            padding: 1.5rem;
+        }
+
+        .team-info h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        .team-info p {
+            color: var(--red);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 3px;
+        }
+
+        .gallery-img {
+            aspect-ratio: 1;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(225, 29, 72, 0);
+            transition: background 0.4s;
+        }
+
+        .gallery-img:hover::after {
+            background: rgba(225, 29, 72, 0.3);
+        }
+
+        .gallery-img:nth-child(1) { background-image: url('https://images.unsplash.com/photo-1625047509248-ec889cbff17f?w=400&q=80&auto=format&fit=crop'); }
+        .gallery-img:nth-child(2) { background-image: url('https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=400&q=80&auto=format&fit=crop'); }
+        .gallery-img:nth-child(3) { background-image: url('https://images.unsplash.com/photo-1606577924006-27d39b132ae2?w=400&q=80&auto=format&fit=crop'); }
+        .gallery-img:nth-child(4) { background-image: url('https://images.unsplash.com/photo-1621414050345-53db43f7e7ab?w=400&q=80&auto=format&fit=crop'); }
+        .gallery-img:nth-child(5) { background-image: url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&q=80&auto=format&fit=crop'); }
+        .gallery-img:nth-child(6) { background-image: url('https://images.unsplash.com/photo-1600705722738-d39380209f19?w=400&q=80&auto=format&fit=crop'); }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 7rem 5%;
+            background: var(--charcoal);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .testimonial-card {
+            background: var(--steel);
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--red);
+        }
+
+        .testimonial-quote {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--gray-lighter);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .t-avatar-1 { background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80&auto=format&fit=crop'); }
+        .t-avatar-2 { background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80&auto=format&fit=crop'); }
+        .t-avatar-3 { background-image: url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80&auto=format&fit=crop'); }
+
+        .testimonial-name {
+            font-weight: 600;
+        }
+
+        .testimonial-vehicle {
+            font-size: 0.8rem;
+            color: var(--gray-light);
+        }
+
+        /* CTA */
+        .cta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 500px;
+        }
+
+        .cta-content {
+            background: var(--red);
+            padding: 5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .cta-content h2 {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            letter-spacing: 0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .cta-content p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            opacity: 0.95;
+            margin-bottom: 2.5rem;
+            max-width: 450px;
+        }
+
+        .cta-btn {
+            background: var(--black);
+            color: var(--white);
+            padding: 1.5rem 3rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: fit-content;
+            transform: skewX(-6deg);
+        }
+
+        .cta-btn span {
+            display: block;
+            transform: skewX(6deg);
+        }
+
+        .cta-btn:hover {
+            transform: skewX(-6deg) translateY(-3px);
+        }
+
+        .cta-image {
+            background-image: url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=900&q=80&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 5%;
+            background: var(--black);
+            border-top: 1px solid var(--gray);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--red); }
+
+        .footer-copyright {
+            color: var(--gray-light);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .services-grid, .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonials-grid { grid-template-columns: 1fr 1fr; }
+            .gallery { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 1024px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero-images { min-height: 400px; }
+            .hero h1 { font-size: 4rem; }
+            .about { grid-template-columns: 1fr; }
+            .about-images { min-height: 400px; }
+            .cta { grid-template-columns: 1fr; }
+            .cta-image { min-height: 300px; }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .hero-content { padding: 8rem 5% 3rem; }
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+            .services-grid, .team-grid, .testimonials-grid { grid-template-columns: 1fr; }
+            .gallery { grid-template-columns: repeat(2, 1fr); }
+            .section-title { font-size: 2.5rem; }
+            .about-content { padding: 3rem; }
+            .cta-content { padding: 3rem; }
+            .cta-content h2 { font-size: 2.5rem; }
+            .footer-content { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="https://api.iconify.design/lucide:wrench.svg" alt="">
+            </div>
+            <div class="logo-text">IRON<span>CLAD</span></div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+        </ul>
+        <button class="nav-cta"><span>Get Quote</span></button>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <img src="https://api.iconify.design/lucide:award.svg" alt="">
+                <span>ASE Certified Technicians</span>
+            </div>
+            <h1>HONEST AUTO <span>REPAIR</span> YOU CAN TRUST</h1>
+            <p class="hero-text">From routine maintenance to complex repairs, our certified technicians deliver quality workmanship with transparent pricing. No surprises, just results.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary"><span>Schedule Service</span></button>
+                <button class="btn-outline">Call Now</button>
+            </div>
+        </div>
+        <div class="hero-images">
+            <div class="hero-img"></div>
+            <div class="hero-img"></div>
+            <div class="hero-img"></div>
+            <div class="hero-img"></div>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="stat">
+            <div class="stat-icon">
+                <img src="https://api.iconify.design/lucide:calendar.svg" alt="">
+            </div>
+            <div class="stat-number">30+</div>
+            <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">
+                <img src="https://api.iconify.design/lucide:car.svg" alt="">
+            </div>
+            <div class="stat-number">50K+</div>
+            <div class="stat-label">Cars Serviced</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">
+                <img src="https://api.iconify.design/lucide:star.svg" alt="">
+            </div>
+            <div class="stat-number">4.9</div>
+            <div class="stat-label">Star Rating</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">
+                <img src="https://api.iconify.design/lucide:shield-check.svg" alt="">
+            </div>
+            <div class="stat-number">12mo</div>
+            <div class="stat-label">Warranty</div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-header">
+            <div class="section-tag">Our Services</div>
+            <h2 class="section-title">WHAT WE FIX</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-image service-1"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:droplet.svg" alt="">
+                    </div>
+                    <h3>OIL CHANGES</h3>
+                    <p>Quick oil changes with premium synthetic options and multi-point inspection.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image service-2"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:circle-stop.svg" alt="">
+                    </div>
+                    <h3>BRAKE SERVICE</h3>
+                    <p>Complete brake inspection, pad replacement, rotor resurfacing, and repairs.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image service-3"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:cog.svg" alt="">
+                    </div>
+                    <h3>ENGINE REPAIR</h3>
+                    <p>Diagnostics and repair for all engine issues, from minor to major.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image service-4"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:zap.svg" alt="">
+                    </div>
+                    <h3>ELECTRICAL</h3>
+                    <p>Battery, alternator, starter, and complete electrical system diagnosis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-images">
+            <div class="about-img"></div>
+            <div class="about-img"></div>
+            <div class="about-img"></div>
+            <div class="about-img"></div>
+        </div>
+        <div class="about-content">
+            <div class="section-tag">Why Choose Us</div>
+            <h2 class="section-title">BUILT ON TRUST</h2>
+            <p class="about-text">For over three decades, Ironclad Auto has been the trusted name in automotive repair. Our ASE-certified technicians treat every vehicle like their own, providing honest assessments and quality repairs at fair prices.</p>
+            <ul class="features-list">
+                <li>
+                    <div class="feature-icon">
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                    </div>
+                    <span class="feature-text">ASE Certified Technicians</span>
+                </li>
+                <li>
+                    <div class="feature-icon">
+                        <img src="https://api.iconify.design/lucide:shield.svg" alt="">
+                    </div>
+                    <span class="feature-text">12-Month Parts & Labor Warranty</span>
+                </li>
+                <li>
+                    <div class="feature-icon">
+                        <img src="https://api.iconify.design/lucide:dollar-sign.svg" alt="">
+                    </div>
+                    <span class="feature-text">Transparent, Upfront Pricing</span>
+                </li>
+                <li>
+                    <div class="feature-icon">
+                        <img src="https://api.iconify.design/lucide:car.svg" alt="">
+                    </div>
+                    <span class="feature-text">All Makes & Models Welcome</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="team" id="team">
+        <div class="section-header">
+            <div class="section-tag">Our Team</div>
+            <h2 class="section-title">MEET THE CREW</h2>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-image team-1"></div>
+                <div class="team-info">
+                    <h3>MIKE REYNOLDS</h3>
+                    <p>Owner / Lead Tech</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-image team-2"></div>
+                <div class="team-info">
+                    <h3>CARLOS MARTINEZ</h3>
+                    <p>Engine Specialist</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-image team-3"></div>
+                <div class="team-info">
+                    <h3>SARAH JOHNSON</h3>
+                    <p>Service Advisor</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-image team-4"></div>
+                <div class="team-info">
+                    <h3>DAVID CHEN</h3>
+                    <p>Diagnostics Expert</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <div class="gallery-img"></div>
+        <div class="gallery-img"></div>
+        <div class="gallery-img"></div>
+        <div class="gallery-img"></div>
+        <div class="gallery-img"></div>
+        <div class="gallery-img"></div>
+    </section>
+
+    <section class="testimonials" id="reviews">
+        <div class="section-header">
+            <div class="section-tag">Testimonials</div>
+            <h2 class="section-title">WHAT CUSTOMERS SAY</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-quote">"Finally found a mechanic I can trust. They diagnosed an issue two other shops missed and saved me thousands. Honest folks doing honest work."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar t-avatar-1"></div>
+                    <div>
+                        <div class="testimonial-name">James Wilson</div>
+                        <div class="testimonial-vehicle">2019 Ford F-150</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote">"Best auto shop in town. They always explain everything before doing any work, never push unnecessary services, and their prices are fair."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar t-avatar-2"></div>
+                    <div>
+                        <div class="testimonial-name">Maria Garcia</div>
+                        <div class="testimonial-vehicle">2021 Honda Accord</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote">"Had my transmission rebuilt here. The work was flawless, the warranty gave me peace of mind, and my truck runs better than ever."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar t-avatar-3"></div>
+                    <div>
+                        <div class="testimonial-name">Robert Thompson</div>
+                        <div class="testimonial-vehicle">2017 Chevy Silverado</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="cta-content">
+            <h2>CAR TROUBLE?</h2>
+            <p>Don't wait until it gets worse. Schedule your appointment today and let our experts get you back on the road safely.</p>
+            <button class="cta-btn"><span>Schedule Now</span></button>
+        </div>
+        <div class="cta-image"></div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="https://api.iconify.design/lucide:wrench.svg" alt="">
+                </div>
+                <div class="logo-text">IRON<span>CLAD</span></div>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Careers</a>
+            </div>
+            <div class="footer-copyright">2024 Ironclad Auto. All rights reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

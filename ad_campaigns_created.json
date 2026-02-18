@@ -1,0 +1,77 @@
+[
+  {
+    "industry": "Accountant",
+    "campaignId": "120238804640270430",
+    "error": "(#100) Invalid keys \"lead_gen_form_id\" were found in param \"promoted_object\"."
+  },
+  {
+    "industry": "Aesthetician",
+    "campaignId": "120238804644030430",
+    "error": "(#100) Invalid keys \"lead_gen_form_id\" were found in param \"promoted_object\"."
+  },
+  {
+    "industry": "Auto Repair",
+    "campaignId": "120238804647590430",
+    "error": "(#100) Invalid keys \"lead_gen_form_id\" were found in param \"promoted_object\"."
+  },
+  {
+    "industry": "Chiropractor",
+    "campaignId": "120238804649480430",
+    "error": "(#100) Invalid keys \"lead_gen_form_id\" were found in param \"promoted_object\"."
+  },
+  {
+    "industry": "Dentist",
+    "campaignId": "120238804650010430",
+    "error": "(#100) Invalid keys \"lead_gen_form_id\" were found in param \"promoted_object\"."
+  },
+  {
+    "industry": "Doctor",
+    "campaignId": "120238804650730430",
+    "error": "(#100) Invalid keys \"lead_gen_form_id\" were found in param \"promoted_object\"."
+  },
+  {
+    "industry": "Financial Advisor",
+    "campaignId": "120238804651350430",
+    "error": "(#100) Invalid keys \"lead_gen_form_id\" were found in param \"promoted_object\"."
+  },
+  {
+    "industry": "HVAC",
+    "campaignId": "120238804652320430",
+    "error": "(#100) Invalid keys \"lead_gen_form_id\" were found in param \"promoted_object\"."
+  },
+  {
+    "industry": "Lawyer",
+    "campaignId": "120238804652570430",
+    "error": "(#100) Invalid keys \"lead_gen_form_id\" were found in param \"promoted_object\"."
+  },
+  {
+    "industry": "Personal Trainer",
+    "campaignId": "120238804653430430",
+    "error": "(#100) Invalid keys \"lead_gen_form_id\" were found in param \"promoted_object\"."
+  },
+  {
+    "industry": "Plumber",
+    "campaignId": "120238804654530430",
+    "error": "(#100) Invalid keys \"lead_gen_form_id\" were found in param \"promoted_object\"."
+  },
+  {
+    "industry": "Real Estate",
+    "campaignId": "120238804655250430",
+    "error": "(#100) Invalid keys \"lead_gen_form_id\" were found in param \"promoted_object\"."
+  },
+  {
+    "industry": "Restaurant",
+    "campaignId": "120238804655700430",
+    "error": "(#100) Invalid keys \"lead_gen_form_id\" were found in param \"promoted_object\"."
+  },
+  {
+    "industry": "Roofer",
+    "campaignId": "120238804656690430",
+    "error": "(#100) Invalid keys \"lead_gen_form_id\" were found in param \"promoted_object\"."
+  },
+  {
+    "industry": "Wedding Photographer",
+    "campaignId": "120238804657160430",
+    "error": "(#100) Invalid keys \"lead_gen_form_id\" were found in param \"promoted_object\"."
+  }
+]

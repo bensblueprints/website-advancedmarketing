@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1397025095456457');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1397025095456457&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Realty | Premium Properties & Homes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #080808;
+            --charcoal: #141414;
+            --gray-dark: #1f1f1f;
+            --gray: #757575;
+            --gold: #c9a050;
+            --gold-light: #d4b36a;
+            --white: #ffffff;
+            --cream: #f8f6f2;
+            --font-display: 'Libre Baskerville', Georgia, serif;
+            --font-body: 'Outfit', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background: var(--black); color: var(--white); }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.25rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(8, 8, 8, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(201, 160, 80, 0.15);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-mark {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-mark img {
+            width: 20px;
+            height: 20px;
+            filter: invert(67%) sepia(65%) saturate(399%) hue-rotate(10deg) brightness(92%) contrast(86%);
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+        }
+
+        .logo-text span { color: var(--gold); }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+
+        .nav-cta {
+            background: transparent;
+            color: var(--gold);
+            padding: 0.875rem 1.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 1px solid var(--gold);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .hero-content {
+            padding: 10rem 5% 5rem 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--charcoal);
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-label::before {
+            content: '';
+            width: 3rem;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            line-height: 1.85;
+            color: var(--gray);
+            max-width: 440px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--black);
+            padding: 1.125rem 2rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 160, 80, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1.125rem 2rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,0.25);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .hero-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+        }
+
+        .hero-img {
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(8, 8, 8, 0.2);
+        }
+
+        .hero-img-1 { background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80&auto=format&fit=crop'); }
+        .hero-img-2 { background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80&auto=format&fit=crop'); }
+        .hero-img-3 { background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80&auto=format&fit=crop'); }
+        .hero-img-4 { background-image: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80&auto=format&fit=crop'); }
+
+        /* Stats */
+        .stats-bar {
+            background: var(--gold);
+            padding: 3rem 5%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--black);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--black);
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 0.5rem;
+        }
+
+        /* Featured Properties */
+        .featured {
+            padding: 7rem 5%;
+            background: var(--black);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 400;
+        }
+
+        .view-all {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: gap 0.3s;
+        }
+
+        .view-all:hover { gap: 1.25rem; }
+
+        .view-all img {
+            width: 16px;
+            height: 16px;
+            filter: invert(67%) sepia(65%) saturate(399%) hue-rotate(10deg) brightness(92%) contrast(86%);
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .property-card {
+            background: var(--charcoal);
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .property-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .property-image {
+            height: 260px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 1.25rem;
+            left: 1.25rem;
+            background: var(--gold);
+            color: var(--black);
+            padding: 0.5rem 1rem;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .property-content {
+            padding: 1.75rem;
+        }
+
+        .property-location {
+            color: var(--gold);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .property-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .property-details {
+            display: flex;
+            gap: 1.25rem;
+            color: var(--gray);
+            font-size: 0.8rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--gray-dark);
+        }
+
+        .property-details span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .property-details img {
+            width: 14px;
+            height: 14px;
+            filter: brightness(0) invert(1);
+            opacity: 0.5;
+        }
+
+        .property-price {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+        }
+
+        /* Services */
+        .services {
+            padding: 7rem 5%;
+            background: var(--charcoal);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .service-card {
+            position: relative;
+            height: 320px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .service-card-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s ease;
+        }
+
+        .service-card:hover .service-card-bg {
+            transform: scale(1.08);
+        }
+
+        .service-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(8, 8, 8, 0.95) 0%, rgba(8, 8, 8, 0.4) 100%);
+            transition: background 0.4s;
+        }
+
+        .service-card:hover .service-card-overlay {
+            background: linear-gradient(to top, rgba(201, 160, 80, 0.9) 0%, rgba(8, 8, 8, 0.5) 100%);
+        }
+
+        .service-card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            color: var(--white);
+        }
+
+        .service-card-icon {
+            width: 48px;
+            height: 48px;
+            border: 1px solid rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            transition: all 0.4s;
+        }
+
+        .service-card:hover .service-card-icon {
+            border-color: var(--white);
+            background: var(--white);
+        }
+
+        .service-card-icon img {
+            width: 22px;
+            height: 22px;
+            filter: brightness(0) invert(1);
+            transition: filter 0.4s;
+        }
+
+        .service-card:hover .service-card-icon img {
+            filter: brightness(0);
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.6;
+        }
+
+        /* Team */
+        .team {
+            padding: 7rem 5%;
+            background: var(--black);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .team-card {
+            text-align: center;
+        }
+
+        .team-photo {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background-size: cover;
+            background-position: center top;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .team-photo::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(8, 8, 8, 0.4) 0%, transparent 50%);
+        }
+
+        .team-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 0.25rem;
+        }
+
+        .team-card .role {
+            font-size: 0.75rem;
+            color: var(--gold);
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* CTA */
+        .cta {
+            padding: 7rem 5%;
+            background: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&q=80&auto=format&fit=crop') center/cover;
+            position: relative;
+            text-align: center;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(8, 8, 8, 0.85);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta h2 {
+            font-family: var(--font-display);
+            font-size: 2.75rem;
+            font-weight: 400;
+            margin-bottom: 1.25rem;
+        }
+
+        .cta h2 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .cta p {
+            color: var(--gray);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            padding: 4rem 5%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--gray-dark);
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-logo .logo-mark {
+            width: 36px;
+            height: 36px;
+        }
+
+        .footer-logo span {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+        }
+
+        .footer-logo span em { color: var(--gold); font-style: normal; }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--gold); }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copyright {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gray-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            border-color: var(--gold);
+            background: var(--gold);
+        }
+
+        .footer-social a img {
+            width: 18px;
+            height: 18px;
+            filter: brightness(0) invert(1);
+            opacity: 0.6;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover img {
+            filter: brightness(0);
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero-images { display: none; }
+            .hero-content { padding: 8rem 5% 5rem; }
+            .hero h1 { font-size: 2.75rem; }
+
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+            .properties-grid { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+
+            nav { padding: 1rem 5%; }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.25rem; }
+            .stat-number { font-size: 2rem; }
+            .featured, .services, .team, .cta { padding: 4rem 5%; }
+            .section-title { font-size: 2rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .service-card { height: 260px; }
+
+            .section-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+
+            footer { padding: 3rem 5%; }
+            .footer-content, .footer-bottom { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content > * {
+            animation: fadeUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+        .hero-content > *:nth-child(2) { animation-delay: 0.2s; }
+        .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+        .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <div class="logo-mark">
+                <img src="https://api.iconify.design/lucide:home.svg" alt="">
+            </div>
+            <span class="logo-text">Luxe<span>.</span>Realty</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#properties">Properties</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-cta">Schedule Viewing</button>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-label">Luxury Real Estate</div>
+            <h1>Find Your <em>Dream</em> Home</h1>
+            <p class="hero-description">Discover exceptional properties in the most desirable locations. Our curated collection represents the finest in architectural excellence and refined living.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary">View Properties</button>
+                <button class="btn-secondary">Our Story</button>
+            </div>
+        </div>
+        <div class="hero-images">
+            <div class="hero-img hero-img-1"></div>
+            <div class="hero-img hero-img-2"></div>
+            <div class="hero-img hero-img-3"></div>
+            <div class="hero-img hero-img-4"></div>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="stat">
+            <div class="stat-number">$2.8B</div>
+            <div class="stat-label">Properties Sold</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">850+</div>
+            <div class="stat-label">Happy Clients</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">15</div>
+            <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Client Satisfaction</div>
+        </div>
+    </section>
+
+    <section class="featured" id="properties">
+        <div class="section-header">
+            <div>
+                <div class="section-label">Featured Listings</div>
+                <h2 class="section-title">Exceptional Properties</h2>
+            </div>
+            <a href="#" class="view-all">
+                View All Properties
+                <img src="https://api.iconify.design/lucide:arrow-right.svg" alt="">
+            </a>
+        </div>
+        <div class="properties-grid">
+            <div class="property-card">
+                <div class="property-image" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80&auto=format&fit=crop')">
+                    <span class="property-badge">Featured</span>
+                </div>
+                <div class="property-content">
+                    <div class="property-location">Beverly Hills, CA</div>
+                    <h3 class="property-title">Modern Hillside Estate</h3>
+                    <div class="property-details">
+                        <span><img src="https://api.iconify.design/lucide:bed.svg" alt=""> 5 Beds</span>
+                        <span><img src="https://api.iconify.design/lucide:bath.svg" alt=""> 6 Baths</span>
+                        <span><img src="https://api.iconify.design/lucide:square.svg" alt=""> 8,500 sqft</span>
+                    </div>
+                    <div class="property-price">$12,500,000</div>
+                </div>
+            </div>
+            <div class="property-card">
+                <div class="property-image" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80&auto=format&fit=crop')">
+                    <span class="property-badge">New</span>
+                </div>
+                <div class="property-content">
+                    <div class="property-location">Malibu, CA</div>
+                    <h3 class="property-title">Oceanfront Paradise</h3>
+                    <div class="property-details">
+                        <span><img src="https://api.iconify.design/lucide:bed.svg" alt=""> 4 Beds</span>
+                        <span><img src="https://api.iconify.design/lucide:bath.svg" alt=""> 5 Baths</span>
+                        <span><img src="https://api.iconify.design/lucide:square.svg" alt=""> 6,200 sqft</span>
+                    </div>
+                    <div class="property-price">$18,750,000</div>
+                </div>
+            </div>
+            <div class="property-card">
+                <div class="property-image" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80&auto=format&fit=crop')">
+                    <span class="property-badge">Exclusive</span>
+                </div>
+                <div class="property-content">
+                    <div class="property-location">Bel Air, CA</div>
+                    <h3 class="property-title">Contemporary Masterpiece</h3>
+                    <div class="property-details">
+                        <span><img src="https://api.iconify.design/lucide:bed.svg" alt=""> 7 Beds</span>
+                        <span><img src="https://api.iconify.design/lucide:bath.svg" alt=""> 9 Baths</span>
+                        <span><img src="https://api.iconify.design/lucide:square.svg" alt=""> 15,000 sqft</span>
+                    </div>
+                    <div class="property-price">$42,000,000</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-header" style="justify-content: center; text-align: center;">
+            <div>
+                <div class="section-label">What We Offer</div>
+                <h2 class="section-title">Our Services</h2>
+            </div>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="service-card-overlay"></div>
+                <div class="service-card-content">
+                    <div class="service-card-icon">
+                        <img src="https://api.iconify.design/lucide:home.svg" alt="">
+                    </div>
+                    <h3>Buying</h3>
+                    <p>Expert guidance through every step of purchasing your dream property.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="service-card-overlay"></div>
+                <div class="service-card-content">
+                    <div class="service-card-icon">
+                        <img src="https://api.iconify.design/lucide:dollar-sign.svg" alt="">
+                    </div>
+                    <h3>Selling</h3>
+                    <p>Strategic marketing to maximize your property's value and reach.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="service-card-overlay"></div>
+                <div class="service-card-content">
+                    <div class="service-card-icon">
+                        <img src="https://api.iconify.design/lucide:bar-chart-3.svg" alt="">
+                    </div>
+                    <h3>Valuations</h3>
+                    <p>Accurate market analysis and property valuations by experts.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1560449752-8b6f5b3b4a5d?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="service-card-overlay"></div>
+                <div class="service-card-content">
+                    <div class="service-card-icon">
+                        <img src="https://api.iconify.design/lucide:key.svg" alt="">
+                    </div>
+                    <h3>Management</h3>
+                    <p>Full-service property management for your investments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team" id="team">
+        <div class="section-header" style="justify-content: center; text-align: center;">
+            <div>
+                <div class="section-label">Meet Our Experts</div>
+                <h2 class="section-title">Our Team</h2>
+            </div>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-photo" style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80&auto=format&fit=crop')"></div>
+                <h4>James Harrison</h4>
+                <div class="role">Founder & CEO</div>
+            </div>
+            <div class="team-card">
+                <div class="team-photo" style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80&auto=format&fit=crop')"></div>
+                <h4>Victoria Chen</h4>
+                <div class="role">Lead Agent</div>
+            </div>
+            <div class="team-card">
+                <div class="team-photo" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80&auto=format&fit=crop')"></div>
+                <h4>Michael Torres</h4>
+                <div class="role">Senior Agent</div>
+            </div>
+            <div class="team-card">
+                <div class="team-photo" style="background-image: url('https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80&auto=format&fit=crop')"></div>
+                <h4>Sarah Mitchell</h4>
+                <div class="role">Property Specialist</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta" id="contact">
+        <div class="cta-content">
+            <h2>Ready to Find Your <em>Perfect</em> Home?</h2>
+            <p>Let our experienced team guide you to the property of your dreams. Schedule a private consultation today.</p>
+            <button class="btn-primary">Book Consultation</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo-mark">
+                    <img src="https://api.iconify.design/lucide:home.svg" alt="">
+                </div>
+                <span>Luxe<em>.</em>Realty</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Properties</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">© 2024 Luxe Realty. All rights reserved.</div>
+            <div class="footer-social">
+                <a href="#">
+                    <img src="https://api.iconify.design/lucide:instagram.svg" alt="">
+                </a>
+                <a href="#">
+                    <img src="https://api.iconify.design/lucide:facebook.svg" alt="">
+                </a>
+                <a href="#">
+                    <img src="https://api.iconify.design/lucide:linkedin.svg" alt="">
+                </a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

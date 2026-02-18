@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1397025095456457');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1397025095456457&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summit Roofing | Built to Last</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --charcoal: #151515;
+            --steel: #222222;
+            --concrete: #3a3a3a;
+            --silver: #888888;
+            --white: #f8f8f8;
+            --orange: #e85d04;
+            --orange-light: #f48c06;
+            --orange-dark: #d00000;
+            --font-display: 'Oswald', sans-serif;
+            --font-body: 'Source Sans 3', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background: var(--black); color: var(--white); }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+        }
+
+        .logo-icon img {
+            width: 20px;
+            height: 20px;
+            filter: brightness(0) invert(1);
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--silver);
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--orange); }
+
+        .nav-cta {
+            background: var(--orange);
+            color: var(--white);
+            padding: 0.875rem 1.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.8rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--orange-light);
+            transform: translateY(-2px);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .hero-content {
+            background: var(--charcoal);
+            padding: 10rem 5% 5rem 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-tag-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-tag-icon img {
+            width: 16px;
+            height: 16px;
+            filter: brightness(0) invert(1);
+        }
+
+        .hero-tag span {
+            color: var(--orange);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.75rem;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span { color: var(--orange); }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--silver);
+            max-width: 450px;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--orange);
+            color: var(--white);
+            padding: 1.125rem 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn-primary img {
+            width: 18px;
+            height: 18px;
+            filter: brightness(0) invert(1);
+        }
+
+        .btn-primary:hover {
+            background: var(--orange-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(232, 93, 4, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1.125rem 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border: 2px solid var(--concrete);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+        }
+
+        .hero-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+        }
+
+        .hero-img {
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 10, 10, 0.3);
+        }
+
+        .hero-img-1 { background-image: url('https://images.unsplash.com/photo-1632759145351-1d592919f522?w=600&q=80&auto=format&fit=crop'); }
+        .hero-img-2 { background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80&auto=format&fit=crop'); }
+        .hero-img-3 { background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format&fit=crop'); }
+        .hero-img-4 { background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80&auto=format&fit=crop'); }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--orange);
+            padding: 3rem 5%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.8);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 0.5rem;
+        }
+
+        /* Services */
+        .services {
+            padding: 7rem 5%;
+            background: var(--black);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .service-card-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s ease;
+        }
+
+        .service-card:hover .service-card-bg {
+            transform: scale(1.1);
+        }
+
+        .service-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.4) 100%);
+            transition: background 0.4s;
+        }
+
+        .service-card:hover .service-card-overlay {
+            background: linear-gradient(to top, rgba(232, 93, 4, 0.9) 0%, rgba(10, 10, 10, 0.6) 100%);
+        }
+
+        .service-card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            color: var(--white);
+        }
+
+        .service-card-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            transition: background 0.4s;
+        }
+
+        .service-card:hover .service-card-icon {
+            background: var(--white);
+        }
+
+        .service-card-icon img {
+            width: 24px;
+            height: 24px;
+            filter: brightness(0) invert(1);
+            transition: filter 0.4s;
+        }
+
+        .service-card:hover .service-card-icon img {
+            filter: brightness(0);
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.6;
+        }
+
+        /* Projects Gallery */
+        .projects {
+            padding: 7rem 5%;
+            background: var(--charcoal);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 4rem;
+        }
+
+        .project-card {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .project-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(232, 93, 4, 0.9) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+
+        .project-card:hover .project-card-overlay {
+            opacity: 1;
+        }
+
+        .project-card-overlay span {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Why Us */
+        .why-us {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .why-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+        }
+
+        .why-img {
+            background-size: cover;
+            background-position: center;
+        }
+
+        .why-img-1 { background-image: url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=500&q=80&auto=format&fit=crop'); }
+        .why-img-2 { background-image: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=500&q=80&auto=format&fit=crop'); }
+        .why-img-3 { background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=500&q=80&auto=format&fit=crop'); }
+        .why-img-4 { background-image: url('https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?w=500&q=80&auto=format&fit=crop'); }
+
+        .why-content {
+            background: var(--steel);
+            padding: 5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .why-content h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .why-content h2 span { color: var(--orange); }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--concrete);
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feature-icon img {
+            width: 20px;
+            height: 20px;
+            filter: brightness(0) invert(1);
+        }
+
+        .feature-text strong {
+            display: block;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .feature-text span {
+            color: var(--silver);
+            font-size: 0.9rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 7rem 5%;
+            background: var(--black);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .testimonial-card {
+            background: var(--charcoal);
+            padding: 2.5rem;
+            border-top: 3px solid var(--orange);
+        }
+
+        .testimonial-stars {
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-stars img {
+            width: 18px;
+            height: 18px;
+            filter: invert(67%) sepia(89%) saturate(1016%) hue-rotate(357deg) brightness(101%) contrast(97%);
+        }
+
+        .testimonial-quote {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--silver);
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-photo {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+        }
+
+        .testimonial-role {
+            font-size: 0.85rem;
+            color: var(--silver);
+        }
+
+        /* CTA */
+        .cta {
+            padding: 7rem 5%;
+            background: url('https://images.unsplash.com/photo-1632759145351-1d592919f522?w=1600&q=80&auto=format&fit=crop') center/cover;
+            position: relative;
+            text-align: center;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(232, 93, 4, 0.9);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta h2 {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-phone {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 2rem;
+            transition: opacity 0.3s;
+        }
+
+        .cta-phone:hover { opacity: 0.8; }
+
+        .cta .btn-primary {
+            background: var(--white);
+            color: var(--orange);
+        }
+
+        .cta .btn-primary:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            padding: 4rem 5%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--concrete);
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-logo .logo-icon {
+            width: 36px;
+            height: 36px;
+        }
+
+        .footer-logo span {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--silver);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--orange); }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copyright {
+            color: var(--silver);
+            font-size: 0.85rem;
+        }
+
+        .footer-certifications {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .certification-badge {
+            width: 60px;
+            height: 40px;
+            background: var(--steel);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .certification-badge img {
+            height: 24px;
+            filter: brightness(0) invert(1);
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero-images { display: none; }
+            .hero-content { padding: 8rem 5% 5rem; }
+            .hero h1 { font-size: 3rem; }
+
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+            .services-grid { grid-template-columns: 1fr; }
+            .service-card { height: 280px; }
+            .projects-grid { grid-template-columns: repeat(2, 1fr); }
+            .why-us { grid-template-columns: 1fr; }
+            .why-images { display: none; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+
+            nav { padding: 1rem 5%; }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .stat-number { font-size: 2.25rem; }
+            .services, .projects, .testimonials { padding: 4rem 5%; }
+            .why-content { padding: 3rem 5%; }
+            .section-title { font-size: 2.25rem; }
+            .cta h2 { font-size: 2.25rem; }
+
+            footer { padding: 3rem 5%; }
+            .footer-content, .footer-bottom { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content > * {
+            animation: fadeUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+        .hero-content > *:nth-child(2) { animation-delay: 0.2s; }
+        .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+        .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="https://api.iconify.design/lucide:home.svg" alt="">
+            </div>
+            <span class="logo-text">Summit Roofing</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Our Work</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-cta">Free Estimate</button>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">
+                <div class="hero-tag-icon">
+                    <img src="https://api.iconify.design/lucide:shield-check.svg" alt="">
+                </div>
+                <span>Licensed & Insured Since 1998</span>
+            </div>
+            <h1>Protect Your <span>Investment</span></h1>
+            <p class="hero-description">Commercial and residential roofing solutions built to withstand the elements. From repairs to complete replacements, we deliver quality that lasts decades.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary">
+                    Get Free Quote
+                    <img src="https://api.iconify.design/lucide:arrow-right.svg" alt="">
+                </button>
+                <button class="btn-secondary">View Our Work</button>
+            </div>
+        </div>
+        <div class="hero-images">
+            <div class="hero-img hero-img-1"></div>
+            <div class="hero-img hero-img-2"></div>
+            <div class="hero-img hero-img-3"></div>
+            <div class="hero-img hero-img-4"></div>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="stat">
+            <div class="stat-number">25+</div>
+            <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">3,500+</div>
+            <div class="stat-label">Roofs Completed</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Satisfaction Rate</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Emergency Service</div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-header">
+            <div class="section-label">What We Do</div>
+            <h2 class="section-title">Our Services</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80&auto=format&fit=crop')"></div>
+                <div class="service-card-overlay"></div>
+                <div class="service-card-content">
+                    <div class="service-card-icon">
+                        <img src="https://api.iconify.design/lucide:home.svg" alt="">
+                    </div>
+                    <h3>Residential Roofing</h3>
+                    <p>Complete solutions for homes. Asphalt shingles to premium metal roofing.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80&auto=format&fit=crop')"></div>
+                <div class="service-card-overlay"></div>
+                <div class="service-card-content">
+                    <div class="service-card-icon">
+                        <img src="https://api.iconify.design/lucide:building-2.svg" alt="">
+                    </div>
+                    <h3>Commercial Roofing</h3>
+                    <p>Industrial-grade systems. Flat roofs, TPO, EPDM installations.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80&auto=format&fit=crop')"></div>
+                <div class="service-card-overlay"></div>
+                <div class="service-card-content">
+                    <div class="service-card-icon">
+                        <img src="https://api.iconify.design/lucide:wrench.svg" alt="">
+                    </div>
+                    <h3>Roof Repairs</h3>
+                    <p>Fast, reliable repairs for leaks and storm damage. Same-day service.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format&fit=crop')"></div>
+                <div class="service-card-overlay"></div>
+                <div class="service-card-content">
+                    <div class="service-card-icon">
+                        <img src="https://api.iconify.design/lucide:search.svg" alt="">
+                    </div>
+                    <h3>Roof Inspections</h3>
+                    <p>Comprehensive inspections with detailed reports included.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1527482797697-8795b05a13fe?w=600&q=80&auto=format&fit=crop')"></div>
+                <div class="service-card-overlay"></div>
+                <div class="service-card-content">
+                    <div class="service-card-icon">
+                        <img src="https://api.iconify.design/lucide:cloud-rain.svg" alt="">
+                    </div>
+                    <h3>Storm Damage</h3>
+                    <p>Insurance claim assistance and rapid response for weather damage.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&q=80&auto=format&fit=crop')"></div>
+                <div class="service-card-overlay"></div>
+                <div class="service-card-content">
+                    <div class="service-card-icon">
+                        <img src="https://api.iconify.design/lucide:droplets.svg" alt="">
+                    </div>
+                    <h3>Gutter Systems</h3>
+                    <p>Seamless gutter installation. Protect your foundation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <div class="section-header">
+            <div class="section-label">Our Portfolio</div>
+            <h2 class="section-title">Recent Projects</h2>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=500&q=80&auto=format&fit=crop" alt="Project">
+                <div class="project-card-overlay">
+                    <span>Residential - Shingle</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500&q=80&auto=format&fit=crop" alt="Project">
+                <div class="project-card-overlay">
+                    <span>Residential - Metal</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500&q=80&auto=format&fit=crop" alt="Project">
+                <div class="project-card-overlay">
+                    <span>Commercial - Flat</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500&q=80&auto=format&fit=crop" alt="Project">
+                <div class="project-card-overlay">
+                    <span>Residential - Tile</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-us" id="about">
+        <div class="why-images">
+            <div class="why-img why-img-1"></div>
+            <div class="why-img why-img-2"></div>
+            <div class="why-img why-img-3"></div>
+            <div class="why-img why-img-4"></div>
+        </div>
+        <div class="why-content">
+            <h2>Why Homeowners <span>Trust Summit</span></h2>
+            <ul class="feature-list">
+                <li>
+                    <div class="feature-icon">
+                        <img src="https://api.iconify.design/lucide:award.svg" alt="">
+                    </div>
+                    <div class="feature-text">
+                        <strong>25-Year Workmanship Warranty</strong>
+                        <span>Comprehensive coverage on every project</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="feature-icon">
+                        <img src="https://api.iconify.design/lucide:shield.svg" alt="">
+                    </div>
+                    <div class="feature-text">
+                        <strong>Licensed, Bonded & Insured</strong>
+                        <span>Full protection for you and your property</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="feature-icon">
+                        <img src="https://api.iconify.design/lucide:dollar-sign.svg" alt="">
+                    </div>
+                    <div class="feature-text">
+                        <strong>Transparent Pricing</strong>
+                        <span>Detailed quotes with no hidden fees</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="feature-icon">
+                        <img src="https://api.iconify.design/lucide:badge-check.svg" alt="">
+                    </div>
+                    <div class="feature-text">
+                        <strong>GAF Master Elite Certified</strong>
+                        <span>Top 2% of roofing contractors nationwide</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="section-header">
+            <div class="section-label">Reviews</div>
+            <h2 class="section-title">What Our Clients Say</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                </div>
+                <p class="testimonial-quote">"Summit replaced our entire roof in just two days. Professional crew, no mess left behind, and the price was exactly what they quoted."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-photo" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80&auto=format&fit=crop')"></div>
+                    <div>
+                        <div class="testimonial-name">Mike Johnson</div>
+                        <div class="testimonial-role">Homeowner, Austin</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                </div>
+                <p class="testimonial-quote">"After the hail storm, Summit handled everything with my insurance company. Made a stressful situation completely painless."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-photo" style="background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80&auto=format&fit=crop')"></div>
+                    <div>
+                        <div class="testimonial-name">Sarah Williams</div>
+                        <div class="testimonial-role">Homeowner, Dallas</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                    <img src="https://api.iconify.design/lucide:star.svg" alt="">
+                </div>
+                <p class="testimonial-quote">"We've used Summit for three commercial properties now. Consistent quality and they always finish on schedule."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-photo" style="background-image: url('https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80&auto=format&fit=crop')"></div>
+                    <div>
+                        <div class="testimonial-name">David Chen</div>
+                        <div class="testimonial-role">Property Manager</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta" id="contact">
+        <div class="cta-content">
+            <h2>Ready to Get Started?</h2>
+            <p>Get a free, no-obligation estimate for your roofing project. Our experts are standing by to help.</p>
+            <a href="tel:+15551234567" class="cta-phone">(555) 123-4567</a>
+            <button class="btn-primary">Schedule Free Inspection</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo-icon">
+                    <img src="https://api.iconify.design/lucide:home.svg" alt="">
+                </div>
+                <span>Summit Roofing</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Careers</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">© 2024 Summit Roofing Co. All rights reserved.</div>
+            <div class="footer-certifications">
+                <div class="certification-badge">
+                    <img src="https://api.iconify.design/lucide:award.svg" alt="">
+                </div>
+                <div class="certification-badge">
+                    <img src="https://api.iconify.design/lucide:shield-check.svg" alt="">
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

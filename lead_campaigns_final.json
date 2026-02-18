@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Accountant",
+    "campaignId": "120238806797870430",
+    "slug": "accountant",
+    "age_min": 28,
+    "age_max": 60,
+    "error": "Error validating access token: Session has expired on Wednesday, 04-Feb-26 03:00:00 PST. The current time is Wednesday, 04-Feb-26 03:00:50 PST."
+  },
+  {
+    "name": "Aesthetician",
+    "campaignId": "120238806798110430",
+    "slug": "aesthetician",
+    "age_min": 25,
+    "age_max": 55,
+    "error": "Error validating access token: Session has expired on Wednesday, 04-Feb-26 03:00:00 PST. The current time is Wednesday, 04-Feb-26 03:00:50 PST."
+  },
+  {
+    "name": "Auto Repair",
+    "campaignId": "120238806798630430",
+    "slug": "auto-repair",
+    "age_min": 30,
+    "age_max": 60,
+    "error": "Error validating access token: Session has expired on Wednesday, 04-Feb-26 03:00:00 PST. The current time is Wednesday, 04-Feb-26 03:00:50 PST."
+  },
+  {
+    "name": "Chiropractor",
+    "campaignId": "120238806798730430",
+    "slug": "chiropractor",
+    "age_min": 28,
+    "age_max": 58,
+    "error": "Error validating access token: Session has expired on Wednesday, 04-Feb-26 03:00:00 PST. The current time is Wednesday, 04-Feb-26 03:00:50 PST."
+  },
+  {
+    "name": "Dentist",
+    "campaignId": "120238806799040430",
+    "slug": "dentist",
+    "age_min": 28,
+    "age_max": 60,
+    "error": "Error validating access token: Session has expired on Wednesday, 04-Feb-26 03:00:00 PST. The current time is Wednesday, 04-Feb-26 03:00:51 PST."
+  },
+  {
+    "name": "Doctor",
+    "campaignId": "120238806799480430",
+    "slug": "doctor",
+    "age_min": 30,
+    "age_max": 60,
+    "error": "Error validating access token: Session has expired on Wednesday, 04-Feb-26 03:00:00 PST. The current time is Wednesday, 04-Feb-26 03:00:51 PST."
+  },
+  {
+    "name": "Financial Advisor",
+    "campaignId": "120238806799700430",
+    "slug": "financial-advisor",
+    "age_min": 30,
+    "age_max": 60,
+    "error": "Error validating access token: Session has expired on Wednesday, 04-Feb-26 03:00:00 PST. The current time is Wednesday, 04-Feb-26 03:00:51 PST."
+  },
+  {
+    "name": "HVAC",
+    "campaignId": "120238806799860430",
+    "slug": "hvac",
+    "age_min": 28,
+    "age_max": 58,
+    "error": "Error validating access token: Session has expired on Wednesday, 04-Feb-26 03:00:00 PST. The current time is Wednesday, 04-Feb-26 03:00:51 PST."
+  },
+  {
+    "name": "Lawyer",
+    "campaignId": "120238806800190430",
+    "slug": "lawyer",
+    "age_min": 30,
+    "age_max": 60,
+    "error": "Error validating access token: Session has expired on Wednesday, 04-Feb-26 03:00:00 PST. The current time is Wednesday, 04-Feb-26 03:00:51 PST."
+  },
+  {
+    "name": "Personal Trainer",
+    "campaignId": "120238806800410430",
+    "slug": "personal-trainer",
+    "age_min": 24,
+    "age_max": 50,
+    "error": "Error validating access token: Session has expired on Wednesday, 04-Feb-26 03:00:00 PST. The current time is Wednesday, 04-Feb-26 03:00:52 PST."
+  },
+  {
+    "name": "Plumber",
+    "campaignId": "120238806800670430",
+    "slug": "plumber",
+    "age_min": 28,
+    "age_max": 58,
+    "error": "Error validating access token: Session has expired on Wednesday, 04-Feb-26 03:00:00 PST. The current time is Wednesday, 04-Feb-26 03:00:52 PST."
+  },
+  {
+    "name": "Real Estate",
+    "campaignId": "120238806801250430",
+    "slug": "real-estate",
+    "age_min": 26,
+    "age_max": 58,
+    "error": "Error validating access token: Session has expired on Wednesday, 04-Feb-26 03:00:00 PST. The current time is Wednesday, 04-Feb-26 03:00:52 PST."
+  },
+  {
+    "name": "Restaurant",
+    "campaignId": "120238806801400430",
+    "slug": "restaurant",
+    "age_min": 28,
+    "age_max": 58,
+    "error": "Error validating access token: Session has expired on Wednesday, 04-Feb-26 03:00:00 PST. The current time is Wednesday, 04-Feb-26 03:00:52 PST."
+  },
+  {
+    "name": "Roofer",
+    "campaignId": "120238806801590430",
+    "slug": "roofer",
+    "age_min": 28,
+    "age_max": 58,
+    "error": "Error validating access token: Session has expired on Wednesday, 04-Feb-26 03:00:00 PST. The current time is Wednesday, 04-Feb-26 03:00:53 PST."
+  },
+  {
+    "name": "Wedding Photographer",
+    "campaignId": "120238806801890430",
+    "slug": "wedding-photographer",
+    "age_min": 24,
+    "age_max": 50,
+    "error": "Error validating access token: Session has expired on Wednesday, 04-Feb-26 03:00:00 PST. The current time is Wednesday, 04-Feb-26 03:00:53 PST."
+  }
+]
