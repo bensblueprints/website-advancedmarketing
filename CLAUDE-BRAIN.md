@@ -130,6 +130,30 @@ Pushes to book a call with Ben Boyce.
   - advancedmarketing.co/.netlify/functions/elevenlabs-webhook
   - website.advancedmarketing.co/.netlify/functions/elevenlabs-webhook
 
+## Calendar Booking Integration (LIVE)
+- **Calendar ID:** p6LcssokpBTsKfh07bzu
+- **Schedule:** Mon-Fri 8:00 AM - 5:00 PM (Bangkok time, +07:00)
+- **Slot Duration:** 30 minutes
+- **Team Member (assigned):** ZHEyBHu6sgN8ruE5v7KU (Benjamin)
+- **ElevenLabs check_slots tool:** tool_8101khqx79f0fj6sx89hfa09t1ej
+- **ElevenLabs book_appointment tool:** tool_8701khqzsq9ke0ks09z0pp4xpceg
+- **AM Sales Agent ID:** agent_0901khqt9q1jfazs86en39aeb0nr
+
+### How Calendar Booking Works
+1. Voice agent collects caller's name, email, phone, business type, goals
+2. Agent calls check_slots tool → Netlify function → GHL free-slots API → returns available times
+3. Agent presents times to caller, caller picks one
+4. Agent calls book_appointment tool → Netlify function → GHL:
+   - Creates/upserts contact
+   - Books 30-min appointment on Benjamin's calendar
+   - Creates opportunity in pipeline (New Lead stage)
+5. Post-call webhook fires → appends full transcript to contact notes
+
+### Netlify Functions
+- `check-slots.js` — GET endpoint, queries GHL calendar for next 7 days of free slots
+- `book-appointment.js` — POST endpoint, creates contact + appointment + opportunity
+- `elevenlabs-webhook.js` — POST endpoint, creates contact + opportunity + appends transcript
+
 ## Workflow Rules (from Ben)
 - CREATE ClickUp tasks BEFORE starting work, mark complete when done
 - ALWAYS post to ClickUp progress channel (view ID: 7-90182459032-8)
