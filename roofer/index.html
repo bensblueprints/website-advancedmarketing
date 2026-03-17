@@ -1851,7 +1851,203 @@
             }
         }
 
-    </style>
+    
+        /* Floating Call Widget */
+        .floating-call-btn {
+            position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+            width: 64px; height: 64px; border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 20px rgba(99,102,241,0.4), 0 0 40px rgba(99,102,241,0.15);
+            transition: all 0.3s ease; animation: floatPulse 3s ease-in-out infinite;
+        }
+        .floating-call-btn:hover {
+            transform: scale(1.1); box-shadow: 0 6px 30px rgba(99,102,241,0.6), 0 0 60px rgba(99,102,241,0.25);
+        }
+        .floating-call-btn svg { width: 28px; height: 28px; fill: #fff; }
+        .floating-call-label {
+            position: fixed; bottom: 36px; right: 100px; z-index: 9999;
+            background: #1a1a2e; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
+            padding: 8px 14px; color: #fff; font-family: inherit;
+            font-size: 0.8rem; font-weight: 500; white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); pointer-events: none;
+            opacity: 0; transform: translateX(10px); transition: all 0.3s ease;
+        }
+        .floating-call-btn:hover + .floating-call-label,
+        .floating-call-label.show { opacity: 1; transform: translateX(0); }
+        .floating-call-label::after {
+            content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%);
+            border: 6px solid transparent; border-left-color: #1a1a2e;
+        }
+        @keyframes floatPulse {
+            0%, 100% { box-shadow: 0 4px 20px rgba(99,102,241,0.4), 0 0 40px rgba(99,102,241,0.15); }
+            50% { box-shadow: 0 4px 25px rgba(99,102,241,0.55), 0 0 50px rgba(99,102,241,0.25); }
+        }
+        @media (max-width: 768px) {
+            .floating-call-btn { width: 56px; height: 56px; bottom: 20px; right: 20px; }
+            .floating-call-btn svg { width: 24px; height: 24px; }
+            .floating-call-label { display: none; }
+        }
+    
+        /* Example site overlay */
+        .browser-frame {
+            position: relative;
+            cursor: pointer;
+        }
+        .browser-frame .view-overlay {
+            position: absolute;
+            inset: 0;
+            top: 35px;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 2;
+        }
+        .browser-frame:hover .view-overlay {
+            opacity: 1;
+        }
+        .view-overlay span {
+            background: var(--primary, #6366f1);
+            color: #fff;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Pricing Offer Banner */
+        .pricing-offer {
+            background: linear-gradient(135deg, #0f0a1e 0%, #1a1035 50%, #0f0a1e 100%);
+            border: 1px solid rgba(99,102,241,0.2);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .pricing-offer::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(99,102,241,0.1) 0%, transparent 70%);
+        }
+        .pricing-offer .offer-content { position: relative; z-index: 2; }
+        .pricing-offer .offer-label {
+            display: inline-block;
+            background: rgba(239,68,68,0.15);
+            color: #ef4444;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(239,68,68,0.3);
+        }
+        .pricing-offer .price-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        .pricing-offer .price-original {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #555;
+            text-decoration: line-through;
+            font-family: var(--font-display, inherit);
+        }
+        .pricing-offer .price-arrow {
+            font-size: 1.5rem;
+            color: #ef4444;
+        }
+        .pricing-offer .price-current {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #22c55e;
+            font-family: var(--font-display, inherit);
+            line-height: 1;
+        }
+        .pricing-offer .price-note {
+            color: #888;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+        .pricing-offer .countdown-label {
+            color: #ef4444;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .pricing-offer .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .pricing-offer .countdown-unit {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 0.6rem 0.8rem;
+            min-width: 60px;
+            text-align: center;
+        }
+        .pricing-offer .countdown-unit .num {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            display: block;
+            line-height: 1;
+        }
+        .pricing-offer .countdown-unit .label {
+            font-size: 0.55rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 0.2rem;
+            display: block;
+        }
+        .pricing-offer .offer-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(34,197,94,0.3);
+        }
+        .pricing-offer .offer-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(34,197,94,0.4);
+        }
+        .pricing-offer .savings {
+            margin-top: 0.75rem;
+            font-size: 0.8rem;
+            color: #22c55e;
+            font-weight: 600;
+        }
+</style>
 </head>
 <body>
     <nav>
@@ -1909,7 +2105,7 @@
                     </div>
                     <div class="hero-ctas">
                         <a href="#contact" class="btn btn-primary">Submit Development/Automation Request</a>
-                        <a href="#solution" class="btn btn-secondary">See Our Work</a>
+                        <a href="/examples/roofer/" target="_blank" class="btn btn-secondary">See Features</a>
                     </div>
                         <div class="voice-ctas">
                             <a href="javascript:void(0)" onclick="openVoiceChat('agent_7701khqc7xfreayvvwh5362g9kek', 'AI Receptionist Demo', 'Hear how an AI receptionist handles calls for your business')" class="btn-voice btn-voice-demo">
@@ -1925,14 +2121,15 @@
                         </div>
                 </div>
                 <div class="hero-visual">
-                    <div class="browser-frame">
+                    <a href="/examples/roofer/" class="browser-frame" target="_blank" style="text-decoration:none;color:inherit;display:block;">
+                        <div class="view-overlay"><span>View Example Website</span></div>
                         <div class="browser-bar">
                             <div class="browser-dot"></div>
                             <div class="browser-dot"></div>
                             <div class="browser-dot"></div>
                         </div>
-                        <img src="/screenshots/roofer.png" alt="Roofing contractor website example">
-                    </div>
+                        <img src="/screenshots/roofer.png" alt="roofer website example">
+                    </a>
                     <div class="floating-badge">
                         <div class="floating-badge-number">$12K</div>
                         <div class="floating-badge-text">Avg. Project</div>
@@ -2150,6 +2347,33 @@
         </div>
     </section>
 
+    
+    <!-- Pricing Offer -->
+    <section style="padding:2rem 0 4rem;">
+        <div class="container">
+            <div class="pricing-offer">
+                <div class="offer-content">
+                    <div class="offer-label">Limited Time Offer</div>
+                    <h2 style="font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:0.25rem;color:#fff;">Get Your Custom Website Built</h2>
+                    <div class="price-row">
+                        <span class="price-original">$4,997</span>
+                        <span class="price-arrow">&rarr;</span>
+                        <span class="price-current">$1,000</span>
+                    </div>
+                    <p class="price-note">If you book a call today</p>
+                    <div class="countdown-label">Offer expires in:</div>
+                    <div class="countdown" id="offerCountdown">
+                        <div class="countdown-unit"><span class="num" id="cdHours">00</span><span class="label">Hours</span></div>
+                        <div class="countdown-unit"><span class="num" id="cdMinutes">00</span><span class="label">Minutes</span></div>
+                        <div class="countdown-unit"><span class="num" id="cdSeconds">00</span><span class="label">Seconds</span></div>
+                    </div>
+                    <a href="#contact" class="offer-cta">Book Your Free Call Now &rarr;</a>
+                    <div class="savings">You save $3,997 &mdash; that's 80% off</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Contact Form Section -->
         <!-- Contact Form Section - GoHighLevel Embed -->
     <section class="contact-section" id="contact">
@@ -2321,6 +2545,19 @@
     })();
     </script>
 
+    
+    <!-- Floating Call Widget -->
+    <button class="floating-call-btn" onclick="openVoiceChat('agent_0901khqt9q1jfazs86en39aeb0nr', 'Talk to Our AI Assistant', 'Ask about our services, pricing, or book a strategy call')" aria-label="Talk to AI Assistant">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+    </button>
+    <div class="floating-call-label show">Talk to AI 24/7</div>
+    <script>
+    setTimeout(function() {
+        var label = document.querySelector('.floating-call-label');
+        if (label) label.classList.remove('show');
+    }, 5000);
+    </script>
+
     <!-- Voice Agent Modal -->
     <div class="voice-modal-overlay" id="voiceModal">
         <div class="voice-modal">
@@ -2356,6 +2593,36 @@
     });
     </script>
     <script src="https://elevenlabs.io/convai-widget/index.js" async></script>
+
+
+    <script>
+    (function() {
+        // Set deadline to midnight tonight (visitor's local time)
+        var now = new Date();
+        var deadline = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+        function updateCountdown() {
+            var remaining = deadline - new Date();
+            if (remaining <= 0) {
+                // Reset to next midnight
+                deadline = new Date();
+                deadline.setDate(deadline.getDate() + 1);
+                deadline.setHours(23, 59, 59, 0);
+                remaining = deadline - new Date();
+            }
+            var h = Math.floor(remaining / 3600000);
+            var m = Math.floor((remaining % 3600000) / 60000);
+            var s = Math.floor((remaining % 60000) / 1000);
+            var hEl = document.getElementById('cdHours');
+            var mEl = document.getElementById('cdMinutes');
+            var sEl = document.getElementById('cdSeconds');
+            if (hEl) hEl.textContent = h < 10 ? '0' + h : h;
+            if (mEl) mEl.textContent = m < 10 ? '0' + m : m;
+            if (sEl) sEl.textContent = s < 10 ? '0' + s : s;
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    })();
+    </script>
 
 </body>
 </html>
