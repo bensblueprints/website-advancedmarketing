@@ -53,6 +53,7 @@
             color: var(--text);
             line-height: 1.7;
             overflow-x: hidden;
+            padding-top: 40px;
         }
 
         .container {
@@ -1839,131 +1840,90 @@
             box-shadow: 0 4px 20px rgba(0,0,0,0.3);
         }
 
-        /* Pricing Offer Banner */
-        .pricing-offer {
-            background: linear-gradient(135deg, #0f0a1e 0%, #1a1035 50%, #0f0a1e 100%);
-            border: 1px solid rgba(99,102,241,0.2);
-            border-radius: 16px;
-            padding: 2.5rem 2rem;
-            text-align: center;
-            margin: 3rem 0;
-            position: relative;
-            overflow: hidden;
-        }
-        .pricing-offer::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(ellipse at center, rgba(99,102,241,0.1) 0%, transparent 70%);
-        }
-        .pricing-offer .offer-content { position: relative; z-index: 2; }
-        .pricing-offer .offer-label {
-            display: inline-block;
-            background: rgba(239,68,68,0.15);
-            color: #ef4444;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            margin-bottom: 1rem;
-            border: 1px solid rgba(239,68,68,0.3);
-        }
-        .pricing-offer .price-row {
+        /* Sticky Offer Bar */
+        .offer-bar {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            background: linear-gradient(90deg, #1a0a00, #2a1200, #1a0a00);
+            border-bottom: 1px solid rgba(232,93,4,0.3);
+            padding: 0.6rem 0;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 1.5rem;
-            margin: 1rem 0;
             flex-wrap: wrap;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
         }
-        .pricing-offer .price-original {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #555;
+        .offer-bar .offer-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #fff;
+        }
+        .offer-bar .offer-text .price-old {
             text-decoration: line-through;
-            font-family: var(--font-display, inherit);
+            color: #888;
+            margin-right: 0.25rem;
         }
-        .pricing-offer .price-arrow {
-            font-size: 1.5rem;
-            color: #ef4444;
-        }
-        .pricing-offer .price-current {
-            font-size: 3rem;
+        .offer-bar .offer-text .price-new {
+            color: #e85d04;
+            font-size: 1.1rem;
             font-weight: 800;
-            color: #22c55e;
-            font-family: var(--font-display, inherit);
+        }
+        .offer-bar .offer-timer {
+            display: flex;
+            gap: 0.4rem;
+            align-items: center;
+        }
+        .offer-bar .timer-unit {
+            background: rgba(232,93,4,0.15);
+            border: 1px solid rgba(232,93,4,0.3);
+            border-radius: 4px;
+            padding: 0.2rem 0.5rem;
+            text-align: center;
+            min-width: 36px;
+        }
+        .offer-bar .timer-unit .tn {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #e85d04;
+            display: block;
             line-height: 1;
         }
-        .pricing-offer .price-note {
+        .offer-bar .timer-unit .tl {
+            font-size: 0.45rem;
             color: #888;
-            font-size: 0.85rem;
-            margin-top: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
         }
-        .pricing-offer .countdown-label {
-            color: #ef4444;
+        .offer-bar .timer-sep {
+            color: #e85d04;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .offer-bar .offer-cta-btn {
+            background: #e85d04;
+            color: #fff;
             font-size: 0.75rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-top: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-        .pricing-offer .countdown {
-            display: flex;
-            justify-content: center;
-            gap: 0.75rem;
-            margin-bottom: 1.5rem;
-        }
-        .pricing-offer .countdown-unit {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 8px;
-            padding: 0.6rem 0.8rem;
-            min-width: 60px;
-            text-align: center;
-        }
-        .pricing-offer .countdown-unit .num {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: #fff;
-            display: block;
-            line-height: 1;
-        }
-        .pricing-offer .countdown-unit .label {
-            font-size: 0.55rem;
-            color: #888;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-top: 0.2rem;
-            display: block;
-        }
-        .pricing-offer .offer-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: linear-gradient(135deg, #22c55e, #16a34a);
-            color: #fff;
-            font-size: 1rem;
-            font-weight: 700;
-            padding: 1rem 2.5rem;
-            border-radius: 8px;
+            padding: 0.5rem 1.25rem;
+            border-radius: 4px;
             text-decoration: none;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             transition: all 0.3s;
-            box-shadow: 0 4px 20px rgba(34,197,94,0.3);
+            white-space: nowrap;
         }
-        .pricing-offer .offer-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(34,197,94,0.4);
+        .offer-bar .offer-cta-btn:hover {
+            background: #f48c06;
+            transform: translateY(-1px);
         }
-        .pricing-offer .savings {
-            margin-top: 0.75rem;
-            font-size: 0.8rem;
-            color: #22c55e;
-            font-weight: 600;
+        @media (max-width: 768px) {
+            .offer-bar { top: 56px; padding: 0.5rem 1rem; gap: 0.75rem; }
+            .offer-bar .offer-text { font-size: 0.75rem; }
+            .offer-bar .offer-cta-btn { padding: 0.4rem 1rem; font-size: 0.7rem; }
         }
 </style>
 </head>
@@ -2003,6 +1963,19 @@
             </div>
         </div>
     </header>
+
+    <!-- Sticky Offer Bar -->
+    <div class="offer-bar">
+        <div class="offer-text">Custom Website: <span class="price-old">$4,997</span> <span class="price-new">$1,000</span> today only</div>
+        <div class="offer-timer">
+            <div class="timer-unit"><span class="tn" id="obH">00</span><span class="tl">hr</span></div>
+            <span class="timer-sep">:</span>
+            <div class="timer-unit"><span class="tn" id="obM">00</span><span class="tl">min</span></div>
+            <span class="timer-sep">:</span>
+            <div class="timer-unit"><span class="tn" id="obS">00</span><span class="tl">sec</span></div>
+        </div>
+        <a href="#contact" class="offer-cta-btn">Book Call &rarr;</a>
+    </div>
 
     <section class="hero">
         <div class="container">
@@ -2205,33 +2178,6 @@
         </div>
     </section>
 
-    
-    <!-- Pricing Offer -->
-    <section style="padding:2rem 0 4rem;">
-        <div class="container">
-            <div class="pricing-offer">
-                <div class="offer-content">
-                    <div class="offer-label">Limited Time Offer</div>
-                    <h2 style="font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:0.25rem;color:#fff;">Get Your Custom Website Built</h2>
-                    <div class="price-row">
-                        <span class="price-original">$4,997</span>
-                        <span class="price-arrow">&rarr;</span>
-                        <span class="price-current">$1,000</span>
-                    </div>
-                    <p class="price-note">If you book a call today</p>
-                    <div class="countdown-label">Offer expires in:</div>
-                    <div class="countdown" id="offerCountdown">
-                        <div class="countdown-unit"><span class="num" id="cdHours">00</span><span class="label">Hours</span></div>
-                        <div class="countdown-unit"><span class="num" id="cdMinutes">00</span><span class="label">Minutes</span></div>
-                        <div class="countdown-unit"><span class="num" id="cdSeconds">00</span><span class="label">Seconds</span></div>
-                    </div>
-                    <a href="#contact" class="offer-cta">Book Your Free Call Now &rarr;</a>
-                    <div class="savings">You save $3,997 &mdash; that's 80% off</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Contact Form Section -->
         <!-- Contact Form Section - GoHighLevel Embed -->
     <section class="contact-section" id="contact">
@@ -2251,239 +2197,16 @@
         </div>
     </footer>
 
-    
-
-
-    
-
-
-    
-
 
     <script>
-    (function() {
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initMobileMenu);
-        } else {
-            initMobileMenu();
-        }
-
-        function initMobileMenu() {
-            // Remove any existing mobile menu elements first
-            document.querySelectorAll('.mobile-slide-menu, .mobile-menu-overlay').forEach(el => el.remove());
-            document.querySelectorAll('.mobile-menu-toggle').forEach(el => el.remove());
-
-            const nav = document.querySelector('nav') || document.querySelector('header');
-            if (!nav) return;
-
-            const container = nav.querySelector('.container') || nav;
-
-            // Create toggle button
-            const toggle = document.createElement('button');
-            toggle.className = 'mobile-menu-toggle';
-            toggle.setAttribute('aria-label', 'Open menu');
-            toggle.innerHTML = '<span></span>';
-
-            // Create overlay
-            const overlay = document.createElement('div');
-            overlay.className = 'mobile-menu-overlay';
-
-            // Create slide menu
-            const slideMenu = document.createElement('div');
-            slideMenu.className = 'mobile-slide-menu';
-
-            // Get CTA
-            const ctaLink = nav.querySelector('.nav-cta, .header-cta, [href="#contact"]');
-            const ctaText = ctaLink ? ctaLink.textContent.trim() : 'Get Started';
-            const ctaHref = ctaLink ? ctaLink.getAttribute('href') : '#contact';
-
-            // Industries
-            const industries = [
-                { path: 'roofer', name: 'Roofer', icon: '🏠' },
-                { path: 'lawyer', name: 'Lawyer', icon: '⚖️' },
-                { path: 'doctor', name: 'Doctor', icon: '🩺' },
-                { path: 'aesthetician', name: 'Aesthetician', icon: '✨' },
-                { path: 'accountant', name: 'Accountant', icon: '📊' },
-                { path: 'dentist', name: 'Dentist', icon: '🦷' },
-                { path: 'real-estate', name: 'Real Estate', icon: '🏡' },
-                { path: 'plumber', name: 'Plumber', icon: '🔧' },
-                { path: 'hvac', name: 'HVAC', icon: '❄️' },
-                { path: 'personal-trainer', name: 'Trainer', icon: '💪' },
-                { path: 'restaurant', name: 'Restaurant', icon: '🍽️' },
-                { path: 'wedding-photographer', name: 'Photo', icon: '📸' },
-                { path: 'auto-repair', name: 'Auto', icon: '🚗' },
-                { path: 'chiropractor', name: 'Chiro', icon: '🦴' },
-                { path: 'financial-advisor', name: 'Finance', icon: '💰' }
-            ];
-
-            const currentPath = window.location.pathname.replace(/\//g, '');
-
-            const industriesHTML = industries.map(ind => {
-                const isActive = currentPath === ind.path ? ' active' : '';
-                return `<a href="/${ind.path}/"${isActive ? ' class="active"' : ''}><span class="industry-icon">${ind.icon}</span>${ind.name}</a>`;
-            }).join('');
-
-            slideMenu.innerHTML = `
-                <div class="mobile-menu-content">
-                    <nav class="mobile-nav-links">
-                        <a href="/">Home</a>
-                        <a href="#solution">Features</a>
-                        <a href="#pricing">Pricing</a>
-                        <a href="#contact">Contact</a>
-                    </nav>
-                    <div class="mobile-menu-cta">
-                        <a href="${ctaHref}">${ctaText}</a>
-                    </div>
-                    <div class="mobile-industries-section">
-                        <div class="mobile-industries-title">Service Industries</div>
-                        <div class="mobile-industries-grid">
-                            ${industriesHTML}
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            // Append elements
-            container.appendChild(toggle);
-            document.body.appendChild(overlay);
-            document.body.appendChild(slideMenu);
-
-            let scrollPos = 0;
-
-            function openMenu() {
-                scrollPos = window.scrollY;
-                toggle.classList.add('active');
-                toggle.setAttribute('aria-label', 'Close menu');
-                overlay.classList.add('active');
-                slideMenu.classList.add('active');
-                document.body.classList.add('menu-open');
-                document.body.style.top = `-${scrollPos}px`;
-            }
-
-            function closeMenu() {
-                toggle.classList.remove('active');
-                toggle.setAttribute('aria-label', 'Open menu');
-                overlay.classList.remove('active');
-                slideMenu.classList.remove('active');
-                document.body.classList.remove('menu-open');
-                document.body.style.top = '';
-                window.scrollTo(0, scrollPos);
-            }
-
-            toggle.addEventListener('click', function(e) {
-                e.stopPropagation();
-                if (slideMenu.classList.contains('active')) {
-                    closeMenu();
-                } else {
-                    openMenu();
-                }
-            });
-
-            overlay.addEventListener('click', closeMenu);
-
-            slideMenu.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', function(e) {
-                    closeMenu();
-                    const href = this.getAttribute('href');
-                    if (href.startsWith('#')) {
-                        e.preventDefault();
-                        setTimeout(() => {
-                            const target = document.querySelector(href);
-                            if (target) {
-                                target.scrollIntoView({ behavior: 'smooth' });
-                            }
-                        }, 350);
-                    }
-                });
-            });
-
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && slideMenu.classList.contains('active')) {
-                    closeMenu();
-                }
-            });
-        }
+    (function(){
+        var d=new Date(),dl=new Date(d.getFullYear(),d.getMonth(),d.getDate(),23,59,59);
+        function u(){var r=dl-new Date();if(r<=0){dl=new Date();dl.setDate(dl.getDate()+1);dl.setHours(23,59,59,0);r=dl-new Date();}
+        var h=Math.floor(r/36e5),m=Math.floor(r%36e5/6e4),s=Math.floor(r%6e4/1e3);
+        var hE=document.getElementById('obH'),mE=document.getElementById('obM'),sE=document.getElementById('obS');
+        if(hE)hE.textContent=h<10?'0'+h:h;if(mE)mE.textContent=m<10?'0'+m:m;if(sE)sE.textContent=s<10?'0'+s:s;}
+        u();setInterval(u,1000);
     })();
     </script>
-
-    
-    <!-- Floating Call Widget -->
-    <button class="floating-call-btn" onclick="openVoiceChat('agent_0901khqt9q1jfazs86en39aeb0nr', 'Talk to Our AI Assistant', 'Ask about our services, pricing, or book a strategy call')" aria-label="Talk to AI Assistant">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
-    </button>
-    <div class="floating-call-label show">Talk to AI 24/7</div>
-    <script>
-    setTimeout(function() {
-        var label = document.querySelector('.floating-call-label');
-        if (label) label.classList.remove('show');
-    }, 5000);
-    </script>
-
-    <!-- Voice Agent Modal -->
-    <div class="voice-modal-overlay" id="voiceModal">
-        <div class="voice-modal">
-            <button class="voice-modal-close" onclick="closeVoiceChat()">&times;</button>
-            <h3 id="voiceModalTitle">AI Voice Demo</h3>
-            <p id="voiceModalSubtitle">Click the microphone to start talking</p>
-            <div id="voiceWidgetContainer"></div>
-        </div>
-    </div>
-
-    <script>
-    function openVoiceChat(agentId, title, subtitle) {
-        document.getElementById('voiceModalTitle').textContent = title;
-        document.getElementById('voiceModalSubtitle').textContent = subtitle;
-        var container = document.getElementById('voiceWidgetContainer');
-        container.innerHTML = '';
-        var widget = document.createElement('elevenlabs-convai');
-        widget.setAttribute('agent-id', agentId);
-        container.appendChild(widget);
-        document.getElementById('voiceModal').classList.add('active');
-        document.body.style.overflow = 'hidden';
-    }
-    function closeVoiceChat() {
-        document.getElementById('voiceModal').classList.remove('active');
-        document.getElementById('voiceWidgetContainer').innerHTML = '';
-        document.body.style.overflow = '';
-    }
-    document.getElementById('voiceModal').addEventListener('click', function(e) {
-        if (e.target === this) closeVoiceChat();
-    });
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') closeVoiceChat();
-    });
-    </script>
-    <script src="https://elevenlabs.io/convai-widget/index.js" async></script>
-
-
-    <script>
-    (function() {
-        // Set deadline to midnight tonight (visitor's local time)
-        var now = new Date();
-        var deadline = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
-        function updateCountdown() {
-            var remaining = deadline - new Date();
-            if (remaining <= 0) {
-                // Reset to next midnight
-                deadline = new Date();
-                deadline.setDate(deadline.getDate() + 1);
-                deadline.setHours(23, 59, 59, 0);
-                remaining = deadline - new Date();
-            }
-            var h = Math.floor(remaining / 3600000);
-            var m = Math.floor((remaining % 3600000) / 60000);
-            var s = Math.floor((remaining % 60000) / 1000);
-            var hEl = document.getElementById('cdHours');
-            var mEl = document.getElementById('cdMinutes');
-            var sEl = document.getElementById('cdSeconds');
-            if (hEl) hEl.textContent = h < 10 ? '0' + h : h;
-            if (mEl) mEl.textContent = m < 10 ? '0' + m : m;
-            if (sEl) sEl.textContent = s < 10 ? '0' + s : s;
-        }
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-    })();
-    </script>
-
 </body>
 </html>
