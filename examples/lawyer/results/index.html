@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1397025095456457');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1397025095456457&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Results | Harrington & Associates</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a1628;
+            --navy-light: #132238;
+            --navy-dark: #060d17;
+            --gold: #b8965a;
+            --gold-light: #d4b87a;
+            --gold-dark: #96783f;
+            --cream: #faf8f5;
+            --cream-dark: #f0ece4;
+            --white: #ffffff;
+            --gray-600: #4b5563;
+            --gray-400: #9ca3af;
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Raleway', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-sans); background: var(--cream); color: var(--navy); line-height: 1.6; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.25rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 22, 40, 0.98);
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .logo-mark {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-mark img {
+            width: 24px;
+            height: 24px;
+            filter: brightness(0) invert(1);
+        }
+
+        .logo-text {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: var(--white);
+            letter-spacing: 0.02em;
+        }
+
+        .logo-text span { color: var(--gold); }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--gold); }
+
+        .nav-cta {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 0.875rem 1.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        /* Page Hero */
+        .page-hero {
+            background: var(--navy);
+            padding: 10rem 5% 5rem;
+            text-align: center;
+        }
+
+        .page-hero-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .page-hero h1 {
+            font-family: var(--font-serif);
+            font-size: 3.25rem;
+            font-weight: 500;
+            color: var(--white);
+            margin-bottom: 1.25rem;
+        }
+
+        .page-hero h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .page-hero p {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.6);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.85;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--gold);
+            padding: 3rem 5%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--font-serif);
+            font-size: 2.75rem;
+            font-weight: 600;
+            color: var(--navy);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--navy);
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        /* Results Section */
+        .results-section {
+            padding: 5rem 5% 7rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .result-card {
+            background: var(--white);
+            border: 1px solid rgba(10,22,40,0.06);
+            overflow: hidden;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .result-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(10,22,40,0.1);
+        }
+
+        .result-card-header {
+            background: var(--navy);
+            padding: 2rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-type {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .result-type-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .result-type-icon img {
+            width: 20px;
+            height: 20px;
+            filter: brightness(0);
+        }
+
+        .result-type-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .result-amount {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .result-card-body {
+            padding: 2rem 2.5rem;
+        }
+
+        .result-card-body h3 {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: var(--navy);
+        }
+
+        .result-card-body p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            line-height: 1.8;
+        }
+
+        .result-outcome {
+            display: inline-block;
+            margin-top: 1rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            padding: 0.5rem 1rem;
+            background: rgba(184,150,90,0.1);
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            background: var(--cream-dark);
+            padding: 3rem 5%;
+        }
+
+        .disclaimer-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .disclaimer-inner h3 {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .disclaimer-inner p {
+            font-size: 0.82rem;
+            color: var(--gray-600);
+            line-height: 1.8;
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            background: var(--gold);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .cta-banner h2 {
+            font-family: var(--font-serif);
+            font-size: 2.25rem;
+            font-weight: 500;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .cta-banner p {
+            font-size: 1rem;
+            color: var(--navy);
+            opacity: 0.7;
+            max-width: 550px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+
+        .btn-dark {
+            display: inline-block;
+            background: var(--navy);
+            color: var(--white);
+            padding: 1.125rem 2.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-dark:hover {
+            background: var(--navy-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(10,22,40,0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy-dark);
+            padding: 4rem 5%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            color: var(--white);
+        }
+
+        .footer-logo span { color: var(--gold); }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--gold); }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copyright {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.8rem;
+        }
+
+        .footer-badges {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-badge {
+            width: 60px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-badge img {
+            height: 24px;
+            filter: brightness(0) invert(1);
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+            .results-grid { grid-template-columns: 1fr; }
+            nav { padding: 1rem 5%; }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 { font-size: 2.25rem; }
+            .page-hero { padding: 8rem 5% 3rem; }
+            .stats-bar { padding: 2rem 5%; }
+            .stat-number { font-size: 2rem; }
+            .results-section { padding: 3rem 5% 4rem; }
+            .result-card-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .result-amount { font-size: 1.6rem; }
+            .cta-banner { padding: 3rem 5%; }
+            .cta-banner h2 { font-size: 1.75rem; }
+            .disclaimer { padding: 2rem 5%; }
+            footer { padding: 3rem 5%; }
+            .footer-content, .footer-bottom { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-hero > * {
+            animation: fadeUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .page-hero > *:nth-child(1) { animation-delay: 0.1s; }
+        .page-hero > *:nth-child(2) { animation-delay: 0.2s; }
+        .page-hero > *:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../" class="logo">
+            <div class="logo-mark">
+                <img src="https://api.iconify.design/lucide:scale.svg" alt="">
+            </div>
+            <div class="logo-text">Harrington <span>&</span> Associates</div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../practice-areas/">Practice Areas</a></li>
+            <li><a href="../results/" class="active">Results</a></li>
+            <li><a href="../about/">About</a></li>
+            <li><a href="../contact/">Contact</a></li>
+        </ul>
+        <a href="../contact/" class="nav-cta">Free Consultation</a>
+    </nav>
+
+    <section class="page-hero">
+        <div class="page-hero-label">Proven Track Record</div>
+        <h1>Our Case <em>Results</em></h1>
+        <p>Results matter. Our attorneys have secured billions in settlements and verdicts for clients across all practice areas. Here is a selection of our notable outcomes.</p>
+    </section>
+
+    <section class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-number">$2.4B</div>
+            <div class="stat-label">Total Recovered</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Success Rate</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">5,000+</div>
+            <div class="stat-label">Cases Won</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">20</div>
+            <div class="stat-label">Years of Results</div>
+        </div>
+    </section>
+
+    <section class="results-section">
+        <div class="results-grid">
+            <!-- Case 1 -->
+            <div class="result-card">
+                <div class="result-card-header">
+                    <div class="result-type">
+                        <div class="result-type-icon">
+                            <img src="https://api.iconify.design/lucide:shield-alert.svg" alt="">
+                        </div>
+                        <div class="result-type-label">Personal Injury</div>
+                    </div>
+                    <div class="result-amount">$12.5M</div>
+                </div>
+                <div class="result-card-body">
+                    <h3>Trucking Accident Settlement</h3>
+                    <p>Secured a $12.5 million settlement for a family severely injured in a collision with a commercial truck on the New Jersey Turnpike. The trucking company had falsified driver log records.</p>
+                    <span class="result-outcome">Settlement</span>
+                </div>
+            </div>
+
+            <!-- Case 2 -->
+            <div class="result-card">
+                <div class="result-card-header">
+                    <div class="result-type">
+                        <div class="result-type-icon">
+                            <img src="https://api.iconify.design/lucide:building-2.svg" alt="">
+                        </div>
+                        <div class="result-type-label">Business Law</div>
+                    </div>
+                    <div class="result-amount">$8.3M</div>
+                </div>
+                <div class="result-card-body">
+                    <h3>Breach of Contract Verdict</h3>
+                    <p>Won an $8.3 million jury verdict for a technology startup whose former partner misappropriated trade secrets and violated a non-compete agreement.</p>
+                    <span class="result-outcome">Jury Verdict</span>
+                </div>
+            </div>
+
+            <!-- Case 3 -->
+            <div class="result-card">
+                <div class="result-card-header">
+                    <div class="result-type">
+                        <div class="result-type-icon">
+                            <img src="https://api.iconify.design/lucide:shield-alert.svg" alt="">
+                        </div>
+                        <div class="result-type-label">Medical Malpractice</div>
+                    </div>
+                    <div class="result-amount">$6.7M</div>
+                </div>
+                <div class="result-card-body">
+                    <h3>Surgical Error Recovery</h3>
+                    <p>Obtained a $6.7 million settlement for a patient who suffered permanent nerve damage due to a surgeon's failure to follow standard protocol during a routine procedure.</p>
+                    <span class="result-outcome">Settlement</span>
+                </div>
+            </div>
+
+            <!-- Case 4 -->
+            <div class="result-card">
+                <div class="result-card-header">
+                    <div class="result-type">
+                        <div class="result-type-icon">
+                            <img src="https://api.iconify.design/lucide:gavel.svg" alt="">
+                        </div>
+                        <div class="result-type-label">Criminal Defense</div>
+                    </div>
+                    <div class="result-amount">Not Guilty</div>
+                </div>
+                <div class="result-card-body">
+                    <h3>Federal Fraud Acquittal</h3>
+                    <p>Successfully defended a financial executive facing 15 federal fraud counts. After a three-week trial, our client was acquitted on all charges, preserving his career and reputation.</p>
+                    <span class="result-outcome">Full Acquittal</span>
+                </div>
+            </div>
+
+            <!-- Case 5 -->
+            <div class="result-card">
+                <div class="result-card-header">
+                    <div class="result-type">
+                        <div class="result-type-icon">
+                            <img src="https://api.iconify.design/lucide:home.svg" alt="">
+                        </div>
+                        <div class="result-type-label">Real Estate</div>
+                    </div>
+                    <div class="result-amount">$4.2M</div>
+                </div>
+                <div class="result-card-body">
+                    <h3>Commercial Lease Dispute</h3>
+                    <p>Recovered $4.2 million for a commercial tenant wrongfully evicted from a Manhattan retail space after the landlord violated the lease agreement to accommodate a higher-paying tenant.</p>
+                    <span class="result-outcome">Settlement</span>
+                </div>
+            </div>
+
+            <!-- Case 6 -->
+            <div class="result-card">
+                <div class="result-card-header">
+                    <div class="result-type">
+                        <div class="result-type-icon">
+                            <img src="https://api.iconify.design/lucide:heart-handshake.svg" alt="">
+                        </div>
+                        <div class="result-type-label">Family Law</div>
+                    </div>
+                    <div class="result-amount">$3.8M</div>
+                </div>
+                <div class="result-card-body">
+                    <h3>High-Asset Divorce Resolution</h3>
+                    <p>Negotiated a $3.8 million equitable distribution for our client in a complex high-net-worth divorce involving multiple business interests, real estate holdings, and offshore accounts.</p>
+                    <span class="result-outcome">Negotiated Settlement</span>
+                </div>
+            </div>
+
+            <!-- Case 7 -->
+            <div class="result-card">
+                <div class="result-card-header">
+                    <div class="result-type">
+                        <div class="result-type-icon">
+                            <img src="https://api.iconify.design/lucide:scroll-text.svg" alt="">
+                        </div>
+                        <div class="result-type-label">Estate Planning</div>
+                    </div>
+                    <div class="result-amount">$5.1M</div>
+                </div>
+                <div class="result-card-body">
+                    <h3>Will Contest Victory</h3>
+                    <p>Successfully defended a $5.1 million estate against claims from disinherited relatives who alleged undue influence. The probate court upheld our client's inheritance in its entirety.</p>
+                    <span class="result-outcome">Court Ruling</span>
+                </div>
+            </div>
+
+            <!-- Case 8 -->
+            <div class="result-card">
+                <div class="result-card-header">
+                    <div class="result-type">
+                        <div class="result-type-icon">
+                            <img src="https://api.iconify.design/lucide:shield-alert.svg" alt="">
+                        </div>
+                        <div class="result-type-label">Personal Injury</div>
+                    </div>
+                    <div class="result-amount">$9.8M</div>
+                </div>
+                <div class="result-card-body">
+                    <h3>Workplace Injury Award</h3>
+                    <p>Secured a $9.8 million verdict for a construction worker who suffered catastrophic injuries when safety equipment provided by the general contractor failed during a high-rise project.</p>
+                    <span class="result-outcome">Jury Verdict</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Disclaimer -->
+    <section class="disclaimer">
+        <div class="disclaimer-inner">
+            <h3>Important Disclaimer</h3>
+            <p>The case results presented on this page are intended to provide general information about the types of cases our firm handles and the results we have achieved for past clients. Every legal matter is unique, and past results do not guarantee or predict a similar outcome in any future case. The specific facts and circumstances of your situation will differ from the cases described here. These results were achieved through the combined efforts of multiple attorneys and support staff and should not be interpreted as a promise or guarantee of any particular result in your case. Please consult with an attorney to discuss your individual legal needs.</p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-banner">
+        <h2>Let Us Fight for You</h2>
+        <p>Our track record speaks for itself. If you need experienced legal representation, schedule a free consultation to discuss your case.</p>
+        <a href="../contact/" class="btn-dark">Schedule Free Consultation</a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Harrington <span>&</span> Associates</div>
+            <div class="footer-links">
+                <a href="../practice-areas/">Practice Areas</a>
+                <a href="../results/">Results</a>
+                <a href="../about/">About</a>
+                <a href="../contact/">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">&copy; 2024 Harrington & Associates. All rights reserved.</div>
+            <div class="footer-badges">
+                <div class="footer-badge">
+                    <img src="https://api.iconify.design/lucide:award.svg" alt="">
+                </div>
+                <div class="footer-badge">
+                    <img src="https://api.iconify.design/lucide:shield-check.svg" alt="">
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

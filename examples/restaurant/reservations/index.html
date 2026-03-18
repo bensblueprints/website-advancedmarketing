@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservations | Ember & Oak</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --burgundy: #722F37;
+            --burgundy-dark: #5a252c;
+            --cream: #FAF7F2;
+            --cream-dark: #EDE8E0;
+            --charcoal: #1a1a1a;
+            --charcoal-light: #2d2d2d;
+            --gold: #C9A962;
+            --gold-light: #D4BC7A;
+            --brown: #4a4540;
+            --brown-light: #7a746d;
+            --white: #ffffff;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'Outfit', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background: var(--cream); color: var(--brown); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 26, 26, 0.97);
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 500;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo-amp { color: var(--gold); font-style: italic; }
+
+        .nav-links { display: flex; gap: 3rem; list-style: none; }
+
+        .nav-links a {
+            color: var(--cream-dark);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+        .nav-cta {
+            background: var(--gold);
+            color: var(--charcoal);
+            padding: 1rem 2rem;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .nav-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+        /* Page Hero */
+        .page-hero {
+            padding: 10rem 5rem 5rem;
+            background: var(--charcoal);
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .page-hero .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--gold);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-hero .section-tag img {
+            width: 18px;
+            height: 18px;
+            filter: brightness(0) saturate(100%) invert(76%) sepia(20%) saturate(687%) hue-rotate(8deg) brightness(95%) contrast(88%);
+        }
+
+        .page-hero h1 {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            font-weight: 500;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .page-hero h1 span { font-style: italic; color: var(--gold); }
+
+        .page-hero p {
+            font-size: 1.1rem;
+            color: var(--brown-light);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Reservation Section */
+        .reservation-section {
+            padding: 6rem 5rem;
+            background: var(--cream);
+        }
+
+        .reservation-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Form */
+        .form-container {
+            background: var(--white);
+            padding: 3rem;
+            border: 1px solid var(--cream-dark);
+        }
+
+        .form-container h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-subtitle {
+            font-size: 0.95rem;
+            color: var(--brown-light);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full { grid-column: span 2; }
+
+        .form-group label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--brown);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.9rem 1rem;
+            border: 1px solid var(--cream-dark);
+            background: var(--cream);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--brown);
+            transition: border-color 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-submit {
+            background: var(--gold);
+            color: var(--charcoal);
+            padding: 1.125rem 2.5rem;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .form-submit:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 169, 98, 0.2);
+        }
+
+        /* Sidebar */
+        .reservation-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .sidebar-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border: 1px solid var(--cream-dark);
+        }
+
+        .sidebar-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--charcoal);
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .sidebar-card h3 img {
+            width: 22px;
+            height: 22px;
+            filter: brightness(0) saturate(100%) invert(76%) sepia(20%) saturate(687%) hue-rotate(8deg) brightness(95%) contrast(88%);
+        }
+
+        .sidebar-card p {
+            font-size: 0.95rem;
+            color: var(--brown);
+            line-height: 1.8;
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-card p:last-child { margin-bottom: 0; }
+
+        .hours-list {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--cream-dark);
+            font-size: 0.95rem;
+        }
+
+        .hours-list li:last-child { border-bottom: none; }
+
+        .hours-list .day { color: var(--brown); font-weight: 500; }
+        .hours-list .time { color: var(--brown-light); }
+
+        .dress-code {
+            background: var(--charcoal);
+            padding: 2.5rem;
+            border: none;
+        }
+
+        .dress-code h3 {
+            color: var(--white);
+        }
+
+        .dress-code p {
+            color: var(--brown-light);
+        }
+
+        /* Private Events */
+        .private-events {
+            padding: 6rem 5rem;
+            background: var(--charcoal);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .events-image {
+            height: 450px;
+            background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80&auto=format&fit=crop') center/cover;
+        }
+
+        .events-content {
+            padding: 1rem 0;
+        }
+
+        .section-tag-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--gold);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-tag-inline img {
+            width: 18px;
+            height: 18px;
+            filter: brightness(0) saturate(100%) invert(76%) sepia(20%) saturate(687%) hue-rotate(8deg) brightness(95%) contrast(88%);
+        }
+
+        .events-content h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .events-content p {
+            font-size: 1.05rem;
+            color: var(--brown-light);
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .events-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .events-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 0;
+            color: var(--cream-dark);
+            font-size: 0.95rem;
+        }
+
+        .events-list li img {
+            width: 16px;
+            height: 16px;
+            filter: brightness(0) saturate(100%) invert(76%) sepia(20%) saturate(687%) hue-rotate(8deg) brightness(95%) contrast(88%);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--cream);
+            padding: 1.125rem 2.25rem;
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 1px solid var(--brown-light);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+        /* Footer */
+        footer {
+            padding: 4rem 5rem;
+            background: var(--charcoal);
+            border-top: 1px solid var(--charcoal-light);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 500;
+            color: var(--white);
+        }
+
+        .footer-logo span { color: var(--gold); }
+
+        .footer-links { display: flex; gap: 2.5rem; }
+
+        .footer-links a {
+            color: var(--brown-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--gold); }
+
+        .footer-social { display: flex; gap: 1.25rem; }
+
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--charcoal-light);
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover { border-color: var(--gold); background: var(--gold); }
+
+        .footer-social img {
+            width: 18px;
+            height: 18px;
+            filter: invert(0.7);
+            transition: filter 0.3s;
+        }
+
+        .footer-social a:hover img { filter: invert(0.1); }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid var(--charcoal-light);
+            color: var(--brown-light);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            nav { padding: 1.25rem 2rem; }
+            .nav-links { display: none; }
+            .reservation-grid { grid-template-columns: 1fr; }
+            .events-grid { grid-template-columns: 1fr; }
+            .events-image { height: 300px; }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero { padding: 8rem 1.5rem 3rem; }
+            .page-hero h1 { font-size: 2.75rem; }
+            .reservation-section { padding: 3rem 1.5rem; }
+            .form-container { padding: 2rem 1.5rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .form-group.full { grid-column: span 1; }
+            .private-events { padding: 4rem 1.5rem; }
+            .events-content h2 { font-size: 2rem; }
+            footer { padding: 3rem 1.5rem; }
+            .footer-content { flex-direction: column; gap: 2rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../" class="logo">Ember <span class="logo-amp">&</span> Oak</a>
+        <ul class="nav-links">
+            <li><a href="../menu/">Menu</a></li>
+            <li><a href="../about/">About</a></li>
+            <li><a href="./" class="active">Reservations</a></li>
+            <li><a href="../contact/">Contact</a></li>
+        </ul>
+        <a href="./" class="nav-cta">Reserve Table</a>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="section-tag">
+            <img src="https://api.iconify.design/lucide:calendar.svg" alt="">
+            Reservations
+        </div>
+        <h1>Reserve Your <span>Table</span></h1>
+        <p>Secure your evening at Ember & Oak. Whether it is an intimate dinner for two or a celebration with friends, we look forward to welcoming you.</p>
+    </section>
+
+    <!-- Reservation Form + Sidebar -->
+    <section class="reservation-section">
+        <div class="reservation-grid">
+            <!-- Form -->
+            <div class="form-container">
+                <h2>Book a Table</h2>
+                <p class="form-subtitle">Complete the form below and we will confirm your reservation via email within 2 hours. For same-day reservations, please call us at (555) 234-5678.</p>
+                <form onsubmit="event.preventDefault(); alert('Thank you! Your reservation request has been received. We will confirm via email shortly.');">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first-name">First Name</label>
+                            <input type="text" id="first-name" name="first-name" placeholder="John" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="last-name">Last Name</label>
+                            <input type="text" id="last-name" name="last-name" placeholder="Smith" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Preferred Time</label>
+                            <select id="time" name="time" required>
+                                <option value="">Select a time</option>
+                                <option value="17:00">5:00 PM</option>
+                                <option value="17:30">5:30 PM</option>
+                                <option value="18:00">6:00 PM</option>
+                                <option value="18:30">6:30 PM</option>
+                                <option value="19:00">7:00 PM</option>
+                                <option value="19:30">7:30 PM</option>
+                                <option value="20:00">8:00 PM</option>
+                                <option value="20:30">8:30 PM</option>
+                                <option value="21:00">9:00 PM</option>
+                                <option value="21:30">9:30 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="party-size">Party Size</label>
+                            <select id="party-size" name="party-size" required>
+                                <option value="">Select party size</option>
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5">5 Guests</option>
+                                <option value="6">6 Guests</option>
+                                <option value="7">7 Guests</option>
+                                <option value="8">8+ Guests (call for availability)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="occasion">Occasion (Optional)</label>
+                            <select id="occasion" name="occasion">
+                                <option value="">Select occasion</option>
+                                <option value="birthday">Birthday</option>
+                                <option value="anniversary">Anniversary</option>
+                                <option value="date-night">Date Night</option>
+                                <option value="business">Business Dinner</option>
+                                <option value="celebration">Celebration</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label for="requests">Special Requests</label>
+                            <textarea id="requests" name="requests" placeholder="Dietary restrictions, seating preferences, allergies, or any other notes for our team..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="form-submit">Request Reservation</button>
+                </form>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="reservation-sidebar">
+                <div class="sidebar-card">
+                    <h3>
+                        <img src="https://api.iconify.design/lucide:clock.svg" alt="">
+                        Hours
+                    </h3>
+                    <ul class="hours-list">
+                        <li><span class="day">Monday</span><span class="time">Closed</span></li>
+                        <li><span class="day">Tuesday - Thursday</span><span class="time">5:00 - 10:00 PM</span></li>
+                        <li><span class="day">Friday - Saturday</span><span class="time">5:00 - 11:00 PM</span></li>
+                        <li><span class="day">Sunday Brunch</span><span class="time">10:00 AM - 3:00 PM</span></li>
+                        <li><span class="day">Sunday Dinner</span><span class="time">5:00 - 9:00 PM</span></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>
+                        <img src="https://api.iconify.design/lucide:info.svg" alt="">
+                        Good to Know
+                    </h3>
+                    <p>We hold reservations for 15 minutes past the scheduled time. Late arrivals may result in a shortened dining experience.</p>
+                    <p>For parties of 8 or more, please call us directly at <strong>(555) 234-5678</strong> to arrange group seating.</p>
+                    <p>A credit card is required for parties of 6+ to hold the reservation. A cancellation fee of $25 per person applies for no-shows.</p>
+                </div>
+
+                <div class="sidebar-card dress-code">
+                    <h3>
+                        <img src="https://api.iconify.design/lucide:shirt.svg" alt="" style="filter: brightness(0) saturate(100%) invert(76%) sepia(20%) saturate(687%) hue-rotate(8deg) brightness(95%) contrast(88%);">
+                        Dress Code
+                    </h3>
+                    <p>We maintain a smart casual dress code. Collared shirts and closed-toe shoes are encouraged. No athletic wear, flip-flops, or excessively casual attire, please.</p>
+                    <p>Jacket not required but always appreciated for evening dining.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Private Events -->
+    <section class="private-events">
+        <div class="events-grid">
+            <div class="events-image"></div>
+            <div class="events-content">
+                <div class="section-tag-inline">
+                    <img src="https://api.iconify.design/lucide:calendar-heart.svg" alt="">
+                    Private Events
+                </div>
+                <h2>Celebrate With Us</h2>
+                <p>Our private dining rooms offer an elegant setting for your most important occasions. From intimate gatherings to corporate events, our events team will craft a bespoke experience tailored to your vision.</p>
+                <ul class="events-list">
+                    <li>
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                        The Oak Room - Seats up to 24 guests
+                    </li>
+                    <li>
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                        The Ember Lounge - Seats up to 40 guests (cocktail style: 60)
+                    </li>
+                    <li>
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                        Full restaurant buyout available for up to 120 guests
+                    </li>
+                    <li>
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                        Custom menus designed by Chef Marcus Sterling
+                    </li>
+                    <li>
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                        Dedicated event coordinator and service team
+                    </li>
+                    <li>
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                        A/V equipment and floral arrangements available
+                    </li>
+                </ul>
+                <a href="../contact/" class="btn-secondary">Inquire About Events</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Ember <span>&</span> Oak</div>
+            <div class="footer-links">
+                <a href="../menu/">Menu</a>
+                <a href="../about/">About</a>
+                <a href="./">Reservations</a>
+                <a href="../contact/">Contact</a>
+            </div>
+            <div class="footer-social">
+                <a href="#"><img src="https://api.iconify.design/lucide:instagram.svg" alt="Instagram"></a>
+                <a href="#"><img src="https://api.iconify.design/lucide:facebook.svg" alt="Facebook"></a>
+                <a href="#"><img src="https://api.iconify.design/lucide:twitter.svg" alt="Twitter"></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Ember & Oak Restaurant. All rights reserved. | 123 Main Street, Downtown</p>
+        </div>
+    </footer>
+</body>
+</html>

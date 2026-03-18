@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programs | FORGE Fitness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --black:#0a0a0a;--charcoal:#1a1a1a;--gray:#2a2a2a;--lime:#84cc16;--lime-light:#a3e635;--lime-dark:#65a30d;--white:#ffffff;--gray-text:#a1a1aa;--font-display:'Anton',sans-serif;--font-body:'Archivo',sans-serif; }
+        * { margin:0;padding:0;box-sizing:border-box; } html { scroll-behavior:smooth; } body { font-family:var(--font-body);background:var(--black);color:var(--white); }
+        nav { position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.25rem 4rem;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--gray); }
+        .logo { font-family:var(--font-display);font-size:2rem;letter-spacing:0.1em;text-decoration:none;color:var(--white); }
+        .logo span { color:var(--lime); }
+        .nav-links { display:flex;gap:2.5rem;list-style:none; }
+        .nav-links a { color:var(--gray-text);text-decoration:none;font-weight:600;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.1em;transition:color 0.3s; }
+        .nav-links a:hover,.nav-links a.active { color:var(--lime); }
+        .nav-cta { background:var(--lime);color:var(--black);padding:1rem 2rem;font-weight:800;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;border:none;cursor:pointer;text-decoration:none; }
+
+        .page-hero { padding:8rem 4rem 4rem;text-align:center;background:var(--charcoal); }
+        .section-tag { display:inline-block;background:var(--lime);color:var(--black);padding:0.5rem 1.25rem;font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem; }
+        .page-hero h1 { font-family:var(--font-display);font-size:4rem;text-transform:uppercase;margin-bottom:1rem; }
+        .page-hero h1 span { color:var(--lime); }
+        .page-hero p { font-size:1.1rem;color:var(--gray-text);max-width:600px;margin:0 auto;line-height:1.8; }
+
+        .programs-section { padding:5rem 4rem; }
+        .programs-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:1200px;margin:0 auto; }
+        .program-card { background:var(--charcoal);border:1px solid var(--gray);transition:all 0.4s;position:relative;overflow:hidden; }
+        .program-card::before { content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform 0.4s; }
+        .program-card:hover::before { transform:scaleX(1); }
+        .program-card:hover { border-color:var(--lime);transform:translateY(-10px); }
+        .program-image { height:220px;background-size:cover;background-position:center; }
+        .program-content { padding:2rem; }
+        .program-icon { width:50px;height:50px;background:var(--lime);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem; }
+        .program-icon img { width:28px;height:28px; }
+        .program-card h3 { font-family:var(--font-display);font-size:1.5rem;text-transform:uppercase;margin-bottom:1rem; }
+        .program-card p { color:var(--gray-text);line-height:1.7;margin-bottom:1.5rem; }
+        .program-features { list-style:none; }
+        .program-features li { display:flex;align-items:center;gap:0.75rem;color:var(--gray-text);font-size:0.9rem;margin-bottom:0.75rem; }
+        .program-features li img { width:16px;height:16px;filter:brightness(0) saturate(100%) invert(67%) sepia(65%) saturate(442%) hue-rotate(41deg) brightness(97%) contrast(90%); }
+
+        .pricing-section { padding:5rem 4rem;background:var(--charcoal); }
+        .pricing-section .header { text-align:center;margin-bottom:3rem; }
+        .pricing-section h2 { font-family:var(--font-display);font-size:3rem;text-transform:uppercase; }
+        .pricing-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:1000px;margin:0 auto; }
+        .price-card { background:var(--black);border:1px solid var(--gray);padding:2.5rem;text-align:center;transition:all 0.4s; }
+        .price-card.featured { border-color:var(--lime);position:relative; }
+        .price-card.featured::after { content:'MOST POPULAR';position:absolute;top:0;left:0;right:0;background:var(--lime);color:var(--black);font-size:0.7rem;font-weight:800;letter-spacing:0.1em;padding:0.5rem; }
+        .price-card:hover { transform:translateY(-5px); }
+        .price-card h3 { font-family:var(--font-display);font-size:1.5rem;text-transform:uppercase;margin-bottom:0.5rem; }
+        .price-amount { font-family:var(--font-display);font-size:3rem;color:var(--lime);margin-bottom:0.25rem; }
+        .price-period { font-size:0.85rem;color:var(--gray-text);margin-bottom:1.5rem; }
+        .price-features { list-style:none;text-align:left;margin-bottom:2rem; }
+        .price-features li { display:flex;align-items:center;gap:0.5rem;color:var(--gray-text);font-size:0.85rem;margin-bottom:0.75rem; }
+        .price-features li img { width:14px;height:14px;filter:brightness(0) saturate(100%) invert(67%) sepia(65%) saturate(442%) hue-rotate(41deg) brightness(97%) contrast(90%); }
+        .price-btn { background:var(--lime);color:var(--black);padding:1rem 2rem;font-weight:800;font-size:0.85rem;text-transform:uppercase;border:none;cursor:pointer;width:100%;transition:all 0.3s; }
+        .price-btn:hover { background:var(--lime-light); }
+
+        .cta-section { padding:5rem 4rem;background:linear-gradient(135deg,var(--lime-dark),var(--lime));text-align:center;color:var(--black); }
+        .cta-section h2 { font-family:var(--font-display);font-size:3rem;text-transform:uppercase;margin-bottom:1rem; }
+        .cta-section p { font-size:1.1rem;opacity:0.9;margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto; }
+        .cta-btn { background:var(--black);color:var(--lime);padding:1.5rem 3rem;font-weight:800;font-size:1rem;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;display:inline-block; }
+
+        footer { padding:3rem 4rem;background:var(--black);color:var(--white);display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--gray); }
+        .footer-links { display:flex;gap:2rem; }
+        .footer-links a { color:var(--gray-text);text-decoration:none;font-size:0.9rem;transition:color 0.3s; }
+        .footer-links a:hover { color:var(--lime); }
+
+        @media (max-width:1024px) { .programs-grid,.pricing-grid{grid-template-columns:1fr;} nav{padding:1rem 2rem;} .nav-links{display:none;} }
+        @media (max-width:768px) { .page-hero h1{font-size:2.5rem;} footer{flex-direction:column;gap:1.5rem;text-align:center;} }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../" class="logo">FORGE<span>.</span></a>
+        <ul class="nav-links"><li><a href="../programs/" class="active">Programs</a></li><li><a href="../about/">About</a></li><li><a href="../contact/">Contact</a></li></ul>
+        <a href="../contact/" class="nav-cta">Start Training</a>
+    </nav>
+
+    <section class="page-hero">
+        <span class="section-tag">Training Programs</span>
+        <h1>CHOOSE YOUR <span>PATH</span></h1>
+        <p>Science-based programs designed for real results. Every program is customized to your body, goals, and lifestyle.</p>
+    </section>
+
+    <section class="programs-section">
+        <div class="programs-grid">
+            <div class="program-card">
+                <div class="program-image" style="background-image:url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="program-content">
+                    <div class="program-icon"><img src="https://api.iconify.design/lucide:dumbbell.svg" alt=""></div>
+                    <h3>1-on-1 Training</h3>
+                    <p>Personalized training with your dedicated coach. Maximum attention, maximum results.</p>
+                    <ul class="program-features"><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Custom workout programming</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Form correction & coaching</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Nutrition guidance</li></ul>
+                </div>
+            </div>
+            <div class="program-card">
+                <div class="program-image" style="background-image:url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="program-content">
+                    <div class="program-icon"><img src="https://api.iconify.design/lucide:users.svg" alt=""></div>
+                    <h3>Group Classes</h3>
+                    <p>High-energy small group training. The motivation of a team with expert coaching.</p>
+                    <ul class="program-features"><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Max 8 people per class</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">HIIT, strength & conditioning</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Community accountability</li></ul>
+                </div>
+            </div>
+            <div class="program-card">
+                <div class="program-image" style="background-image:url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="program-content">
+                    <div class="program-icon"><img src="https://api.iconify.design/lucide:monitor.svg" alt=""></div>
+                    <h3>Online Coaching</h3>
+                    <p>Train anywhere with a custom program, weekly check-ins, and 24/7 messaging support.</p>
+                    <ul class="program-features"><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Custom app-based programming</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Weekly video check-ins</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Form review via video</li></ul>
+                </div>
+            </div>
+            <div class="program-card">
+                <div class="program-image" style="background-image:url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="program-content">
+                    <div class="program-icon"><img src="https://api.iconify.design/lucide:apple.svg" alt=""></div>
+                    <h3>Nutrition Coaching</h3>
+                    <p>Sustainable nutrition strategies that fuel your training and accelerate your results.</p>
+                    <ul class="program-features"><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Custom meal plans</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Macro tracking guidance</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Supplement recommendations</li></ul>
+                </div>
+            </div>
+            <div class="program-card">
+                <div class="program-image" style="background-image:url('https://images.unsplash.com/photo-1550345332-09e3ac987658?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="program-content">
+                    <div class="program-icon"><img src="https://api.iconify.design/lucide:flame.svg" alt=""></div>
+                    <h3>Body Transformation</h3>
+                    <p>12-week intensive program combining training, nutrition, and accountability for dramatic results.</p>
+                    <ul class="program-features"><li><img src="https://api.iconify.design/lucide:check.svg" alt="">5x/week training</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Full meal plan</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Weekly body composition</li></ul>
+                </div>
+            </div>
+            <div class="program-card">
+                <div class="program-image" style="background-image:url('https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="program-content">
+                    <div class="program-icon"><img src="https://api.iconify.design/lucide:zap.svg" alt=""></div>
+                    <h3>Sports Performance</h3>
+                    <p>Sport-specific training to enhance speed, agility, power, and competitive edge.</p>
+                    <ul class="program-features"><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Sport-specific drills</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Mobility & recovery</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Performance testing</li></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing-section">
+        <div class="header"><span class="section-tag">Pricing</span><h2>INVESTMENT IN YOURSELF</h2></div>
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Starter</h3><div class="price-amount">$149</div><div class="price-period">per month</div>
+                <ul class="price-features"><li><img src="https://api.iconify.design/lucide:check.svg" alt="">2 sessions per week</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Basic nutrition guide</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Monthly assessment</li></ul>
+                <button class="price-btn">Get Started</button>
+            </div>
+            <div class="price-card featured" style="padding-top:3.5rem;">
+                <h3>Transform</h3><div class="price-amount">$249</div><div class="price-period">per month</div>
+                <ul class="price-features"><li><img src="https://api.iconify.design/lucide:check.svg" alt="">4 sessions per week</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Custom meal plan</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Weekly check-ins</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">24/7 messaging</li></ul>
+                <button class="price-btn">Get Started</button>
+            </div>
+            <div class="price-card">
+                <h3>Elite</h3><div class="price-amount">$399</div><div class="price-period">per month</div>
+                <ul class="price-features"><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Unlimited sessions</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Full nutrition coaching</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Daily accountability</li><li><img src="https://api.iconify.design/lucide:check.svg" alt="">Recovery sessions</li></ul>
+                <button class="price-btn">Get Started</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>READY TO START?</h2>
+        <p>Book your free consultation and assessment. Let's build your personalized fitness plan together.</p>
+        <a href="../contact/" class="cta-btn">Book Free Consultation</a>
+    </section>
+
+    <footer>
+        <a href="../" class="logo">FORGE<span>.</span></a>
+        <div class="footer-links"><a href="../programs/">Programs</a><a href="../about/">About</a><a href="../contact/">Contact</a></div>
+        <div style="color:var(--gray-text);font-size:0.85rem;">© 2024 FORGE Fitness</div>
+    </footer>
+</body>
+</html>

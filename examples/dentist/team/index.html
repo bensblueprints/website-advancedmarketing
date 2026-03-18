@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team | Bright Smile Dental</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sky: #0ea5e9; --sky-light: #38bdf8; --sky-dark: #0284c7;
+            --mint: #14b8a6; --mint-light: #5eead4; --white: #ffffff;
+            --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-600: #475569; --gray-900: #0f172a;
+            --font-display: 'Quicksand', sans-serif; --font-body: 'DM Sans', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background: var(--white); color: var(--gray-900); overflow-x: hidden; }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1rem 4rem; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255,255,255,0.98); backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(14, 165, 233, 0.1);
+        }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+        .logo-icon {
+            width: 45px; height: 45px;
+            background: linear-gradient(135deg, var(--sky) 0%, var(--mint) 100%);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        }
+        .logo-icon img { width: 24px; height: 24px; filter: brightness(0) invert(1); }
+        .logo-text {
+            font-family: var(--font-display); font-size: 1.5rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--sky) 0%, var(--mint) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a {
+            color: var(--gray-600); text-decoration: none; font-weight: 500; font-size: 0.95rem;
+            transition: all 0.3s; position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+            background: linear-gradient(90deg, var(--sky), var(--mint)); transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--sky); }
+        .nav-links a.active { color: var(--sky); }
+        .nav-links a.active::after { width: 100%; }
+        .nav-cta {
+            background: linear-gradient(135deg, var(--sky) 0%, var(--sky-light) 100%);
+            color: var(--white); padding: 0.875rem 1.75rem; border-radius: 50px;
+            font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer;
+            transition: all 0.3s; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3); text-decoration: none;
+        }
+        .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(14, 165, 233, 0.4); }
+
+        .page-hero {
+            padding: 8rem 4rem 4rem; background: var(--gray-50); text-align: center;
+        }
+        .page-hero h1 {
+            font-family: var(--font-display); font-size: 3rem; font-weight: 700; margin-bottom: 1rem;
+        }
+        .page-hero h1 span {
+            background: linear-gradient(135deg, var(--sky) 0%, var(--mint) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .page-hero p { color: var(--gray-600); font-size: 1.15rem; max-width: 600px; margin: 0 auto; line-height: 1.8; }
+
+        .team-section { padding: 5rem 4rem; max-width: 1200px; margin: 0 auto; }
+
+        .team-member {
+            display: grid; grid-template-columns: 300px 1fr; gap: 3rem; align-items: center;
+            padding: 3rem; margin-bottom: 3rem; background: var(--white);
+            border-radius: 20px; border: 2px solid var(--gray-100);
+            transition: all 0.4s;
+        }
+        .team-member:hover {
+            border-color: var(--sky-light);
+            box-shadow: 0 20px 40px rgba(14, 165, 233, 0.1);
+        }
+        .team-member:nth-child(even) { direction: rtl; }
+        .team-member:nth-child(even) > * { direction: ltr; }
+
+        .team-photo {
+            width: 250px; height: 250px; border-radius: 50%; background-size: cover;
+            background-position: center; border: 5px solid var(--sky-light);
+            box-shadow: 0 15px 30px rgba(14, 165, 233, 0.2); margin: 0 auto;
+        }
+        .team-info h3 {
+            font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem;
+        }
+        .team-info .role {
+            color: var(--sky); font-weight: 600; font-size: 1.1rem; margin-bottom: 1rem;
+        }
+        .team-info p { color: var(--gray-600); line-height: 1.8; margin-bottom: 1.5rem; }
+        .credentials { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        .credential {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(20, 184, 166, 0.1) 100%);
+            padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600;
+            color: var(--sky-dark);
+        }
+        .credential img {
+            width: 16px; height: 16px;
+            filter: brightness(0) saturate(100%) invert(39%) sepia(79%) saturate(2127%) hue-rotate(176deg) brightness(96%) contrast(95%);
+        }
+
+        .cta-banner {
+            padding: 5rem 4rem; text-align: center;
+            background: linear-gradient(135deg, var(--sky) 0%, var(--mint) 100%); color: var(--white);
+        }
+        .cta-banner h2 { font-family: var(--font-display); font-size: 2.5rem; margin-bottom: 1rem; }
+        .cta-banner p { font-size: 1.15rem; opacity: 0.95; margin-bottom: 2rem; max-width: 550px; margin-left: auto; margin-right: auto; }
+        .cta-btn {
+            background: var(--white); color: var(--sky-dark); padding: 1.25rem 2.5rem;
+            border-radius: 50px; font-weight: 700; font-size: 1rem; border: none; cursor: pointer;
+            transition: all 0.3s; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;
+        }
+        .cta-btn img {
+            width: 20px; height: 20px;
+            filter: brightness(0) saturate(100%) invert(39%) sepia(79%) saturate(2127%) hue-rotate(176deg) brightness(96%) contrast(95%);
+        }
+        .cta-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 40px rgba(0,0,0,0.25); }
+
+        footer {
+            padding: 3rem 4rem; background: var(--gray-900); color: var(--white);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        footer .logo-icon { background: linear-gradient(135deg, var(--sky) 0%, var(--mint) 100%); }
+        footer .logo-text { -webkit-text-fill-color: var(--white); background: none; }
+        .footer-links { display: flex; gap: 2rem; }
+        .footer-links a { color: var(--gray-600); text-decoration: none; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--sky-light); }
+
+        @media (max-width: 1024px) {
+            .team-member { grid-template-columns: 1fr; text-align: center; }
+            .team-member:nth-child(even) { direction: ltr; }
+            .credentials { justify-content: center; }
+            nav { padding: 1rem 2rem; }
+            .nav-links { display: none; }
+            .page-hero { padding: 6rem 2rem 3rem; }
+            .page-hero h1 { font-size: 2.25rem; }
+        }
+        @media (max-width: 768px) {
+            .team-section { padding: 3rem 1.5rem; }
+            .team-member { padding: 2rem 1.5rem; }
+            .team-photo { width: 200px; height: 200px; }
+            .cta-banner { padding: 3rem 1.5rem; }
+            footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../" class="logo">
+            <div class="logo-icon">
+                <img src="https://api.iconify.design/lucide:smile.svg" alt="">
+            </div>
+            <div class="logo-text">Bright Smile</div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../services/">Services</a></li>
+            <li><a href="../team/" class="active">Our Team</a></li>
+            <li><a href="../patient-info/">Patient Info</a></li>
+            <li><a href="../contact/">Contact</a></li>
+        </ul>
+        <a href="../contact/" class="nav-cta">Book Appointment</a>
+    </nav>
+
+    <section class="page-hero">
+        <h1>Meet Our <span>Dental Team</span></h1>
+        <p>Our experienced team of dental professionals is dedicated to providing you with the highest quality care in a warm, welcoming environment.</p>
+    </section>
+
+    <section class="team-section">
+        <div class="team-member">
+            <div class="team-photo" style="background-image: url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=80&auto=format&fit=crop');"></div>
+            <div class="team-info">
+                <h3>Dr. Emily Chen, DDS</h3>
+                <p class="role">Lead Dentist & Practice Owner</p>
+                <p>Dr. Chen founded Bright Smile Dental with a vision to create a dental practice where patients feel truly cared for. With over 15 years of experience, she specializes in cosmetic and restorative dentistry, helping thousands of patients achieve their dream smiles. Her gentle approach and attention to detail have earned her recognition as one of the top dentists in the region.</p>
+                <div class="credentials">
+                    <span class="credential"><img src="https://api.iconify.design/lucide:graduation-cap.svg" alt="">Harvard School of Dental Medicine</span>
+                    <span class="credential"><img src="https://api.iconify.design/lucide:award.svg" alt="">ADA Fellow</span>
+                    <span class="credential"><img src="https://api.iconify.design/lucide:sparkles.svg" alt="">Cosmetic Dentistry</span>
+                    <span class="credential"><img src="https://api.iconify.design/lucide:heart.svg" alt="">Restorative Care</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="team-member">
+            <div class="team-photo" style="background-image: url('https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80&auto=format&fit=crop');"></div>
+            <div class="team-info">
+                <h3>Dr. Michael Rodriguez, DMD</h3>
+                <p class="role">Pediatric Dental Specialist</p>
+                <p>Dr. Rodriguez is board-certified in pediatric dentistry and is passionate about creating positive dental experiences for children. His warm personality and playful approach help young patients feel comfortable and even excited about their visits. He believes in building healthy habits early and educating families about preventive care.</p>
+                <div class="credentials">
+                    <span class="credential"><img src="https://api.iconify.design/lucide:graduation-cap.svg" alt="">Columbia University</span>
+                    <span class="credential"><img src="https://api.iconify.design/lucide:award.svg" alt="">Board Certified Pediatric</span>
+                    <span class="credential"><img src="https://api.iconify.design/lucide:baby.svg" alt="">Children's Dentistry</span>
+                    <span class="credential"><img src="https://api.iconify.design/lucide:shield-check.svg" alt="">Sedation Certified</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="team-member">
+            <div class="team-photo" style="background-image: url('https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&q=80&auto=format&fit=crop');"></div>
+            <div class="team-info">
+                <h3>Dr. Sarah Thompson, DDS</h3>
+                <p class="role">Orthodontist</p>
+                <p>Dr. Thompson is an Invisalign Diamond Provider and one of the most sought-after orthodontists in the area. She combines the art of smile design with the science of orthodontic treatment to create beautiful, functional results. With expertise in both traditional braces and clear aligners, she crafts personalized treatment plans for patients of all ages.</p>
+                <div class="credentials">
+                    <span class="credential"><img src="https://api.iconify.design/lucide:graduation-cap.svg" alt="">NYU College of Dentistry</span>
+                    <span class="credential"><img src="https://api.iconify.design/lucide:award.svg" alt="">Invisalign Diamond Provider</span>
+                    <span class="credential"><img src="https://api.iconify.design/lucide:align-center.svg" alt="">Orthodontics</span>
+                    <span class="credential"><img src="https://api.iconify.design/lucide:users.svg" alt="">All Ages</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <h2>Schedule With Our Team</h2>
+        <p>Experience the Bright Smile difference with our caring, experienced dental professionals.</p>
+        <a href="../contact/" class="cta-btn">
+            Book Your Visit
+            <img src="https://api.iconify.design/lucide:calendar.svg" alt="">
+        </a>
+    </section>
+
+    <footer>
+        <a href="../" class="logo">
+            <div class="logo-icon">
+                <img src="https://api.iconify.design/lucide:smile.svg" alt="">
+            </div>
+            <div class="logo-text">Bright Smile</div>
+        </a>
+        <div class="footer-links">
+            <a href="../services/">Services</a>
+            <a href="../team/">Our Team</a>
+            <a href="../patient-info/">Patient Info</a>
+            <a href="../contact/">Contact</a>
+        </div>
+        <div style="color: var(--gray-600); font-size: 0.85rem;">&copy; 2024 Bright Smile Dental</div>
+    </footer>
+</body>
+</html>

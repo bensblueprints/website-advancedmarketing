@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1397025095456457');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1397025095456457&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Summit Roofing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --charcoal: #151515;
+            --steel: #222222;
+            --concrete: #3a3a3a;
+            --silver: #888888;
+            --white: #f8f8f8;
+            --orange: #e85d04;
+            --orange-light: #f48c06;
+            --orange-dark: #d00000;
+            --font-display: 'Oswald', sans-serif;
+            --font-body: 'Source Sans 3', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background: var(--black); color: var(--white); }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+        }
+
+        .logo-icon img {
+            width: 20px;
+            height: 20px;
+            filter: brightness(0) invert(1);
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--silver);
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--orange); }
+
+        .nav-cta {
+            background: var(--orange);
+            color: var(--white);
+            padding: 0.875rem 1.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.8rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-cta:hover {
+            background: var(--orange-light);
+            transform: translateY(-2px);
+        }
+
+        /* Emergency Banner */
+        .emergency-banner {
+            margin-top: 73px;
+            background: var(--orange-dark);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .emergency-banner img {
+            width: 22px;
+            height: 22px;
+            filter: brightness(0) invert(1);
+        }
+
+        .emergency-banner p {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .emergency-banner a {
+            color: var(--white);
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            margin-left: 0.5rem;
+            transition: opacity 0.3s;
+        }
+
+        .emergency-banner a:hover { opacity: 0.8; }
+
+        /* Page Hero */
+        .page-hero {
+            padding: 5rem 5%;
+            background: var(--charcoal);
+            text-align: center;
+        }
+
+        .page-hero-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 0.75rem;
+        }
+
+        .page-hero h1 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .page-hero h1 span { color: var(--orange); }
+
+        .page-hero p {
+            font-size: 1.15rem;
+            color: var(--silver);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Contact Layout */
+        .contact-section {
+            padding: 5rem 5%;
+            background: var(--black);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 3rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Contact Form */
+        .contact-form-wrapper {
+            background: var(--charcoal);
+            padding: 3rem;
+            border: 1px solid var(--concrete);
+        }
+
+        .form-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-subtitle {
+            color: var(--silver);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--silver);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--steel);
+            border: 1px solid var(--concrete);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--orange);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--concrete);
+        }
+
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 2.5rem;
+        }
+
+        .form-group select option {
+            background: var(--steel);
+            color: var(--white);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            background: var(--orange);
+            color: var(--white);
+            padding: 1.125rem 2.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            font-family: var(--font-body);
+        }
+
+        .form-submit:hover {
+            background: var(--orange-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(232, 93, 4, 0.3);
+        }
+
+        /* Contact Sidebar */
+        .contact-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--charcoal);
+            border: 1px solid var(--concrete);
+            padding: 2rem;
+        }
+
+        .info-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-icon img {
+            width: 20px;
+            height: 20px;
+            filter: brightness(0) invert(1);
+        }
+
+        .info-card-header h3 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .info-card p,
+        .info-card a {
+            color: var(--silver);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+        }
+
+        .info-card a:hover { color: var(--orange); }
+
+        .info-card .info-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--orange);
+            margin-top: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-card .info-label:first-child {
+            margin-top: 0;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 0.25rem 1rem;
+        }
+
+        .hours-grid span {
+            color: var(--silver);
+            font-size: 0.9rem;
+        }
+
+        .hours-grid .day {
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        /* Map Placeholder */
+        .map-placeholder {
+            background: var(--steel);
+            border: 1px solid var(--concrete);
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .map-placeholder img {
+            width: 32px;
+            height: 32px;
+            filter: brightness(0) invert(1);
+            opacity: 0.4;
+        }
+
+        .map-placeholder span {
+            color: var(--silver);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Service Area */
+        .service-area-section {
+            padding: 5rem 5%;
+            background: var(--charcoal);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .area-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .area-tag {
+            background: var(--steel);
+            border: 1px solid var(--concrete);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .area-tag:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            padding: 5rem 5%;
+            background: url('https://images.unsplash.com/photo-1632759145351-1d592919f522?w=1600&q=80&auto=format&fit=crop') center/cover;
+            position: relative;
+            text-align: center;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(232, 93, 4, 0.9);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-banner h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .cta-banner p {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-phone {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 1rem;
+            transition: opacity 0.3s;
+        }
+
+        .cta-phone:hover { opacity: 0.8; }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            padding: 4rem 5%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--concrete);
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .footer-logo .logo-icon {
+            width: 36px;
+            height: 36px;
+        }
+
+        .footer-logo span {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--silver);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--orange); }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copyright {
+            color: var(--silver);
+            font-size: 0.85rem;
+        }
+
+        .footer-certifications {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .certification-badge {
+            width: 60px;
+            height: 40px;
+            background: var(--steel);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .certification-badge img {
+            height: 24px;
+            filter: brightness(0) invert(1);
+            opacity: 0.6;
+        }
+
+        /* Mobile hamburger */
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .area-grid { grid-template-columns: repeat(2, 1fr); }
+            nav { padding: 1rem 5%; }
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 { font-size: 2.5rem; }
+            .page-hero { padding: 3rem 5%; }
+            .contact-section { padding: 3rem 5%; }
+            .contact-form-wrapper { padding: 2rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .area-grid { grid-template-columns: 1fr 1fr; }
+            .section-title { font-size: 2rem; }
+            .emergency-banner { flex-wrap: wrap; text-align: center; justify-content: center; }
+            .cta-banner h2 { font-size: 2rem; }
+            .cta-phone { font-size: 2rem; }
+            footer { padding: 3rem 5%; }
+            .footer-content, .footer-bottom { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/examples/roofer/" class="logo">
+            <div class="logo-icon">
+                <img src="https://api.iconify.design/lucide:home.svg" alt="">
+            </div>
+            <span class="logo-text">Summit Roofing</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/examples/roofer/services/">Services</a></li>
+            <li><a href="/examples/roofer/gallery/">Gallery</a></li>
+            <li><a href="/examples/roofer/about/">About</a></li>
+            <li><a href="/examples/roofer/contact/" class="active">Contact</a></li>
+        </ul>
+        <a href="/examples/roofer/contact/" class="nav-cta">Free Estimate</a>
+        <button class="mobile-toggle" onclick="document.querySelector('.nav-links').style.display=document.querySelector('.nav-links').style.display==='flex'?'none':'flex'">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div class="emergency-banner">
+        <img src="https://api.iconify.design/lucide:alert-triangle.svg" alt="">
+        <p>Roof Emergency? We're available 24/7 for urgent storm damage and leak repairs.</p>
+        <a href="tel:+15124567890">(512) 456-7890</a>
+    </div>
+
+    <section class="page-hero">
+        <div class="page-hero-label">Get In Touch</div>
+        <h1>Contact <span>Summit Roofing</span></h1>
+        <p>Ready to protect your property? Fill out the form below or give us a call. We respond to all inquiries within 2 hours during business hours.</p>
+    </section>
+
+    <section class="contact-section">
+        <div class="contact-grid">
+            <!-- Contact Form -->
+            <div class="contact-form-wrapper">
+                <h2 class="form-title">Request a Free Estimate</h2>
+                <p class="form-subtitle">Fill out the form and one of our roofing specialists will be in touch shortly.</p>
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" placeholder="John Smith" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="(512) 555-0123" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Needed</label>
+                            <select id="service" name="service">
+                                <option value="">Select a service...</option>
+                                <option value="installation">Roof Installation</option>
+                                <option value="repair">Roof Repair</option>
+                                <option value="inspection">Roof Inspection</option>
+                                <option value="commercial">Commercial Roofing</option>
+                                <option value="gutters">Gutter Services</option>
+                                <option value="siding">Siding & Exterior</option>
+                                <option value="emergency">Emergency Service</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Project Details</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your project, the type of property, any specific concerns, and your preferred timeline..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Submit Request</button>
+                </form>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="contact-sidebar">
+                <!-- Office Info -->
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <div class="info-icon">
+                            <img src="https://api.iconify.design/lucide:map-pin.svg" alt="">
+                        </div>
+                        <h3>Our Office</h3>
+                    </div>
+                    <p>4821 Cedar Ridge Drive<br>Suite 102<br>Austin, TX 78745</p>
+                </div>
+
+                <!-- Contact Details -->
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <div class="info-icon">
+                            <img src="https://api.iconify.design/lucide:phone.svg" alt="">
+                        </div>
+                        <h3>Get in Touch</h3>
+                    </div>
+                    <div class="info-label">Phone</div>
+                    <a href="tel:+15124567890">(512) 456-7890</a>
+                    <div class="info-label">Email</div>
+                    <a href="mailto:info@summitroofingco.com">info@summitroofingco.com</a>
+                    <div class="info-label">Emergency Line</div>
+                    <a href="tel:+15124567891">(512) 456-7891</a>
+                </div>
+
+                <!-- Hours -->
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <div class="info-icon">
+                            <img src="https://api.iconify.design/lucide:clock.svg" alt="">
+                        </div>
+                        <h3>Business Hours</h3>
+                    </div>
+                    <div class="hours-grid">
+                        <span class="day">Mon - Fri</span>
+                        <span>7:00 AM - 6:00 PM</span>
+                        <span class="day">Saturday</span>
+                        <span>8:00 AM - 2:00 PM</span>
+                        <span class="day">Sunday</span>
+                        <span>Closed</span>
+                        <span class="day">Emergency</span>
+                        <span>24/7 Available</span>
+                    </div>
+                </div>
+
+                <!-- Map Placeholder -->
+                <div class="map-placeholder">
+                    <img src="https://api.iconify.design/lucide:map.svg" alt="">
+                    <span>Service Area Map</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Area -->
+    <section class="service-area-section">
+        <div class="section-header">
+            <div class="section-label">Where We Work</div>
+            <h2 class="section-title">Service Area</h2>
+        </div>
+        <div class="area-grid">
+            <div class="area-tag">Austin</div>
+            <div class="area-tag">Round Rock</div>
+            <div class="area-tag">Cedar Park</div>
+            <div class="area-tag">Georgetown</div>
+            <div class="area-tag">Pflugerville</div>
+            <div class="area-tag">Leander</div>
+            <div class="area-tag">Lakeway</div>
+            <div class="area-tag">Bee Cave</div>
+            <div class="area-tag">Dripping Springs</div>
+            <div class="area-tag">Kyle</div>
+            <div class="area-tag">Buda</div>
+            <div class="area-tag">San Marcos</div>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <div class="cta-content">
+            <h2>Call Us Today</h2>
+            <p>Prefer to talk to someone directly? Our team is standing by to answer your questions and schedule your free inspection.</p>
+            <a href="tel:+15124567890" class="cta-phone">(512) 456-7890</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <a href="/examples/roofer/" class="footer-logo">
+                <div class="logo-icon">
+                    <img src="https://api.iconify.design/lucide:home.svg" alt="">
+                </div>
+                <span>Summit Roofing</span>
+            </a>
+            <div class="footer-links">
+                <a href="/examples/roofer/services/">Services</a>
+                <a href="/examples/roofer/gallery/">Gallery</a>
+                <a href="/examples/roofer/about/">About</a>
+                <a href="/examples/roofer/contact/">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">&copy; 2024 Summit Roofing Co. All rights reserved.</div>
+            <div class="footer-certifications">
+                <div class="certification-badge">
+                    <img src="https://api.iconify.design/lucide:award.svg" alt="">
+                </div>
+                <div class="certification-badge">
+                    <img src="https://api.iconify.design/lucide:shield-check.svg" alt="">
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

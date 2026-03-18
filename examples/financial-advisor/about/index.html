@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Pinnacle Wealth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --navy:#0c1222;--navy-light:#162035;--blue:#2563eb;--gold:#c9a227;--gold-light:#dcc15c;--white:#ffffff;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-400:#94a3b8;--gray-500:#64748b;--font-display:'Cormorant Garamond',Georgia,serif;--font-body:'Outfit',sans-serif; }
+        * { margin:0;padding:0;box-sizing:border-box; } html { scroll-behavior:smooth; } body { font-family:var(--font-body);background:var(--white);color:var(--navy); }
+        nav { position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.25rem 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.98);backdrop-filter:blur(10px);border-bottom:1px solid var(--gray-100); }
+        .logo { display:flex;align-items:center;gap:0.75rem;text-decoration:none;color:var(--navy); }
+        .logo-icon { width:44px;height:44px;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center; }
+        .logo-icon img { width:22px;height:22px;filter:brightness(0); }
+        .logo-text { font-family:var(--font-display);font-size:1.6rem;font-weight:600; }
+        .nav-links { display:flex;gap:2.5rem;list-style:none; }
+        .nav-links a { color:var(--gray-500);text-decoration:none;font-weight:500;font-size:0.9rem;transition:color 0.3s; }
+        .nav-links a:hover,.nav-links a.active { color:var(--navy); }
+        .nav-cta { background:var(--navy);color:var(--white);padding:0.875rem 1.75rem;font-weight:600;font-size:0.9rem;border:none;cursor:pointer;text-decoration:none; }
+
+        .page-hero { padding:8rem 5% 4rem;text-align:center;background:var(--gray-50); }
+        .section-tag { display:inline-flex;align-items:center;gap:0.5rem;font-size:0.85rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:var(--gold);margin-bottom:1rem; }
+        .section-tag::before,.section-tag::after { content:'';width:30px;height:1px;background:var(--gold); }
+        .page-hero h1 { font-family:var(--font-display);font-size:3rem;font-weight:600;margin-bottom:1rem; }
+        .page-hero p { font-size:1.1rem;color:var(--gray-500);max-width:600px;margin:0 auto;line-height:1.8; }
+
+        .story-section { padding:5rem 5%; }
+        .story-grid { display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1200px;margin:0 auto; }
+        .story-image { height:450px;background:url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&q=80&auto=format&fit=crop') center/cover; }
+        .story-content h2 { font-family:var(--font-display);font-size:2.5rem;font-weight:600;margin-bottom:1.5rem; }
+        .story-content p { color:var(--gray-500);line-height:1.8;margin-bottom:1.5rem; }
+
+        .team-section { padding:5rem 5%;background:var(--gray-50); }
+        .team-section .header { text-align:center;margin-bottom:3rem; }
+        .team-section h2 { font-family:var(--font-display);font-size:2.5rem;font-weight:600; }
+        .team-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;max-width:1200px;margin:0 auto; }
+        .team-card { text-align:center;transition:all 0.4s; }
+        .team-card:hover { transform:translateY(-8px); }
+        .team-image { height:300px;background-size:cover;background-position:center top;margin-bottom:1.5rem;position:relative; }
+        .team-image::after { content:'';position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(to top,var(--gray-50),transparent); }
+        .team-info h3 { font-family:var(--font-display);font-size:1.5rem;font-weight:600;margin-bottom:0.25rem; }
+        .team-info .role { color:var(--gold);font-size:0.9rem;font-weight:500;margin-bottom:0.5rem; }
+        .team-info p { color:var(--gray-500);font-size:0.85rem;line-height:1.6; }
+
+        .philosophy-section { padding:5rem 5%;background:var(--navy);color:var(--white); }
+        .philosophy-grid { display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1200px;margin:0 auto; }
+        .philosophy-content h2 { font-family:var(--font-display);font-size:2.5rem;font-weight:600;margin-bottom:1.5rem; }
+        .philosophy-content p { color:var(--gray-400);line-height:1.8;margin-bottom:1.5rem; }
+        .philosophy-features { list-style:none; }
+        .philosophy-features li { display:flex;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,0.1); }
+        .philosophy-features li:last-child { border-bottom:none; }
+        .feature-icon { width:36px;height:36px;background:rgba(201,162,39,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+        .feature-icon img { width:18px;height:18px;filter:brightness(0) saturate(100%) invert(71%) sepia(64%) saturate(495%) hue-rotate(12deg) brightness(94%) contrast(86%); }
+        .feature-text { font-weight:500; }
+
+        footer { padding:4rem 5%;background:var(--navy);color:var(--white); }
+        .footer-content { display:flex;justify-content:space-between;align-items:center; }
+        .footer-logo { font-family:var(--font-display);font-size:1.5rem;font-weight:600; }
+        .footer-links { display:flex;gap:2rem; }
+        .footer-links a { color:var(--gray-400);text-decoration:none;font-size:0.9rem;transition:color 0.3s; }
+        .footer-links a:hover { color:var(--white); }
+        .footer-legal { font-size:0.75rem;color:var(--gray-500);max-width:350px;text-align:right; }
+
+        @media (max-width:1024px) { .story-grid,.philosophy-grid{grid-template-columns:1fr;} .team-grid{grid-template-columns:repeat(2,1fr);} nav{padding:1rem 5%;} .nav-links{display:none;} }
+        @media (max-width:768px) { .team-grid{grid-template-columns:1fr;} .page-hero h1{font-size:2.25rem;} .footer-content{flex-direction:column;gap:1.5rem;text-align:center;} .footer-legal{max-width:100%;text-align:center;} }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../" class="logo"><div class="logo-icon"><img src="https://api.iconify.design/lucide:mountain.svg" alt=""></div><div class="logo-text">Pinnacle Wealth</div></a>
+        <ul class="nav-links"><li><a href="../services/">Services</a></li><li><a href="../about/" class="active">About</a></li><li><a href="../contact/">Contact</a></li></ul>
+        <a href="../contact/" class="nav-cta">Free Consultation</a>
+    </nav>
+
+    <section class="page-hero">
+        <div class="section-tag">About Us</div>
+        <h1>About Pinnacle Wealth</h1>
+        <p>A trusted partner in wealth management for over 25 years, helping families build and protect their financial legacies.</p>
+    </section>
+
+    <section class="story-section">
+        <div class="story-grid">
+            <div class="story-image"></div>
+            <div class="story-content">
+                <h2>Our Firm</h2>
+                <p>Founded in 1999 by Michael Richardson, Pinnacle Wealth Advisors was built on a fiduciary commitment to always put our clients' interests first. With $2.1 billion in assets under management, we serve over 500 families across the nation.</p>
+                <p>Our team of credentialed advisors -- including CFPs, CFAs, and CPAs -- brings diverse expertise to every client relationship. We believe in comprehensive financial planning that considers every aspect of your financial life.</p>
+                <p>As an independent firm, we're free from product quotas and sales pressure. Our only obligation is to you and your financial wellbeing.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="header"><div class="section-tag">Our Team</div><h2>Meet Your Advisors</h2></div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-image" style="background-image:url('https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="team-info"><h3>Michael Richardson</h3><div class="role">Founder & CEO, CFP</div><p>25+ years in wealth management. Former Goldman Sachs VP.</p></div>
+            </div>
+            <div class="team-card">
+                <div class="team-image" style="background-image:url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="team-info"><h3>Sarah Whitmore</h3><div class="role">Chief Investment Officer, CFA</div><p>Portfolio strategy expert with 18 years experience.</p></div>
+            </div>
+            <div class="team-card">
+                <div class="team-image" style="background-image:url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="team-info"><h3>David Chen</h3><div class="role">Senior Wealth Advisor, CFP</div><p>Specializes in executive compensation and equity planning.</p></div>
+            </div>
+            <div class="team-card">
+                <div class="team-image" style="background-image:url('https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="team-info"><h3>Jennifer Adams</h3><div class="role">Estate Planning Director</div><p>Trust and estate attorney with 15 years experience.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="philosophy-section">
+        <div class="philosophy-grid">
+            <div class="philosophy-content">
+                <div class="section-tag" style="color:var(--gold);">Our Philosophy</div>
+                <h2>A Partnership Built on Trust</h2>
+                <p>We believe wealth management is about more than numbers. It's about understanding your dreams, protecting what matters most, and building a legacy that reflects your values.</p>
+                <ul class="philosophy-features">
+                    <li><div class="feature-icon"><img src="https://api.iconify.design/lucide:check.svg" alt=""></div><span class="feature-text">Fiduciary Responsibility</span></li>
+                    <li><div class="feature-icon"><img src="https://api.iconify.design/lucide:check.svg" alt=""></div><span class="feature-text">Transparent Fee Structure</span></li>
+                    <li><div class="feature-icon"><img src="https://api.iconify.design/lucide:check.svg" alt=""></div><span class="feature-text">Personalized Strategies</span></li>
+                    <li><div class="feature-icon"><img src="https://api.iconify.design/lucide:check.svg" alt=""></div><span class="feature-text">Quarterly Performance Reviews</span></li>
+                </ul>
+            </div>
+            <div style="height:400px;background:url('https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=600&q=80&auto=format&fit=crop') center/cover;"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Pinnacle Wealth</div>
+            <div class="footer-links"><a href="../services/">Services</a><a href="../about/">About</a><a href="../contact/">Contact</a></div>
+            <div class="footer-legal">Investment advisory services offered through Pinnacle Wealth Advisors, a registered investment adviser.</div>
+        </div>
+    </footer>
+</body>
+</html>

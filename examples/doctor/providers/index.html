@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1397025095456457');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1397025095456457&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Doctors | Clearview Medical</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --blue: #0284c7;
+            --blue-light: #38bdf8;
+            --sky: #e0f2fe;
+            --sky-pale: #f0f9ff;
+            --teal: #0d9488;
+            --teal-light: #2dd4bf;
+            --white: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-300: #cbd5e1;
+            --gray-500: #64748b;
+            --gray-700: #334155;
+            --gray-900: #0f172a;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'Source Sans 3', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background: var(--white); color: var(--gray-900); }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--blue), var(--teal));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon img {
+            width: 22px;
+            height: 22px;
+            filter: brightness(0) invert(1);
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .logo-text span { color: var(--teal); }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray-500);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--blue); }
+
+        .nav-cta {
+            background: var(--blue);
+            color: var(--white);
+            padding: 0.875rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-cta:hover {
+            background: var(--teal);
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 10rem 5% 4rem;
+            background: var(--gray-50);
+            text-align: center;
+        }
+
+        .page-header .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--teal);
+            margin-bottom: 1rem;
+        }
+
+        .page-header .section-tag::before,
+        .page-header .section-tag::after {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background: var(--teal);
+        }
+
+        .page-header h1 {
+            font-family: var(--font-display);
+            font-size: 3.25rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            color: var(--gray-500);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Doctors Section */
+        .doctors-section {
+            padding: 5rem 5%;
+            background: var(--white);
+        }
+
+        .doctor-card {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 3rem;
+            max-width: 1100px;
+            margin: 0 auto 4rem;
+            background: var(--gray-50);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid transparent;
+        }
+
+        .doctor-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .doctor-card:hover {
+            border-color: var(--sky);
+            box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+        }
+
+        .doctor-photo {
+            height: 100%;
+            min-height: 420px;
+            background-size: cover;
+            background-position: center top;
+            position: relative;
+        }
+
+        .doctor-photo .badge {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            background: var(--teal);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .doctor-photo .badge img {
+            width: 14px;
+            height: 14px;
+            filter: brightness(0) invert(1);
+        }
+
+        .doctor-info {
+            padding: 3rem 3rem 3rem 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .doctor-info h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--navy);
+            margin-bottom: 0.25rem;
+        }
+
+        .doctor-specialty {
+            color: var(--teal);
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .doctor-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .doctor-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .doctor-detail-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--sky);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .doctor-detail-icon img {
+            width: 16px;
+            height: 16px;
+            filter: brightness(0) saturate(100%) invert(41%) sepia(52%) saturate(5765%) hue-rotate(177deg) brightness(97%) contrast(101%);
+        }
+
+        .doctor-detail span {
+            color: var(--gray-700);
+            font-size: 0.95rem;
+        }
+
+        .doctor-detail strong {
+            color: var(--navy);
+        }
+
+        .doctor-bio {
+            color: var(--gray-500);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .doctor-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--blue);
+            color: var(--white);
+            padding: 0.875rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            width: fit-content;
+        }
+
+        .doctor-cta:hover {
+            background: var(--teal);
+        }
+
+        .doctor-cta img {
+            width: 16px;
+            height: 16px;
+            filter: brightness(0) invert(1);
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--teal), var(--blue));
+            padding: 5rem;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta-banner h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-banner p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .cta-btn {
+            background: var(--white);
+            color: var(--teal);
+            padding: 1.25rem 2.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 5%;
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 600;
+        }
+
+        .footer-logo span { color: var(--teal-light); }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-300);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--white); }
+
+        .footer-copyright {
+            color: var(--gray-500);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .doctor-card { grid-template-columns: 1fr; }
+            .doctor-photo { min-height: 350px; }
+            .doctor-info { padding: 2rem; }
+            .nav-links { display: none; }
+            .page-header h1 { font-size: 2.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .page-header { padding: 8rem 5% 3rem; }
+            .page-header h1 { font-size: 2rem; }
+            .doctor-photo { min-height: 300px; }
+            .doctor-info h2 { font-size: 1.5rem; }
+            .cta-banner { padding: 3rem; }
+            .cta-banner h2 { font-size: 2rem; }
+            .footer-content { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../" class="logo">
+            <div class="logo-icon">
+                <img src="https://api.iconify.design/lucide:heart-pulse.svg" alt="">
+            </div>
+            <div class="logo-text">Clear<span>view</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../services/">Services</a></li>
+            <li><a href="../providers/" class="active">Our Doctors</a></li>
+            <li><a href="../patient-resources/">Patient Resources</a></li>
+            <li><a href="../contact/">Contact</a></li>
+        </ul>
+        <a href="../contact/" class="nav-cta">Book Appointment</a>
+    </nav>
+
+    <section class="page-header">
+        <div class="section-tag">Our Providers</div>
+        <h1>Meet Your Care Team</h1>
+        <p>Our board-certified physicians bring decades of combined experience and a shared commitment to delivering exceptional, patient-centered healthcare.</p>
+    </section>
+
+    <section class="doctors-section">
+        <!-- Doctor 1 -->
+        <div class="doctor-card">
+            <div class="doctor-photo" style="background-image: url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80&auto=format&fit=crop');">
+                <div class="badge">
+                    <img src="https://api.iconify.design/lucide:check-circle.svg" alt="">
+                    Accepting New Patients
+                </div>
+            </div>
+            <div class="doctor-info">
+                <h2>Dr. Sarah Mitchell, MD, FACP</h2>
+                <div class="doctor-specialty">Internal Medicine &amp; Primary Care</div>
+                <div class="doctor-details">
+                    <div class="doctor-detail">
+                        <div class="doctor-detail-icon">
+                            <img src="https://api.iconify.design/lucide:graduation-cap.svg" alt="">
+                        </div>
+                        <span><strong>Education:</strong> Johns Hopkins University School of Medicine</span>
+                    </div>
+                    <div class="doctor-detail">
+                        <div class="doctor-detail-icon">
+                            <img src="https://api.iconify.design/lucide:building.svg" alt="">
+                        </div>
+                        <span><strong>Residency:</strong> Massachusetts General Hospital</span>
+                    </div>
+                    <div class="doctor-detail">
+                        <div class="doctor-detail-icon">
+                            <img src="https://api.iconify.design/lucide:award.svg" alt="">
+                        </div>
+                        <span><strong>Board Certified:</strong> American Board of Internal Medicine</span>
+                    </div>
+                </div>
+                <p class="doctor-bio">Dr. Mitchell founded Clearview Medical with a vision of healthcare that puts patients first. With over 15 years of clinical experience, she specializes in preventive medicine, chronic disease management, and women's health. She is passionate about building long-term relationships with patients and empowering them to take an active role in their wellness.</p>
+                <a href="../contact/" class="doctor-cta">
+                    Book with Dr. Mitchell
+                    <img src="https://api.iconify.design/lucide:arrow-right.svg" alt="">
+                </a>
+            </div>
+        </div>
+
+        <!-- Doctor 2 -->
+        <div class="doctor-card">
+            <div class="doctor-photo" style="background-image: url('https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=80&auto=format&fit=crop');">
+                <div class="badge">
+                    <img src="https://api.iconify.design/lucide:check-circle.svg" alt="">
+                    Accepting New Patients
+                </div>
+            </div>
+            <div class="doctor-info">
+                <h2>Dr. James Chen, MD, FAAFP</h2>
+                <div class="doctor-specialty">Family Medicine</div>
+                <div class="doctor-details">
+                    <div class="doctor-detail">
+                        <div class="doctor-detail-icon">
+                            <img src="https://api.iconify.design/lucide:graduation-cap.svg" alt="">
+                        </div>
+                        <span><strong>Education:</strong> Stanford University School of Medicine</span>
+                    </div>
+                    <div class="doctor-detail">
+                        <div class="doctor-detail-icon">
+                            <img src="https://api.iconify.design/lucide:building.svg" alt="">
+                        </div>
+                        <span><strong>Residency:</strong> UCSF Medical Center</span>
+                    </div>
+                    <div class="doctor-detail">
+                        <div class="doctor-detail-icon">
+                            <img src="https://api.iconify.design/lucide:award.svg" alt="">
+                        </div>
+                        <span><strong>Board Certified:</strong> American Board of Family Medicine</span>
+                    </div>
+                </div>
+                <p class="doctor-bio">Dr. Chen brings a holistic approach to family medicine, caring for patients from childhood through adulthood. With a special interest in men's health and sports medicine, he works closely with patients to develop practical wellness strategies. He is known for his thorough approach and ability to explain complex medical topics in plain language.</p>
+                <a href="../contact/" class="doctor-cta">
+                    Book with Dr. Chen
+                    <img src="https://api.iconify.design/lucide:arrow-right.svg" alt="">
+                </a>
+            </div>
+        </div>
+
+        <!-- Doctor 3 -->
+        <div class="doctor-card">
+            <div class="doctor-photo" style="background-image: url('https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=600&q=80&auto=format&fit=crop');">
+                <div class="badge">
+                    <img src="https://api.iconify.design/lucide:check-circle.svg" alt="">
+                    Accepting New Patients
+                </div>
+            </div>
+            <div class="doctor-info">
+                <h2>Dr. Emily Rodriguez, MD, FAAP</h2>
+                <div class="doctor-specialty">Pediatrics &amp; Adolescent Medicine</div>
+                <div class="doctor-details">
+                    <div class="doctor-detail">
+                        <div class="doctor-detail-icon">
+                            <img src="https://api.iconify.design/lucide:graduation-cap.svg" alt="">
+                        </div>
+                        <span><strong>Education:</strong> Columbia University Vagelos College of Physicians</span>
+                    </div>
+                    <div class="doctor-detail">
+                        <div class="doctor-detail-icon">
+                            <img src="https://api.iconify.design/lucide:building.svg" alt="">
+                        </div>
+                        <span><strong>Residency:</strong> Children's Hospital of Philadelphia</span>
+                    </div>
+                    <div class="doctor-detail">
+                        <div class="doctor-detail-icon">
+                            <img src="https://api.iconify.design/lucide:award.svg" alt="">
+                        </div>
+                        <span><strong>Board Certified:</strong> American Board of Pediatrics</span>
+                    </div>
+                </div>
+                <p class="doctor-bio">Dr. Rodriguez is dedicated to providing compassionate, evidence-based care for children from newborns through age 18. She has a special focus on developmental milestones, childhood nutrition, and adolescent mental health. Parents appreciate her warm bedside manner and her ability to make even the most anxious young patients feel comfortable and safe.</p>
+                <a href="../contact/" class="doctor-cta">
+                    Book with Dr. Rodriguez
+                    <img src="https://api.iconify.design/lucide:arrow-right.svg" alt="">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <h2>Ready to Meet Your New Doctor?</h2>
+        <p>We are currently accepting new patients. Schedule your first appointment today and experience the Clearview difference.</p>
+        <a href="../contact/" class="cta-btn">Book Your First Visit</a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Clear<span>view</span> Medical</div>
+            <div class="footer-links">
+                <a href="../">Home</a>
+                <a href="../services/">Services</a>
+                <a href="../providers/">Our Doctors</a>
+                <a href="../patient-resources/">Patient Resources</a>
+                <a href="../contact/">Contact</a>
+            </div>
+            <div class="footer-copyright">2024 Clearview Medical. All rights reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

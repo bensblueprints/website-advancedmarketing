@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1397025095456457');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1397025095456457&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Resources | Clearview Medical</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --blue: #0284c7;
+            --blue-light: #38bdf8;
+            --sky: #e0f2fe;
+            --sky-pale: #f0f9ff;
+            --teal: #0d9488;
+            --teal-light: #2dd4bf;
+            --white: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-300: #cbd5e1;
+            --gray-500: #64748b;
+            --gray-700: #334155;
+            --gray-900: #0f172a;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'Source Sans 3', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background: var(--white); color: var(--gray-900); }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--blue), var(--teal));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon img {
+            width: 22px;
+            height: 22px;
+            filter: brightness(0) invert(1);
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .logo-text span { color: var(--teal); }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray-500);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--blue); }
+
+        .nav-cta {
+            background: var(--blue);
+            color: var(--white);
+            padding: 0.875rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-cta:hover {
+            background: var(--teal);
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 10rem 5% 4rem;
+            background: var(--gray-50);
+            text-align: center;
+        }
+
+        .page-header .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--teal);
+            margin-bottom: 1rem;
+        }
+
+        .page-header .section-tag::before,
+        .page-header .section-tag::after {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background: var(--teal);
+        }
+
+        .page-header h1 {
+            font-family: var(--font-display);
+            font-size: 3.25rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            color: var(--gray-500);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Resource Sections */
+        .resource-section {
+            padding: 5rem 5%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .resource-section:nth-child(odd) {
+            background: var(--white);
+        }
+
+        .resource-section-full {
+            padding: 5rem 5%;
+        }
+
+        .resource-section-full:nth-child(even) {
+            background: var(--gray-50);
+        }
+
+        .resource-section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-icon-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-icon-box {
+            width: 56px;
+            height: 56px;
+            background: var(--sky);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-icon-box img {
+            width: 26px;
+            height: 26px;
+            filter: brightness(0) saturate(100%) invert(41%) sepia(52%) saturate(5765%) hue-rotate(177deg) brightness(97%) contrast(101%);
+        }
+
+        .section-icon-header h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--navy);
+        }
+
+        .resource-text {
+            color: var(--gray-500);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            max-width: 700px;
+        }
+
+        /* New Patient Forms */
+        .forms-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .form-card {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 1.75rem;
+            border: 1px solid var(--gray-100);
+            transition: all 0.3s;
+        }
+
+        .form-card:hover {
+            border-color: var(--sky);
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+        }
+
+        .form-card-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--sky);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .form-card-icon img {
+            width: 20px;
+            height: 20px;
+            filter: brightness(0) saturate(100%) invert(41%) sepia(52%) saturate(5765%) hue-rotate(177deg) brightness(97%) contrast(101%);
+        }
+
+        .form-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-card p {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Insurance List */
+        .insurance-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .insurance-item {
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        .insurance-item:hover {
+            border-color: var(--blue);
+            background: var(--sky-pale);
+        }
+
+        .insurance-check {
+            width: 24px;
+            height: 24px;
+            background: var(--teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .insurance-check img {
+            width: 14px;
+            height: 14px;
+            filter: brightness(0) invert(1);
+        }
+
+        .insurance-item span {
+            font-weight: 500;
+            color: var(--gray-700);
+            font-size: 0.95rem;
+        }
+
+        .insurance-note {
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            background: var(--sky-pale);
+            border-radius: 10px;
+            border-left: 4px solid var(--blue);
+            color: var(--gray-700);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .insurance-note strong {
+            color: var(--navy);
+        }
+
+        /* Patient Portal */
+        .portal-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: var(--navy);
+            border-radius: 20px;
+            overflow: hidden;
+            padding: 3rem;
+            align-items: center;
+        }
+
+        .portal-content h3 {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .portal-content p {
+            color: var(--gray-300);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .portal-features {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .portal-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .portal-feature-icon {
+            width: 28px;
+            height: 28px;
+            background: rgba(45, 212, 191, 0.2);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .portal-feature-icon img {
+            width: 14px;
+            height: 14px;
+            filter: brightness(0) saturate(100%) invert(83%) sepia(48%) saturate(563%) hue-rotate(116deg) brightness(92%) contrast(87%);
+        }
+
+        .portal-feature span {
+            color: var(--gray-300);
+            font-size: 0.95rem;
+        }
+
+        .portal-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--teal);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .portal-btn:hover {
+            background: var(--teal-light);
+            transform: translateY(-2px);
+        }
+
+        .portal-btn img {
+            width: 16px;
+            height: 16px;
+            filter: brightness(0) invert(1);
+        }
+
+        .portal-image {
+            background: var(--navy-light);
+            border-radius: 16px;
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .portal-image-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(45, 212, 191, 0.15);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .portal-image-icon img {
+            width: 40px;
+            height: 40px;
+            filter: brightness(0) saturate(100%) invert(83%) sepia(48%) saturate(563%) hue-rotate(116deg) brightness(92%) contrast(87%);
+        }
+
+        .portal-image span {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        /* FAQ */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .faq-item {
+            background: var(--gray-50);
+            border-radius: 12px;
+            border: 1px solid var(--gray-100);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: var(--sky);
+        }
+
+        .faq-question {
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.05rem;
+        }
+
+        .faq-question img {
+            width: 20px;
+            height: 20px;
+            filter: brightness(0) saturate(100%) invert(41%) sepia(52%) saturate(5765%) hue-rotate(177deg) brightness(97%) contrast(101%);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.open .faq-question img {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 2rem 1.5rem;
+            color: var(--gray-500);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            display: none;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--teal), var(--blue));
+            padding: 5rem;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta-banner h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-banner p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .cta-btn {
+            background: var(--white);
+            color: var(--teal);
+            padding: 1.25rem 2.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 5%;
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 600;
+        }
+
+        .footer-logo span { color: var(--teal-light); }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-300);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--white); }
+
+        .footer-copyright {
+            color: var(--gray-500);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .forms-grid { grid-template-columns: repeat(2, 1fr); }
+            .insurance-grid { grid-template-columns: repeat(2, 1fr); }
+            .portal-card { grid-template-columns: 1fr; }
+            .portal-image { height: 200px; }
+            .nav-links { display: none; }
+            .page-header h1 { font-size: 2.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .forms-grid { grid-template-columns: 1fr; }
+            .insurance-grid { grid-template-columns: 1fr; }
+            .page-header { padding: 8rem 5% 3rem; }
+            .page-header h1 { font-size: 2rem; }
+            .portal-card { padding: 2rem; }
+            .portal-content h3 { font-size: 1.35rem; }
+            .section-icon-header h2 { font-size: 1.5rem; }
+            .cta-banner { padding: 3rem; }
+            .cta-banner h2 { font-size: 2rem; }
+            .footer-content { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../" class="logo">
+            <div class="logo-icon">
+                <img src="https://api.iconify.design/lucide:heart-pulse.svg" alt="">
+            </div>
+            <div class="logo-text">Clear<span>view</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../services/">Services</a></li>
+            <li><a href="../providers/">Our Doctors</a></li>
+            <li><a href="../patient-resources/" class="active">Patient Resources</a></li>
+            <li><a href="../contact/">Contact</a></li>
+        </ul>
+        <a href="../contact/" class="nav-cta">Book Appointment</a>
+    </nav>
+
+    <section class="page-header">
+        <div class="section-tag">For Our Patients</div>
+        <h1>Patient Resources</h1>
+        <p>Everything you need to prepare for your visit, understand your coverage, and manage your health online.</p>
+    </section>
+
+    <!-- New Patient Forms -->
+    <div class="resource-section-full">
+        <div class="resource-section-inner">
+            <div class="section-icon-header">
+                <div class="section-icon-box">
+                    <img src="https://api.iconify.design/lucide:file-text.svg" alt="">
+                </div>
+                <h2>New Patient Information</h2>
+            </div>
+            <p class="resource-text">Welcome to Clearview Medical. To make your first visit as smooth as possible, please review the information below and arrive 15 minutes early to complete any remaining paperwork.</p>
+            <div class="forms-grid">
+                <div class="form-card">
+                    <div class="form-card-icon">
+                        <img src="https://api.iconify.design/lucide:clipboard-list.svg" alt="">
+                    </div>
+                    <h3>Patient Registration</h3>
+                    <p>Complete your personal information, emergency contacts, and consent forms. Available at the front desk or through our patient portal.</p>
+                </div>
+                <div class="form-card">
+                    <div class="form-card-icon">
+                        <img src="https://api.iconify.design/lucide:heart-pulse.svg" alt="">
+                    </div>
+                    <h3>Medical History</h3>
+                    <p>Provide details about your current medications, past surgeries, allergies, and family health history for a complete picture of your health.</p>
+                </div>
+                <div class="form-card">
+                    <div class="form-card-icon">
+                        <img src="https://api.iconify.design/lucide:shield.svg" alt="">
+                    </div>
+                    <h3>Insurance &amp; ID</h3>
+                    <p>Bring your insurance card and a photo ID to your first visit. We will verify your coverage and explain any copays or deductibles.</p>
+                </div>
+                <div class="form-card">
+                    <div class="form-card-icon">
+                        <img src="https://api.iconify.design/lucide:pill.svg" alt="">
+                    </div>
+                    <h3>Current Medications</h3>
+                    <p>Bring a list of all medications, supplements, and vitamins you are currently taking, including dosages and frequency.</p>
+                </div>
+                <div class="form-card">
+                    <div class="form-card-icon">
+                        <img src="https://api.iconify.design/lucide:file-check.svg" alt="">
+                    </div>
+                    <h3>Records Transfer</h3>
+                    <p>If transferring from another provider, request your medical records be sent to our office prior to your first appointment.</p>
+                </div>
+                <div class="form-card">
+                    <div class="form-card-icon">
+                        <img src="https://api.iconify.design/lucide:clock.svg" alt="">
+                    </div>
+                    <h3>What to Expect</h3>
+                    <p>Your first visit typically lasts 45-60 minutes and includes a comprehensive health assessment, physical exam, and care plan discussion.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Insurance Accepted -->
+    <div class="resource-section-full" style="background: var(--gray-50);">
+        <div class="resource-section-inner">
+            <div class="section-icon-header">
+                <div class="section-icon-box">
+                    <img src="https://api.iconify.design/lucide:credit-card.svg" alt="">
+                </div>
+                <h2>Insurance We Accept</h2>
+            </div>
+            <p class="resource-text">We work with most major insurance providers to ensure accessible care. If you do not see your plan listed, please call our office to verify coverage.</p>
+            <div class="insurance-grid">
+                <div class="insurance-item">
+                    <div class="insurance-check">
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                    </div>
+                    <span>Aetna</span>
+                </div>
+                <div class="insurance-item">
+                    <div class="insurance-check">
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                    </div>
+                    <span>Blue Cross Blue Shield</span>
+                </div>
+                <div class="insurance-item">
+                    <div class="insurance-check">
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                    </div>
+                    <span>Cigna</span>
+                </div>
+                <div class="insurance-item">
+                    <div class="insurance-check">
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                    </div>
+                    <span>UnitedHealthcare</span>
+                </div>
+                <div class="insurance-item">
+                    <div class="insurance-check">
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                    </div>
+                    <span>Humana</span>
+                </div>
+                <div class="insurance-item">
+                    <div class="insurance-check">
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                    </div>
+                    <span>Kaiser Permanente</span>
+                </div>
+                <div class="insurance-item">
+                    <div class="insurance-check">
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                    </div>
+                    <span>Medicare</span>
+                </div>
+                <div class="insurance-item">
+                    <div class="insurance-check">
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                    </div>
+                    <span>Medicaid</span>
+                </div>
+                <div class="insurance-item">
+                    <div class="insurance-check">
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                    </div>
+                    <span>Tricare</span>
+                </div>
+                <div class="insurance-item">
+                    <div class="insurance-check">
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                    </div>
+                    <span>Anthem</span>
+                </div>
+                <div class="insurance-item">
+                    <div class="insurance-check">
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                    </div>
+                    <span>Oxford Health</span>
+                </div>
+                <div class="insurance-item">
+                    <div class="insurance-check">
+                        <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                    </div>
+                    <span>Molina Healthcare</span>
+                </div>
+            </div>
+            <div class="insurance-note">
+                <strong>Self-Pay Patients:</strong> We also welcome uninsured and self-pay patients. Ask about our transparent pricing and payment plan options when you schedule your appointment.
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient Portal -->
+    <div class="resource-section-full">
+        <div class="resource-section-inner">
+            <div class="section-icon-header">
+                <div class="section-icon-box">
+                    <img src="https://api.iconify.design/lucide:monitor.svg" alt="">
+                </div>
+                <h2>Patient Portal</h2>
+            </div>
+            <p class="resource-text">Manage your health from anywhere with our secure online patient portal. Access your records, communicate with your care team, and more.</p>
+            <div class="portal-card">
+                <div class="portal-content">
+                    <h3>Your Health at Your Fingertips</h3>
+                    <p>Our HIPAA-compliant patient portal gives you 24/7 access to your medical information and convenient tools to manage your care.</p>
+                    <div class="portal-features">
+                        <div class="portal-feature">
+                            <div class="portal-feature-icon">
+                                <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                            </div>
+                            <span>View lab results and test reports</span>
+                        </div>
+                        <div class="portal-feature">
+                            <div class="portal-feature-icon">
+                                <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                            </div>
+                            <span>Request prescription refills</span>
+                        </div>
+                        <div class="portal-feature">
+                            <div class="portal-feature-icon">
+                                <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                            </div>
+                            <span>Send secure messages to your doctor</span>
+                        </div>
+                        <div class="portal-feature">
+                            <div class="portal-feature-icon">
+                                <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                            </div>
+                            <span>Schedule and manage appointments</span>
+                        </div>
+                        <div class="portal-feature">
+                            <div class="portal-feature-icon">
+                                <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                            </div>
+                            <span>Access visit summaries and care plans</span>
+                        </div>
+                        <div class="portal-feature">
+                            <div class="portal-feature-icon">
+                                <img src="https://api.iconify.design/lucide:check.svg" alt="">
+                            </div>
+                            <span>Pay bills and view statements online</span>
+                        </div>
+                    </div>
+                    <a href="#" class="portal-btn">
+                        Log In to Patient Portal
+                        <img src="https://api.iconify.design/lucide:external-link.svg" alt="">
+                    </a>
+                </div>
+                <div class="portal-image">
+                    <div class="portal-image-icon">
+                        <img src="https://api.iconify.design/lucide:lock.svg" alt="">
+                    </div>
+                    <span>Secure &amp; HIPAA Compliant</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQs -->
+    <div class="resource-section-full" style="background: var(--gray-50);">
+        <div class="resource-section-inner">
+            <div class="section-icon-header">
+                <div class="section-icon-box">
+                    <img src="https://api.iconify.design/lucide:help-circle.svg" alt="">
+                </div>
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <p class="resource-text">Find answers to common questions about visiting Clearview Medical.</p>
+            <div class="faq-list">
+                <div class="faq-item open">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        How do I schedule an appointment?
+                        <img src="https://api.iconify.design/lucide:chevron-down.svg" alt="">
+                    </div>
+                    <div class="faq-answer">
+                        You can schedule an appointment by calling our office at (555) 234-5678, using our online booking form on the Contact page, or through the patient portal. Same-day appointments are available for urgent needs, subject to availability.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        What should I bring to my first appointment?
+                        <img src="https://api.iconify.design/lucide:chevron-down.svg" alt="">
+                    </div>
+                    <div class="faq-answer">
+                        Please bring a valid photo ID, your insurance card, a list of current medications (including dosages), any relevant medical records or test results from previous providers, and a list of questions or concerns you would like to discuss with your doctor.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        Do you offer telehealth appointments?
+                        <img src="https://api.iconify.design/lucide:chevron-down.svg" alt="">
+                    </div>
+                    <div class="faq-answer">
+                        Yes, we offer telehealth visits for many types of appointments, including follow-ups, medication management, and minor acute care. Telehealth appointments are conducted through our secure video platform and are covered by most insurance plans.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        What is your cancellation policy?
+                        <img src="https://api.iconify.design/lucide:chevron-down.svg" alt="">
+                    </div>
+                    <div class="faq-answer">
+                        We ask that you provide at least 24 hours notice if you need to cancel or reschedule your appointment. This allows us to offer the time slot to another patient. Repeated no-shows may result in a missed appointment fee.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        How do I get my lab results?
+                        <img src="https://api.iconify.design/lucide:chevron-down.svg" alt="">
+                    </div>
+                    <div class="faq-answer">
+                        Lab results are typically available within 3-5 business days and can be viewed through the patient portal. Your provider will also reach out if any results require follow-up or further discussion. For urgent results, we will contact you by phone.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        Do you treat children?
+                        <img src="https://api.iconify.design/lucide:chevron-down.svg" alt="">
+                    </div>
+                    <div class="faq-answer">
+                        Yes. Dr. Emily Rodriguez specializes in pediatric and adolescent medicine, providing care for patients from newborns through age 18. We offer well-child visits, immunizations, sick visits, and developmental screenings in a comfortable, kid-friendly environment.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        What are your office hours?
+                        <img src="https://api.iconify.design/lucide:chevron-down.svg" alt="">
+                    </div>
+                    <div class="faq-answer">
+                        Our office is open Monday through Friday from 8:00 AM to 6:00 PM, and Saturday from 9:00 AM to 1:00 PM. We are closed on Sundays and major holidays. For after-hours medical emergencies, please call 911 or go to your nearest emergency room.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="cta-banner">
+        <h2>Have More Questions?</h2>
+        <p>Our friendly staff is here to help. Reach out by phone or send us a message and we will get back to you promptly.</p>
+        <a href="../contact/" class="cta-btn">Contact Our Office</a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Clear<span>view</span> Medical</div>
+            <div class="footer-links">
+                <a href="../">Home</a>
+                <a href="../services/">Services</a>
+                <a href="../providers/">Our Doctors</a>
+                <a href="../patient-resources/">Patient Resources</a>
+                <a href="../contact/">Contact</a>
+            </div>
+            <div class="footer-copyright">2024 Clearview Medical. All rights reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

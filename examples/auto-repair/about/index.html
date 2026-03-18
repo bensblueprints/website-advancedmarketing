@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Ironclad Auto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --black:#0a0a0a;--charcoal:#141414;--steel:#1f1f1f;--gray:#3a3a3a;--gray-light:#888;--gray-lighter:#aaa;--red:#e11d48;--red-dark:#be123c;--white:#ffffff;--font-display:'Bebas Neue',sans-serif;--font-body:'Inter',sans-serif; }
+        * { margin:0;padding:0;box-sizing:border-box; } html { scroll-behavior:smooth; } body { font-family:var(--font-body);background:var(--black);color:var(--white); }
+        nav { position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--gray); }
+        .logo { display:flex;align-items:center;gap:0.75rem;text-decoration:none;color:var(--white); }
+        .logo-icon { width:48px;height:48px;background:var(--red);display:flex;align-items:center;justify-content:center;transform:skewX(-6deg); }
+        .logo-icon img { width:24px;height:24px;filter:brightness(0) invert(1);transform:skewX(6deg); }
+        .logo-text { font-family:var(--font-display);font-size:2rem;letter-spacing:0.05em; }
+        .logo-text span { color:var(--red); }
+        .nav-links { display:flex;gap:2.5rem;list-style:none; }
+        .nav-links a { color:var(--gray-lighter);text-decoration:none;font-size:0.85rem;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;transition:color 0.3s; }
+        .nav-links a:hover,.nav-links a.active { color:var(--red); }
+        .nav-cta { background:var(--red);color:var(--white);padding:1rem 2rem;font-weight:600;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;border:none;cursor:pointer;transform:skewX(-6deg);text-decoration:none;display:inline-block; }
+        .nav-cta span { display:block;transform:skewX(6deg); }
+
+        .page-hero { padding:8rem 5% 4rem;text-align:center;background:var(--charcoal);border-bottom:3px solid var(--red); }
+        .page-hero h1 { font-family:var(--font-display);font-size:4rem;letter-spacing:0.02em;margin-bottom:1rem; }
+        .page-hero h1 span { color:var(--red); }
+        .page-hero p { font-size:1.1rem;color:var(--gray-light);max-width:600px;margin:0 auto;line-height:1.8; }
+
+        .story-section { display:grid;grid-template-columns:1fr 1fr;min-height:600px; }
+        .story-images { display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px; }
+        .story-img { background-size:cover;background-position:center; }
+        .story-img:nth-child(1) { background-image:url('https://images.unsplash.com/photo-1507136566006-cfc505b114fc?w=600&q=80&auto=format&fit=crop'); }
+        .story-img:nth-child(2) { background-image:url('https://images.unsplash.com/photo-1616789916437-bbf724d10dfc?w=600&q=80&auto=format&fit=crop'); }
+        .story-img:nth-child(3) { background-image:url('https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=600&q=80&auto=format&fit=crop'); }
+        .story-img:nth-child(4) { background-image:url('https://images.unsplash.com/photo-1540932239986-30128078f3c5?w=600&q=80&auto=format&fit=crop'); }
+        .story-content { background:var(--charcoal);padding:5rem;display:flex;flex-direction:column;justify-content:center; }
+        .section-tag { display:inline-flex;align-items:center;gap:0.5rem;font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:var(--red);margin-bottom:1rem; }
+        .section-tag::before { content:'';width:30px;height:2px;background:var(--red); }
+        .story-content h2 { font-family:var(--font-display);font-size:3rem;margin-bottom:1.5rem; }
+        .story-content p { color:var(--gray-light);font-size:1rem;line-height:1.9;margin-bottom:1.5rem; }
+
+        .team-section { padding:5rem 5%;background:var(--black); }
+        .team-section .section-header { margin-bottom:3rem; }
+        .team-section h2 { font-family:var(--font-display);font-size:3rem; }
+        .team-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem; }
+        .team-card { background:var(--charcoal);overflow:hidden;transition:all 0.4s; }
+        .team-card:hover { transform:translateY(-8px); }
+        .team-image { height:280px;background-size:cover;background-position:center top;position:relative; }
+        .team-image::after { content:'';position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(to top,var(--charcoal),transparent); }
+        .team-info { padding:1.5rem; }
+        .team-info h3 { font-family:var(--font-display);font-size:1.5rem;letter-spacing:0.02em; }
+        .team-info p { color:var(--red);font-size:0.85rem;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.75rem; }
+        .team-info .bio { color:var(--gray-light);font-size:0.85rem;line-height:1.6; }
+
+        .certs-section { padding:5rem 5%;background:var(--charcoal);text-align:center; }
+        .certs-section h2 { font-family:var(--font-display);font-size:3rem;margin-bottom:2rem; }
+        .certs-grid { display:flex;justify-content:center;gap:3rem;flex-wrap:wrap; }
+        .cert-item { display:flex;align-items:center;gap:0.75rem; }
+        .cert-item img { width:24px;height:24px;filter:brightness(0) saturate(100%) invert(36%) sepia(83%) saturate(2637%) hue-rotate(330deg) brightness(96%) contrast(96%); }
+        .cert-item span { font-weight:600;font-size:0.95rem; }
+
+        footer { padding:4rem 5%;background:var(--black);border-top:1px solid var(--gray); }
+        .footer-content { display:flex;justify-content:space-between;align-items:center; }
+        .footer-links { display:flex;gap:2rem; }
+        .footer-links a { color:var(--gray-light);text-decoration:none;font-size:0.85rem;transition:color 0.3s; }
+        .footer-links a:hover { color:var(--red); }
+
+        @media (max-width:1024px) { .story-section{grid-template-columns:1fr;} .story-images{min-height:400px;} .team-grid{grid-template-columns:repeat(2,1fr);} nav{padding:1rem 5%;} .nav-links{display:none;} }
+        @media (max-width:768px) { .page-hero h1{font-size:3rem;} .team-grid{grid-template-columns:1fr;} .story-content{padding:3rem;} .footer-content{flex-direction:column;gap:1.5rem;text-align:center;} }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../" class="logo"><div class="logo-icon"><img src="https://api.iconify.design/lucide:wrench.svg" alt=""></div><div class="logo-text">IRON<span>CLAD</span></div></a>
+        <ul class="nav-links">
+            <li><a href="../services/">Services</a></li>
+            <li><a href="../about/" class="active">About</a></li>
+            <li><a href="../contact/">Contact</a></li>
+        </ul>
+        <a href="../contact/" class="nav-cta"><span>Get Quote</span></a>
+    </nav>
+
+    <section class="page-hero">
+        <h1>ABOUT <span>IRONCLAD</span></h1>
+        <p>Three decades of honest auto repair. Built on trust, driven by quality workmanship.</p>
+    </section>
+
+    <section class="story-section">
+        <div class="story-images"><div class="story-img"></div><div class="story-img"></div><div class="story-img"></div><div class="story-img"></div></div>
+        <div class="story-content">
+            <div class="section-tag">Our Story</div>
+            <h2>BUILT ON TRUST</h2>
+            <p>Ironclad Auto was founded in 1993 by Mike Reynolds, a master mechanic who believed that auto repair should be honest, transparent, and fair. Tired of seeing customers taken advantage of by shops pushing unnecessary repairs, Mike opened his own garage with a simple promise: fix what needs fixing, at a fair price.</p>
+            <p>Over three decades later, that promise still drives everything we do. We've grown from a two-bay garage into a full-service facility with 8 bays, the latest diagnostic equipment, and a team of ASE-certified technicians who treat every vehicle like their own.</p>
+            <p>Today, Ironclad Auto has serviced over 50,000 vehicles, maintains a 4.9-star rating, and has been voted "Best Auto Shop" by the community for 5 consecutive years.</p>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="section-header"><div class="section-tag">Our Crew</div><h2>MEET THE TEAM</h2></div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-image" style="background-image:url('https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="team-info"><h3>MIKE REYNOLDS</h3><p>Owner / Lead Tech</p><div class="bio">30+ years experience. ASE Master Technician. Founded Ironclad in 1993.</div></div>
+            </div>
+            <div class="team-card">
+                <div class="team-image" style="background-image:url('https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="team-info"><h3>CARLOS MARTINEZ</h3><p>Engine Specialist</p><div class="bio">15 years specializing in engine rebuilds and performance tuning.</div></div>
+            </div>
+            <div class="team-card">
+                <div class="team-image" style="background-image:url('https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="team-info"><h3>SARAH JOHNSON</h3><p>Service Advisor</p><div class="bio">Your first point of contact. 10 years keeping customers informed and happy.</div></div>
+            </div>
+            <div class="team-card">
+                <div class="team-image" style="background-image:url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="team-info"><h3>DAVID CHEN</h3><p>Diagnostics Expert</p><div class="bio">Certified in advanced electrical and computer diagnostics for all makes.</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="certs-section">
+        <h2>CERTIFICATIONS</h2>
+        <div class="certs-grid">
+            <div class="cert-item"><img src="https://api.iconify.design/lucide:badge-check.svg" alt=""><span>ASE Certified</span></div>
+            <div class="cert-item"><img src="https://api.iconify.design/lucide:badge-check.svg" alt=""><span>AAA Approved</span></div>
+            <div class="cert-item"><img src="https://api.iconify.design/lucide:badge-check.svg" alt=""><span>BBB A+ Rated</span></div>
+            <div class="cert-item"><img src="https://api.iconify.design/lucide:badge-check.svg" alt=""><span>NAPA AutoCare</span></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <a href="../" class="logo"><div class="logo-icon"><img src="https://api.iconify.design/lucide:wrench.svg" alt=""></div><div class="logo-text">IRON<span>CLAD</span></div></a>
+            <div class="footer-links"><a href="../services/">Services</a><a href="../about/">About</a><a href="../contact/">Contact</a></div>
+            <div style="color:var(--gray-light);font-size:0.85rem;">2024 Ironclad Auto. All rights reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

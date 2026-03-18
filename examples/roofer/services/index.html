@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1397025095456457');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1397025095456457&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Summit Roofing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --charcoal: #151515;
+            --steel: #222222;
+            --concrete: #3a3a3a;
+            --silver: #888888;
+            --white: #f8f8f8;
+            --orange: #e85d04;
+            --orange-light: #f48c06;
+            --orange-dark: #d00000;
+            --font-display: 'Oswald', sans-serif;
+            --font-body: 'Source Sans 3', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background: var(--black); color: var(--white); }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+        }
+
+        .logo-icon img {
+            width: 20px;
+            height: 20px;
+            filter: brightness(0) invert(1);
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--silver);
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--orange); }
+
+        .nav-cta {
+            background: var(--orange);
+            color: var(--white);
+            padding: 0.875rem 1.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.8rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-cta:hover {
+            background: var(--orange-light);
+            transform: translateY(-2px);
+        }
+
+        /* Page Hero */
+        .page-hero {
+            padding: 10rem 5% 5rem;
+            background: var(--charcoal);
+            text-align: center;
+        }
+
+        .page-hero-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 0.75rem;
+        }
+
+        .page-hero h1 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .page-hero h1 span { color: var(--orange); }
+
+        .page-hero p {
+            font-size: 1.15rem;
+            color: var(--silver);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 5rem 5%;
+            background: var(--black);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--charcoal);
+            border: 1px solid var(--concrete);
+            padding: 2.5rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--orange);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            border-color: var(--orange);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: background 0.4s;
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--orange-light);
+        }
+
+        .service-icon img {
+            width: 28px;
+            height: 28px;
+            filter: brightness(0) invert(1);
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-card p {
+            color: var(--silver);
+            line-height: 1.8;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--silver);
+            font-size: 0.9rem;
+            padding: 0.35rem 0;
+        }
+
+        .service-features li img {
+            width: 16px;
+            height: 16px;
+            filter: invert(67%) sepia(89%) saturate(1016%) hue-rotate(357deg) brightness(101%) contrast(97%);
+        }
+
+        .service-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--orange);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 0.8rem;
+            transition: gap 0.3s;
+        }
+
+        .service-cta:hover {
+            gap: 0.85rem;
+        }
+
+        .service-cta img {
+            width: 16px;
+            height: 16px;
+            filter: invert(67%) sepia(89%) saturate(1016%) hue-rotate(357deg) brightness(101%) contrast(97%);
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            padding: 5rem 5%;
+            background: url('https://images.unsplash.com/photo-1632759145351-1d592919f522?w=1600&q=80&auto=format&fit=crop') center/cover;
+            position: relative;
+            text-align: center;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(232, 93, 4, 0.9);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-banner h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .cta-banner p {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--orange);
+            padding: 1.125rem 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--black);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary img {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            padding: 4rem 5%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--concrete);
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .footer-logo .logo-icon {
+            width: 36px;
+            height: 36px;
+        }
+
+        .footer-logo span {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--silver);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--orange); }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copyright {
+            color: var(--silver);
+            font-size: 0.85rem;
+        }
+
+        .footer-certifications {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .certification-badge {
+            width: 60px;
+            height: 40px;
+            background: var(--steel);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .certification-badge img {
+            height: 24px;
+            filter: brightness(0) invert(1);
+            opacity: 0.6;
+        }
+
+        /* Mobile hamburger */
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            nav { padding: 1rem 5%; }
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 { font-size: 2.5rem; }
+            .page-hero { padding: 8rem 5% 3rem; }
+            .services-section { padding: 3rem 5%; }
+            .services-grid { grid-template-columns: 1fr; }
+            .cta-banner h2 { font-size: 2rem; }
+            footer { padding: 3rem 5%; }
+            .footer-content, .footer-bottom { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/examples/roofer/" class="logo">
+            <div class="logo-icon">
+                <img src="https://api.iconify.design/lucide:home.svg" alt="">
+            </div>
+            <span class="logo-text">Summit Roofing</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/examples/roofer/services/" class="active">Services</a></li>
+            <li><a href="/examples/roofer/gallery/">Gallery</a></li>
+            <li><a href="/examples/roofer/about/">About</a></li>
+            <li><a href="/examples/roofer/contact/">Contact</a></li>
+        </ul>
+        <a href="/examples/roofer/contact/" class="nav-cta">Free Estimate</a>
+        <button class="mobile-toggle" onclick="document.querySelector('.nav-links').style.display=document.querySelector('.nav-links').style.display==='flex'?'none':'flex'">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <section class="page-hero">
+        <div class="page-hero-label">What We Do</div>
+        <h1>Our <span>Services</span></h1>
+        <p>From minor repairs to full roof replacements, Summit Roofing delivers expert craftsmanship backed by 25+ years of experience and industry-leading warranties.</p>
+    </section>
+
+    <section class="services-section">
+        <div class="services-grid">
+            <!-- Roof Installation -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <img src="https://api.iconify.design/lucide:home.svg" alt="">
+                </div>
+                <h3>Roof Installation</h3>
+                <p>Whether you're building new or it's time for a complete replacement, our installation team delivers precision workmanship with premium materials built to last 30+ years.</p>
+                <ul class="service-features">
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">New construction roofing</li>
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Complete re-roofing</li>
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Asphalt, metal & tile options</li>
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">25-year workmanship warranty</li>
+                </ul>
+                <a href="/examples/roofer/contact/" class="service-cta">
+                    Get a Quote <img src="https://api.iconify.design/lucide:arrow-right.svg" alt="">
+                </a>
+            </div>
+
+            <!-- Roof Repair -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <img src="https://api.iconify.design/lucide:wrench.svg" alt="">
+                </div>
+                <h3>Roof Repair</h3>
+                <p>Don't let a small leak become a big problem. Our rapid-response repair team handles everything from minor fixes to major storm damage restoration.</p>
+                <ul class="service-features">
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Leak detection & repair</li>
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Storm damage restoration</li>
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Emergency same-day service</li>
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Insurance claim assistance</li>
+                </ul>
+                <a href="/examples/roofer/contact/" class="service-cta">
+                    Get a Quote <img src="https://api.iconify.design/lucide:arrow-right.svg" alt="">
+                </a>
+            </div>
+
+            <!-- Roof Inspection -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <img src="https://api.iconify.design/lucide:search.svg" alt="">
+                </div>
+                <h3>Roof Inspection</h3>
+                <p>Proactive inspections save you thousands in costly repairs. We provide detailed reports with photos, drone footage, and honest recommendations.</p>
+                <ul class="service-features">
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Annual maintenance inspections</li>
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Pre-sale & buyer inspections</li>
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Insurance documentation</li>
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Drone-assisted assessment</li>
+                </ul>
+                <a href="/examples/roofer/contact/" class="service-cta">
+                    Schedule Inspection <img src="https://api.iconify.design/lucide:arrow-right.svg" alt="">
+                </a>
+            </div>
+
+            <!-- Commercial Roofing -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <img src="https://api.iconify.design/lucide:building-2.svg" alt="">
+                </div>
+                <h3>Commercial Roofing</h3>
+                <p>Industrial-grade roofing systems for businesses of every size. We specialize in flat roof systems, metal roofing, and energy-efficient solutions.</p>
+                <ul class="service-features">
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Flat roof systems (TPO, EPDM)</li>
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Standing seam metal roofing</li>
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Preventive maintenance plans</li>
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Minimal business disruption</li>
+                </ul>
+                <a href="/examples/roofer/contact/" class="service-cta">
+                    Get a Quote <img src="https://api.iconify.design/lucide:arrow-right.svg" alt="">
+                </a>
+            </div>
+
+            <!-- Gutter Services -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <img src="https://api.iconify.design/lucide:droplets.svg" alt="">
+                </div>
+                <h3>Gutter Services</h3>
+                <p>Protect your home's foundation with properly functioning gutters. We install, repair, and maintain gutter systems to keep water flowing where it should.</p>
+                <ul class="service-features">
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Seamless gutter installation</li>
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Gutter repair & cleaning</li>
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Leaf guard systems</li>
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Downspout extensions</li>
+                </ul>
+                <a href="/examples/roofer/contact/" class="service-cta">
+                    Get a Quote <img src="https://api.iconify.design/lucide:arrow-right.svg" alt="">
+                </a>
+            </div>
+
+            <!-- Siding & Exterior -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <img src="https://api.iconify.design/lucide:layout-panel-left.svg" alt="">
+                </div>
+                <h3>Siding & Exterior</h3>
+                <p>Complete your home's exterior protection with premium siding, fascia, and soffit installation. We match materials and colors to complement your roof perfectly.</p>
+                <ul class="service-features">
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Vinyl & fiber cement siding</li>
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Fascia & soffit replacement</li>
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Trim & flashing work</li>
+                    <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Energy-efficient options</li>
+                </ul>
+                <a href="/examples/roofer/contact/" class="service-cta">
+                    Get a Quote <img src="https://api.iconify.design/lucide:arrow-right.svg" alt="">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <div class="cta-content">
+            <h2>Ready to Start Your Project?</h2>
+            <p>Get a free, no-obligation estimate. Our roofing experts will assess your needs and provide a detailed proposal within 24 hours.</p>
+            <a href="/examples/roofer/contact/" class="btn-primary">
+                Schedule Free Estimate
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <a href="/examples/roofer/" class="footer-logo">
+                <div class="logo-icon">
+                    <img src="https://api.iconify.design/lucide:home.svg" alt="">
+                </div>
+                <span>Summit Roofing</span>
+            </a>
+            <div class="footer-links">
+                <a href="/examples/roofer/services/">Services</a>
+                <a href="/examples/roofer/gallery/">Gallery</a>
+                <a href="/examples/roofer/about/">About</a>
+                <a href="/examples/roofer/contact/">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">&copy; 2024 Summit Roofing Co. All rights reserved.</div>
+            <div class="footer-certifications">
+                <div class="certification-badge">
+                    <img src="https://api.iconify.design/lucide:award.svg" alt="">
+                </div>
+                <div class="certification-badge">
+                    <img src="https://api.iconify.design/lucide:shield-check.svg" alt="">
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

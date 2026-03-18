@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Everly Rose Photography</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --blush:#F5E6E0;--blush-dark:#E8D5CD;--rose:#C9A396;--rose-dark:#A67C6D;--sage:#B8C4A8;--cream:#FDFAF7;--cream-dark:#F5F0EA;--charcoal:#2D2D2D;--charcoal-light:#5A5A5A;--white:#ffffff;--font-display:'Cormorant',Georgia,serif;--font-body:'Montserrat',sans-serif; }
+        * { margin:0;padding:0;box-sizing:border-box; } html { scroll-behavior:smooth; } body { font-family:var(--font-body);background:var(--cream);color:var(--charcoal); }
+        nav { position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.5rem 5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(253,250,247,0.97);backdrop-filter:blur(12px); }
+        .logo { font-family:var(--font-display);font-size:1.75rem;font-weight:400;letter-spacing:0.15em;color:var(--charcoal);text-decoration:none; }
+        .nav-links { display:flex;gap:3rem;list-style:none; }
+        .nav-links a { color:var(--charcoal-light);text-decoration:none;font-size:0.75rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;transition:color 0.3s; }
+        .nav-links a:hover,.nav-links a.active { color:var(--rose-dark); }
+        .nav-cta { background:transparent;color:var(--charcoal);padding:0.875rem 2rem;font-weight:500;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;border:1px solid var(--charcoal);cursor:pointer;transition:all 0.3s;text-decoration:none; }
+        .nav-cta:hover { background:var(--charcoal);color:var(--white); }
+
+        .page-hero { padding:8rem 5rem 4rem;text-align:center;background:var(--white); }
+        .section-tag { display:inline-flex;align-items:center;gap:0.75rem;font-size:0.75rem;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--rose-dark);margin-bottom:1rem; }
+        .section-tag img { width:16px;height:16px;filter:brightness(0) saturate(100%) invert(52%) sepia(14%) saturate(717%) hue-rotate(340deg) brightness(93%) contrast(86%); }
+        .page-hero h1 { font-family:var(--font-display);font-size:3.5rem;font-weight:300; }
+
+        .gallery-section { padding:4rem 5rem;background:var(--cream); }
+        .gallery-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1400px;margin:0 auto; }
+        .gallery-item { position:relative;overflow:hidden;aspect-ratio:4/5;cursor:pointer; }
+        .gallery-img { width:100%;height:100%;background-size:cover;background-position:center;transition:transform 0.6s; }
+        .gallery-item:hover .gallery-img { transform:scale(1.05); }
+        .gallery-overlay { position:absolute;inset:0;background:linear-gradient(to top,rgba(45,45,45,0.85) 0%,transparent 60%);opacity:0;transition:opacity 0.4s; }
+        .gallery-item:hover .gallery-overlay { opacity:1; }
+        .gallery-caption { position:absolute;bottom:0;left:0;right:0;padding:2rem;color:var(--white);transform:translateY(20px);opacity:0;transition:all 0.4s; }
+        .gallery-item:hover .gallery-caption { transform:translateY(0);opacity:1; }
+        .gallery-caption h3 { font-family:var(--font-display);font-size:1.5rem;font-weight:400;margin-bottom:0.25rem; }
+        .gallery-caption span { font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;opacity:0.85; }
+
+        .cta-section { padding:6rem 5rem;background:var(--sage);text-align:center; }
+        .cta-section h2 { font-family:var(--font-display);font-size:2.75rem;font-weight:300;color:var(--charcoal);margin-bottom:1rem; }
+        .cta-section h2 em { font-style:italic; }
+        .cta-section p { color:var(--charcoal);opacity:0.85;margin-bottom:2rem;max-width:450px;margin-left:auto;margin-right:auto;line-height:1.9;font-weight:300; }
+        .cta-btn { background:var(--charcoal);color:var(--white);padding:1.25rem 2.5rem;font-weight:500;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;border:none;cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-block; }
+        .cta-btn:hover { background:var(--rose-dark);transform:translateY(-3px); }
+
+        footer { padding:4rem 5rem;background:var(--cream); }
+        .footer-content { display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto; }
+        .footer-logo { font-family:var(--font-display);font-size:1.5rem;font-weight:400;letter-spacing:0.15em;color:var(--charcoal);text-decoration:none; }
+        .footer-links { display:flex;gap:2.5rem; }
+        .footer-links a { color:var(--charcoal-light);text-decoration:none;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;transition:color 0.3s; }
+        .footer-links a:hover { color:var(--rose-dark); }
+        .footer-copyright { color:var(--charcoal-light);font-size:0.8rem; }
+
+        @media (max-width:1200px) { .gallery-grid{grid-template-columns:repeat(2,1fr);} }
+        @media (max-width:1024px) { nav{padding:1.25rem 2rem;} .nav-links{display:none;} }
+        @media (max-width:768px) { .gallery-grid{grid-template-columns:1fr;} .gallery-section,.page-hero,.cta-section{padding-left:1.5rem;padding-right:1.5rem;} .page-hero h1{font-size:2.5rem;} footer{padding:3rem 1.5rem;} .footer-content{flex-direction:column;gap:2rem;text-align:center;} }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../" class="logo">Everly Rose</a>
+        <ul class="nav-links"><li><a href="../portfolio/" class="active">Portfolio</a></li><li><a href="../packages/">Packages</a></li><li><a href="../about/">About</a></li><li><a href="../contact/">Contact</a></li></ul>
+        <a href="../contact/" class="nav-cta">Inquire</a>
+    </nav>
+
+    <section class="page-hero">
+        <div class="section-tag"><img src="https://api.iconify.design/lucide:image.svg" alt="">Gallery</div>
+        <h1>Love Stories</h1>
+    </section>
+
+    <section class="gallery-section">
+        <div class="gallery-grid">
+            <div class="gallery-item"><div class="gallery-img" style="background-image:url('https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600&q=80&auto=format&fit=crop')"></div><div class="gallery-overlay"></div><div class="gallery-caption"><h3>Sarah & James</h3><span>Napa Valley, California</span></div></div>
+            <div class="gallery-item"><div class="gallery-img" style="background-image:url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80&auto=format&fit=crop')"></div><div class="gallery-overlay"></div><div class="gallery-caption"><h3>Emma & Michael</h3><span>Tuscany, Italy</span></div></div>
+            <div class="gallery-item"><div class="gallery-img" style="background-image:url('https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=600&q=80&auto=format&fit=crop')"></div><div class="gallery-overlay"></div><div class="gallery-caption"><h3>Olivia & David</h3><span>Malibu, California</span></div></div>
+            <div class="gallery-item"><div class="gallery-img" style="background-image:url('https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&q=80&auto=format&fit=crop')"></div><div class="gallery-overlay"></div><div class="gallery-caption"><h3>Grace & Thomas</h3><span>Santorini, Greece</span></div></div>
+            <div class="gallery-item"><div class="gallery-img" style="background-image:url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80&auto=format&fit=crop')"></div><div class="gallery-overlay"></div><div class="gallery-caption"><h3>Rachel & William</h3><span>Charleston, SC</span></div></div>
+            <div class="gallery-item"><div class="gallery-img" style="background-image:url('https://images.unsplash.com/photo-1606800052052-a08af7148866?w=600&q=80&auto=format&fit=crop')"></div><div class="gallery-overlay"></div><div class="gallery-caption"><h3>Isabella & Noah</h3><span>Lake Como, Italy</span></div></div>
+            <div class="gallery-item"><div class="gallery-img" style="background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80&auto=format&fit=crop')"></div><div class="gallery-overlay"></div><div class="gallery-caption"><h3>Sophia & Liam</h3><span>Amalfi Coast, Italy</span></div></div>
+            <div class="gallery-item"><div class="gallery-img" style="background-image:url('https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80&auto=format&fit=crop')"></div><div class="gallery-overlay"></div><div class="gallery-caption"><h3>Lily & Alexander</h3><span>Big Sur, California</span></div></div>
+            <div class="gallery-item"><div class="gallery-img" style="background-image:url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80&auto=format&fit=crop')"></div><div class="gallery-overlay"></div><div class="gallery-caption"><h3>Charlotte & Henry</h3><span>Provence, France</span></div></div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Let's Create <em>Magic</em></h2>
+        <p>Every love story deserves to be captured beautifully. Let's chat about your wedding day.</p>
+        <a href="../contact/" class="cta-btn">Inquire Now</a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <a href="../" class="footer-logo">Everly Rose</a>
+            <div class="footer-links"><a href="../portfolio/">Portfolio</a><a href="../packages/">Packages</a><a href="../about/">About</a><a href="../contact/">Contact</a></div>
+            <div class="footer-copyright">© 2024 Everly Rose Photography</div>
+        </div>
+    </footer>
+</body>
+</html>

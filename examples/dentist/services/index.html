@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Bright Smile Dental</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sky: #0ea5e9;
+            --sky-light: #38bdf8;
+            --sky-dark: #0284c7;
+            --mint: #14b8a6;
+            --mint-light: #5eead4;
+            --white: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-600: #475569;
+            --gray-900: #0f172a;
+            --font-display: 'Quicksand', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background: var(--white); color: var(--gray-900); overflow-x: hidden; }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1rem 4rem; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255,255,255,0.98); backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(14, 165, 233, 0.1);
+        }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+        .logo-icon {
+            width: 45px; height: 45px;
+            background: linear-gradient(135deg, var(--sky) 0%, var(--mint) 100%);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        }
+        .logo-icon img { width: 24px; height: 24px; filter: brightness(0) invert(1); }
+        .logo-text {
+            font-family: var(--font-display); font-size: 1.5rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--sky) 0%, var(--mint) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a {
+            color: var(--gray-600); text-decoration: none; font-weight: 500; font-size: 0.95rem;
+            transition: all 0.3s; position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+            background: linear-gradient(90deg, var(--sky), var(--mint)); transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--sky); }
+        .nav-links a.active { color: var(--sky); }
+        .nav-links a.active::after { width: 100%; }
+        .nav-cta {
+            background: linear-gradient(135deg, var(--sky) 0%, var(--sky-light) 100%);
+            color: var(--white); padding: 0.875rem 1.75rem; border-radius: 50px;
+            font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer;
+            transition: all 0.3s; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+            text-decoration: none;
+        }
+        .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(14, 165, 233, 0.4); }
+
+        .page-hero {
+            padding: 8rem 4rem 4rem; background: var(--gray-50); text-align: center;
+        }
+        .page-hero h1 {
+            font-family: var(--font-display); font-size: 3rem; font-weight: 700; margin-bottom: 1rem;
+        }
+        .page-hero h1 span {
+            background: linear-gradient(135deg, var(--sky) 0%, var(--mint) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .page-hero p { color: var(--gray-600); font-size: 1.15rem; max-width: 600px; margin: 0 auto; line-height: 1.8; }
+
+        .services-section { padding: 5rem 4rem; }
+        .services-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1200px; margin: 0 auto;
+        }
+        .service-card {
+            background: var(--white); border-radius: 20px; overflow: hidden;
+            transition: all 0.4s; border: 2px solid var(--gray-100);
+        }
+        .service-card:hover {
+            border-color: var(--sky-light); transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(14, 165, 233, 0.15);
+        }
+        .service-image {
+            height: 200px; background-size: cover; background-position: center;
+        }
+        .service-content { padding: 2rem; }
+        .service-icon {
+            width: 60px; height: 60px;
+            background: linear-gradient(135deg, var(--sky) 0%, var(--mint) 100%);
+            border-radius: 16px; display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1.5rem; margin-top: -50px; position: relative;
+            box-shadow: 0 10px 20px rgba(14, 165, 233, 0.3);
+        }
+        .service-icon img { width: 28px; height: 28px; filter: brightness(0) invert(1); }
+        .service-card h3 { font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 0.75rem; font-weight: 700; }
+        .service-card p { color: var(--gray-600); line-height: 1.7; margin-bottom: 1rem; }
+        .service-list { list-style: none; padding: 0; }
+        .service-list li {
+            display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0;
+            color: var(--gray-600); font-size: 0.9rem;
+        }
+        .service-list li img {
+            width: 16px; height: 16px;
+            filter: brightness(0) saturate(100%) invert(39%) sepia(79%) saturate(2127%) hue-rotate(176deg) brightness(96%) contrast(95%);
+        }
+
+        .cta-banner {
+            padding: 5rem 4rem; text-align: center;
+            background: linear-gradient(135deg, var(--sky) 0%, var(--mint) 100%); color: var(--white);
+        }
+        .cta-banner h2 { font-family: var(--font-display); font-size: 2.5rem; margin-bottom: 1rem; }
+        .cta-banner p { font-size: 1.15rem; opacity: 0.95; margin-bottom: 2rem; max-width: 550px; margin-left: auto; margin-right: auto; }
+        .cta-btn {
+            background: var(--white); color: var(--sky-dark); padding: 1.25rem 2.5rem;
+            border-radius: 50px; font-weight: 700; font-size: 1rem; border: none; cursor: pointer;
+            transition: all 0.3s; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;
+        }
+        .cta-btn img {
+            width: 20px; height: 20px;
+            filter: brightness(0) saturate(100%) invert(39%) sepia(79%) saturate(2127%) hue-rotate(176deg) brightness(96%) contrast(95%);
+        }
+        .cta-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 40px rgba(0,0,0,0.25); }
+
+        footer {
+            padding: 3rem 4rem; background: var(--gray-900); color: var(--white);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        footer .logo-icon { background: linear-gradient(135deg, var(--sky) 0%, var(--mint) 100%); }
+        footer .logo-text { -webkit-text-fill-color: var(--white); background: none; }
+        .footer-links { display: flex; gap: 2rem; }
+        .footer-links a { color: var(--gray-600); text-decoration: none; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--sky-light); }
+
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: 1fr; }
+            nav { padding: 1rem 2rem; }
+            .nav-links { display: none; }
+            .page-hero { padding: 6rem 2rem 3rem; }
+            .page-hero h1 { font-size: 2.25rem; }
+        }
+        @media (max-width: 768px) {
+            .services-section { padding: 3rem 1.5rem; }
+            .cta-banner { padding: 3rem 1.5rem; }
+            footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../" class="logo">
+            <div class="logo-icon">
+                <img src="https://api.iconify.design/lucide:smile.svg" alt="">
+            </div>
+            <div class="logo-text">Bright Smile</div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../services/" class="active">Services</a></li>
+            <li><a href="../team/">Our Team</a></li>
+            <li><a href="../patient-info/">Patient Info</a></li>
+            <li><a href="../contact/">Contact</a></li>
+        </ul>
+        <a href="../contact/" class="nav-cta">Book Appointment</a>
+    </nav>
+
+    <section class="page-hero">
+        <h1>Our <span>Dental Services</span></h1>
+        <p>From routine cleanings to advanced cosmetic procedures, we provide comprehensive dental care for your entire family using the latest technology and techniques.</p>
+    </section>
+
+    <section class="services-section">
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?w=500&q=80&auto=format&fit=crop');"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:stethoscope.svg" alt="">
+                    </div>
+                    <h3>General Dentistry</h3>
+                    <p>Comprehensive dental care to keep your smile healthy and bright. Our general dentistry services form the foundation of your oral health.</p>
+                    <ul class="service-list">
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Routine Cleanings & Exams</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Digital X-Rays</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Fillings & Sealants</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Gum Disease Treatment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?w=500&q=80&auto=format&fit=crop');"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:sparkles.svg" alt="">
+                    </div>
+                    <h3>Cosmetic Dentistry</h3>
+                    <p>Transform your smile with our advanced cosmetic treatments. We create beautiful, natural-looking results that boost your confidence.</p>
+                    <ul class="service-list">
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Porcelain Veneers</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Dental Bonding</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Smile Makeovers</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Gum Contouring</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1516307365426-bea591f05011?w=500&q=80&auto=format&fit=crop');"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:align-center.svg" alt="">
+                    </div>
+                    <h3>Orthodontics</h3>
+                    <p>Straighten your teeth with modern orthodontic solutions. We offer both traditional and clear aligner options for all ages.</p>
+                    <ul class="service-list">
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Invisalign Clear Aligners</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Traditional Braces</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Retainers</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Teen & Adult Options</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=500&q=80&auto=format&fit=crop');"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:sun.svg" alt="">
+                    </div>
+                    <h3>Teeth Whitening</h3>
+                    <p>Professional whitening treatments that deliver dramatically brighter results safely and effectively in just one visit.</p>
+                    <ul class="service-list">
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">In-Office Whitening</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Take-Home Kits</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Up to 8 Shades Brighter</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Long-Lasting Results</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1579083745289-ca5e3ef4ffd3?w=500&q=80&auto=format&fit=crop');"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:circle-dot.svg" alt="">
+                    </div>
+                    <h3>Dental Implants</h3>
+                    <p>Permanent tooth replacement that looks, feels, and functions exactly like your natural teeth. Restore your smile with confidence.</p>
+                    <ul class="service-list">
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Single Tooth Implants</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Implant-Supported Bridges</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">All-on-4 Full Arch</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">3D Planning Technology</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=500&q=80&auto=format&fit=crop');"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:alert-circle.svg" alt="">
+                    </div>
+                    <h3>Emergency Dental</h3>
+                    <p>Dental emergencies don't wait, and neither do we. Same-day emergency appointments available for urgent dental issues.</p>
+                    <ul class="service-list">
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Severe Toothaches</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Broken or Chipped Teeth</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Lost Fillings & Crowns</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Same-Day Appointments</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <h2>Ready to Get Started?</h2>
+        <p>New patients receive a complimentary consultation and personalized treatment plan. Schedule your visit today!</p>
+        <a href="../contact/" class="cta-btn">
+            Book Your Appointment
+            <img src="https://api.iconify.design/lucide:calendar.svg" alt="">
+        </a>
+    </section>
+
+    <footer>
+        <a href="../" class="logo">
+            <div class="logo-icon">
+                <img src="https://api.iconify.design/lucide:smile.svg" alt="">
+            </div>
+            <div class="logo-text">Bright Smile</div>
+        </a>
+        <div class="footer-links">
+            <a href="../services/">Services</a>
+            <a href="../team/">Our Team</a>
+            <a href="../patient-info/">Patient Info</a>
+            <a href="../contact/">Contact</a>
+        </div>
+        <div style="color: var(--gray-600); font-size: 0.85rem;">&copy; 2024 Bright Smile Dental</div>
+    </footer>
+</body>
+</html>

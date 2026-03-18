@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Precision CPA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Fraunces:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f172a; --navy-light: #1e293b; --slate: #334155; --slate-light: #64748b;
+            --emerald: #059669; --emerald-light: #10b981; --emerald-dark: #047857;
+            --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9;
+            --font-display: 'Fraunces', Georgia, serif; --font-body: 'IBM Plex Sans', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background: var(--white); color: var(--navy); }
+
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1.25rem 4rem; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--gray-100); }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--navy); }
+        .logo-mark { width: 40px; height: 40px; background: var(--emerald); display: flex; align-items: center; justify-content: center; }
+        .logo-mark img { width: 22px; height: 22px; filter: brightness(0) invert(1); }
+        .logo-text { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a { color: var(--slate); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--emerald); }
+        .nav-cta { background: var(--emerald); color: var(--white); padding: 0.875rem 1.75rem; font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; transition: all 0.3s; text-decoration: none; }
+        .nav-cta:hover { background: var(--emerald-dark); }
+
+        .page-hero { padding: 8rem 4rem 4rem; background: var(--gray-50); text-align: center; }
+        .page-hero h1 { font-family: var(--font-display); font-size: 3rem; font-weight: 600; margin-bottom: 1rem; }
+        .page-hero h1 span { color: var(--emerald); }
+        .page-hero p { font-size: 1.15rem; color: var(--slate-light); max-width: 600px; margin: 0 auto; line-height: 1.8; }
+
+        .story-section { padding: 5rem 4rem; }
+        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto; }
+        .story-image { height: 400px; background: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=800&q=80&auto=format&fit=crop') center/cover; }
+        .story-content h2 { font-family: var(--font-display); font-size: 2.25rem; font-weight: 600; margin-bottom: 1.5rem; }
+        .story-content h2 span { color: var(--emerald); }
+        .story-content p { color: var(--slate-light); line-height: 1.8; margin-bottom: 1.5rem; }
+
+        .values-section { padding: 5rem 4rem; background: var(--navy); color: var(--white); }
+        .values-section .section-header { text-align: center; margin-bottom: 3rem; }
+        .values-section .section-header h2 { font-family: var(--font-display); font-size: 2.5rem; font-weight: 600; }
+        .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1000px; margin: 0 auto; }
+        .value-card { text-align: center; padding: 2rem; }
+        .value-icon { width: 60px; height: 60px; background: var(--emerald); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; border-radius: 50%; }
+        .value-icon img { width: 28px; height: 28px; filter: brightness(0) invert(1); }
+        .value-card h3 { font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 0.75rem; }
+        .value-card p { color: var(--slate-light); line-height: 1.7; font-size: 0.95rem; }
+
+        .team-section { padding: 5rem 4rem; }
+        .team-section .section-header { text-align: center; margin-bottom: 3rem; }
+        .team-section .section-header h2 { font-family: var(--font-display); font-size: 2.5rem; font-weight: 600; }
+        .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1000px; margin: 0 auto; }
+        .team-card { text-align: center; }
+        .team-img { width: 180px; height: 180px; border-radius: 50%; margin: 0 auto 1.5rem; background-size: cover; background-position: center; border: 4px solid var(--emerald-light); }
+        .team-card h3 { font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 0.5rem; }
+        .team-card .role { color: var(--emerald); font-weight: 600; margin-bottom: 1rem; }
+        .team-card p { color: var(--slate-light); line-height: 1.7; font-size: 0.95rem; }
+
+        .certs-section { padding: 5rem 4rem; background: var(--gray-50); text-align: center; }
+        .certs-section h2 { font-family: var(--font-display); font-size: 2rem; font-weight: 600; margin-bottom: 2rem; }
+        .certs-grid { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+        .cert-item { display: flex; align-items: center; gap: 0.75rem; }
+        .cert-item img { width: 24px; height: 24px; filter: brightness(0) saturate(100%) invert(42%) sepia(73%) saturate(435%) hue-rotate(114deg) brightness(95%) contrast(96%); }
+        .cert-item span { font-weight: 600; color: var(--navy); }
+
+        footer { padding: 3rem 4rem; background: var(--navy); color: var(--white); display: flex; justify-content: space-between; align-items: center; }
+        footer .logo-mark { background: var(--emerald); }
+        .footer-links { display: flex; gap: 2rem; }
+        .footer-links a { color: var(--slate-light); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--emerald-light); }
+
+        @media (max-width: 1024px) {
+            .story-grid { grid-template-columns: 1fr; }
+            .values-grid, .team-grid { grid-template-columns: 1fr; }
+            nav { padding: 1rem 2rem; } .nav-links { display: none; }
+        }
+        @media (max-width: 768px) {
+            .page-hero h1 { font-size: 2.25rem; }
+            footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../" class="logo">
+            <div class="logo-mark"><img src="https://api.iconify.design/lucide:calculator.svg" alt=""></div>
+            <div class="logo-text">Precision CPA</div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../services/">Services</a></li>
+            <li><a href="../about/" class="active">About</a></li>
+            <li><a href="../contact/">Contact</a></li>
+        </ul>
+        <a href="../contact/" class="nav-cta">Free Consultation</a>
+    </nav>
+
+    <section class="page-hero">
+        <h1>About <span>Precision CPA</span></h1>
+        <p>For over 15 years, we've been helping businesses navigate complex financial landscapes with clarity, integrity, and expertise.</p>
+    </section>
+
+    <section class="story-section">
+        <div class="story-grid">
+            <div class="story-image"></div>
+            <div class="story-content">
+                <h2>Our <span>Story</span></h2>
+                <p>Founded in 2009 by Michael Anderson, Precision CPA started with a simple belief: every business deserves a financial partner who truly cares about their success. What began as a one-person practice has grown into a full-service firm serving over 500 clients.</p>
+                <p>We've built our reputation on proactive planning, transparent communication, and a genuine commitment to our clients' financial wellbeing. Our team of certified professionals brings decades of combined experience across industries including technology, healthcare, real estate, and professional services.</p>
+                <p>Today, Precision CPA is recognized as one of the top small business accounting firms in the region, having helped our clients save over $2.4 million in taxes last year alone.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section">
+        <div class="section-header">
+            <h2>Our Values</h2>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon"><img src="https://api.iconify.design/lucide:shield-check.svg" alt=""></div>
+                <h3>Integrity</h3>
+                <p>We hold ourselves to the highest ethical standards. Transparency and honesty guide every recommendation we make.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><img src="https://api.iconify.design/lucide:lightbulb.svg" alt=""></div>
+                <h3>Proactive</h3>
+                <p>We don't wait for problems. We anticipate opportunities and risks, keeping you ahead of the curve year-round.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><img src="https://api.iconify.design/lucide:users.svg" alt=""></div>
+                <h3>Partnership</h3>
+                <p>Your success is our success. We invest in understanding your business so we can deliver tailored, meaningful guidance.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="section-header">
+            <h2>Meet Our Team</h2>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-img" style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80&auto=format&fit=crop')"></div>
+                <h3>Michael Anderson</h3>
+                <p class="role">Managing Partner, CPA</p>
+                <p>20+ years of experience specializing in tax strategy and business advisory for growing companies.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-img" style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80&auto=format&fit=crop')"></div>
+                <h3>Sarah Mitchell</h3>
+                <p class="role">Senior Tax Manager</p>
+                <p>Expert in multi-state taxation and strategic planning for small to mid-size businesses.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-img" style="background-image: url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80&auto=format&fit=crop')"></div>
+                <h3>David Chen</h3>
+                <p class="role">CFO Services Director</p>
+                <p>Specializing in fractional CFO services and financial forecasting for high-growth startups.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="certs-section">
+        <h2>Certifications & Affiliations</h2>
+        <div class="certs-grid">
+            <div class="cert-item"><img src="https://api.iconify.design/lucide:badge-check.svg" alt=""><span>CPA Licensed</span></div>
+            <div class="cert-item"><img src="https://api.iconify.design/lucide:badge-check.svg" alt=""><span>AICPA Member</span></div>
+            <div class="cert-item"><img src="https://api.iconify.design/lucide:badge-check.svg" alt=""><span>QuickBooks ProAdvisor</span></div>
+            <div class="cert-item"><img src="https://api.iconify.design/lucide:badge-check.svg" alt=""><span>IRS Enrolled Agent</span></div>
+        </div>
+    </section>
+
+    <footer>
+        <a href="../" class="logo">
+            <div class="logo-mark"><img src="https://api.iconify.design/lucide:calculator.svg" alt=""></div>
+            <div class="logo-text">Precision CPA</div>
+        </a>
+        <div class="footer-links">
+            <a href="../services/">Services</a>
+            <a href="../about/">About</a>
+            <a href="../contact/">Contact</a>
+        </div>
+        <div style="color: var(--slate-light); font-size: 0.85rem;">© 2024 Precision CPA</div>
+    </footer>
+</body>
+</html>

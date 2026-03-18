@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Ironclad Auto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --black:#0a0a0a;--charcoal:#141414;--steel:#1f1f1f;--gray:#3a3a3a;--gray-light:#888;--gray-lighter:#aaa;--red:#e11d48;--red-dark:#be123c;--white:#ffffff;--font-display:'Bebas Neue',sans-serif;--font-body:'Inter',sans-serif; }
+        * { margin:0;padding:0;box-sizing:border-box; } html { scroll-behavior:smooth; } body { font-family:var(--font-body);background:var(--black);color:var(--white); }
+        nav { position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--gray); }
+        .logo { display:flex;align-items:center;gap:0.75rem;text-decoration:none;color:var(--white); }
+        .logo-icon { width:48px;height:48px;background:var(--red);display:flex;align-items:center;justify-content:center;transform:skewX(-6deg); }
+        .logo-icon img { width:24px;height:24px;filter:brightness(0) invert(1);transform:skewX(6deg); }
+        .logo-text { font-family:var(--font-display);font-size:2rem;letter-spacing:0.05em; }
+        .logo-text span { color:var(--red); }
+        .nav-links { display:flex;gap:2.5rem;list-style:none; }
+        .nav-links a { color:var(--gray-lighter);text-decoration:none;font-size:0.85rem;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;transition:color 0.3s; }
+        .nav-links a:hover,.nav-links a.active { color:var(--red); }
+        .nav-cta { background:var(--red);color:var(--white);padding:1rem 2rem;font-weight:600;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;border:none;cursor:pointer;transition:all 0.3s;transform:skewX(-6deg);text-decoration:none;display:inline-block; }
+        .nav-cta span { display:block;transform:skewX(6deg); }
+
+        .page-hero { padding:8rem 5% 4rem;text-align:center;background:var(--charcoal);border-bottom:3px solid var(--red); }
+        .page-hero h1 { font-family:var(--font-display);font-size:4rem;letter-spacing:0.02em;margin-bottom:1rem; }
+        .page-hero h1 span { color:var(--red); }
+        .page-hero p { font-size:1.1rem;color:var(--gray-light);max-width:600px;margin:0 auto;line-height:1.8; }
+
+        .services-section { padding:5rem 5%; }
+        .services-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1200px;margin:0 auto; }
+        .service-card { background:var(--charcoal);overflow:hidden;transition:all 0.4s;position:relative; }
+        .service-card::before { content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--red);transform:scaleX(0);transition:transform 0.4s; }
+        .service-card:hover::before { transform:scaleX(1); }
+        .service-card:hover { transform:translateY(-8px); }
+        .service-image { height:200px;background-size:cover;background-position:center; }
+        .service-content { padding:1.75rem; }
+        .service-icon { width:44px;height:44px;background:var(--steel);display:flex;align-items:center;justify-content:center;transform:skewX(-6deg);margin-bottom:1rem; }
+        .service-icon img { width:22px;height:22px;filter:brightness(0) saturate(100%) invert(36%) sepia(83%) saturate(2637%) hue-rotate(330deg) brightness(96%) contrast(96%);transform:skewX(6deg); }
+        .service-card h3 { font-family:var(--font-display);font-size:1.5rem;letter-spacing:0.02em;margin-bottom:0.75rem; }
+        .service-card p { color:var(--gray-light);font-size:0.9rem;line-height:1.7;margin-bottom:1rem; }
+        .service-price { color:var(--red);font-weight:700;font-size:0.95rem; }
+
+        .warranty-section { padding:5rem 5%;background:var(--charcoal);text-align:center; }
+        .warranty-section h2 { font-family:var(--font-display);font-size:3rem;margin-bottom:1rem; }
+        .warranty-section h2 span { color:var(--red); }
+        .warranty-section p { color:var(--gray-light);max-width:600px;margin:0 auto 2rem;line-height:1.8; }
+        .warranty-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;max-width:1000px;margin:0 auto; }
+        .warranty-item { text-align:center; }
+        .warranty-icon { width:50px;height:50px;background:var(--red);display:flex;align-items:center;justify-content:center;transform:skewX(-6deg);margin:0 auto 1rem; }
+        .warranty-icon img { width:24px;height:24px;filter:brightness(0) invert(1);transform:skewX(6deg); }
+        .warranty-item h4 { font-family:var(--font-display);font-size:1.25rem;margin-bottom:0.5rem; }
+        .warranty-item p { color:var(--gray-light);font-size:0.85rem;line-height:1.6; }
+
+        .cta-section { display:grid;grid-template-columns:1fr 1fr;min-height:400px; }
+        .cta-content { background:var(--red);padding:5rem;display:flex;flex-direction:column;justify-content:center; }
+        .cta-content h2 { font-family:var(--font-display);font-size:3.5rem;margin-bottom:1rem; }
+        .cta-content p { font-size:1.1rem;opacity:0.95;margin-bottom:2rem;max-width:400px; }
+        .cta-btn { background:var(--black);color:var(--white);padding:1.5rem 3rem;font-weight:600;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.05em;border:none;cursor:pointer;transition:all 0.3s;width:fit-content;transform:skewX(-6deg);text-decoration:none;display:inline-block; }
+        .cta-btn span { display:block;transform:skewX(6deg); }
+        .cta-image { background:url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=900&q=80&auto=format&fit=crop') center/cover; }
+
+        footer { padding:4rem 5%;background:var(--black);border-top:1px solid var(--gray); }
+        .footer-content { display:flex;justify-content:space-between;align-items:center; }
+        .footer-links { display:flex;gap:2rem; }
+        .footer-links a { color:var(--gray-light);text-decoration:none;font-size:0.85rem;transition:color 0.3s; }
+        .footer-links a:hover { color:var(--red); }
+        .footer-copyright { color:var(--gray-light);font-size:0.85rem; }
+
+        @media (max-width:1024px) { .services-grid{grid-template-columns:repeat(2,1fr);} .warranty-grid{grid-template-columns:repeat(2,1fr);} .cta-section{grid-template-columns:1fr;} .cta-image{min-height:300px;} nav{padding:1rem 5%;} .nav-links{display:none;} }
+        @media (max-width:768px) { .services-grid{grid-template-columns:1fr;} .warranty-grid{grid-template-columns:1fr;} .page-hero h1{font-size:3rem;} .footer-content{flex-direction:column;gap:1.5rem;text-align:center;} }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../" class="logo"><div class="logo-icon"><img src="https://api.iconify.design/lucide:wrench.svg" alt=""></div><div class="logo-text">IRON<span>CLAD</span></div></a>
+        <ul class="nav-links">
+            <li><a href="../services/" class="active">Services</a></li>
+            <li><a href="../about/">About</a></li>
+            <li><a href="../contact/">Contact</a></li>
+        </ul>
+        <a href="../contact/" class="nav-cta"><span>Get Quote</span></a>
+    </nav>
+
+    <section class="page-hero">
+        <h1>OUR <span>SERVICES</span></h1>
+        <p>From routine maintenance to major repairs, our ASE-certified technicians deliver quality workmanship with transparent pricing on every job.</p>
+    </section>
+
+    <section class="services-section">
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1596658951015-0f4a7f7a8c6f?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="service-content">
+                    <div class="service-icon"><img src="https://api.iconify.design/lucide:droplet.svg" alt=""></div>
+                    <h3>OIL CHANGE</h3>
+                    <p>Quick oil changes with conventional, synthetic blend, or full synthetic options. Includes multi-point inspection and fluid top-off.</p>
+                    <div class="service-price">Starting at $39.99</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="service-content">
+                    <div class="service-icon"><img src="https://api.iconify.design/lucide:circle-stop.svg" alt=""></div>
+                    <h3>BRAKE SERVICE</h3>
+                    <p>Complete brake inspection, pad and rotor replacement, brake fluid flush, caliper service, and ABS diagnostics.</p>
+                    <div class="service-price">Starting at $149.99</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1625758476104-f2ed6c81248f?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="service-content">
+                    <div class="service-icon"><img src="https://api.iconify.design/lucide:cog.svg" alt=""></div>
+                    <h3>ENGINE REPAIR</h3>
+                    <p>Full engine diagnostics and repair including timing belts, head gaskets, valve jobs, and complete engine rebuilds.</p>
+                    <div class="service-price">Free Diagnostic</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1620230874645-0d85c6e8d3c7?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="service-content">
+                    <div class="service-icon"><img src="https://api.iconify.design/lucide:settings.svg" alt=""></div>
+                    <h3>TRANSMISSION</h3>
+                    <p>Transmission fluid service, filter replacement, repair, and complete rebuilds for automatic and manual transmissions.</p>
+                    <div class="service-price">Starting at $199.99</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="service-content">
+                    <div class="service-icon"><img src="https://api.iconify.design/lucide:search.svg" alt=""></div>
+                    <h3>DIAGNOSTICS</h3>
+                    <p>State-of-the-art computer diagnostics to pinpoint check engine lights, electrical issues, and performance problems.</p>
+                    <div class="service-price">Starting at $89.99</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=500&q=80&auto=format&fit=crop')"></div>
+                <div class="service-content">
+                    <div class="service-icon"><img src="https://api.iconify.design/lucide:circle.svg" alt=""></div>
+                    <h3>TIRES & ALIGNMENT</h3>
+                    <p>Tire sales and installation, rotation, balancing, and precision four-wheel alignment for all makes and models.</p>
+                    <div class="service-price">Starting at $79.99</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="warranty-section">
+        <h2>THE IRONCLAD <span>GUARANTEE</span></h2>
+        <p>Every repair comes backed by our industry-leading warranty and commitment to quality.</p>
+        <div class="warranty-grid">
+            <div class="warranty-item">
+                <div class="warranty-icon"><img src="https://api.iconify.design/lucide:shield-check.svg" alt=""></div>
+                <h4>12-MONTH WARRANTY</h4>
+                <p>Parts and labor guaranteed for a full year.</p>
+            </div>
+            <div class="warranty-item">
+                <div class="warranty-icon"><img src="https://api.iconify.design/lucide:dollar-sign.svg" alt=""></div>
+                <h4>PRICE MATCH</h4>
+                <p>We'll match any written estimate from a competing shop.</p>
+            </div>
+            <div class="warranty-item">
+                <div class="warranty-icon"><img src="https://api.iconify.design/lucide:check.svg" alt=""></div>
+                <h4>ASE CERTIFIED</h4>
+                <p>All technicians are ASE certified professionals.</p>
+            </div>
+            <div class="warranty-item">
+                <div class="warranty-icon"><img src="https://api.iconify.design/lucide:car.svg" alt=""></div>
+                <h4>ALL MAKES</h4>
+                <p>We service domestic, import, and luxury vehicles.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>NEED A REPAIR?</h2>
+            <p>Schedule your appointment today or call us for a free estimate. We'll get you back on the road fast.</p>
+            <a href="../contact/" class="cta-btn"><span>Schedule Now</span></a>
+        </div>
+        <div class="cta-image"></div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <a href="../" class="logo"><div class="logo-icon"><img src="https://api.iconify.design/lucide:wrench.svg" alt=""></div><div class="logo-text">IRON<span>CLAD</span></div></a>
+            <div class="footer-links"><a href="../services/">Services</a><a href="../about/">About</a><a href="../contact/">Contact</a></div>
+            <div class="footer-copyright">2024 Ironclad Auto. All rights reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

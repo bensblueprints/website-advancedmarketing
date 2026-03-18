@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | FlowPro Plumbing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue: #1e3a5f; --blue-light: #2c5282; --blue-dark: #152a45;
+            --orange: #E85D04; --orange-light: #F48C06; --white: #ffffff;
+            --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-200: #e2e8f0;
+            --gray-600: #64748b; --gray-900: #0f172a;
+            --font-display: 'Oswald', sans-serif; --font-body: 'Inter', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background: var(--white); color: var(--gray-900); }
+
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0; background: var(--blue); color: var(--white); }
+        .nav-top {
+            background: var(--blue-dark); padding: 0.5rem 5rem;
+            display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem;
+        }
+        .nav-top-left { display: flex; align-items: center; gap: 2rem; }
+        .nav-top-item { display: flex; align-items: center; gap: 0.5rem; opacity: 0.9; }
+        .nav-top-item img { width: 14px; height: 14px; filter: invert(1); }
+        .emergency-badge {
+            background: var(--orange); color: var(--white); padding: 0.4rem 1rem;
+            font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .emergency-badge img { width: 14px; height: 14px; filter: invert(1); }
+        .nav-main {
+            padding: 1rem 5rem; display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--white); }
+        .logo-icon {
+            width: 48px; height: 48px; background: var(--orange); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .logo-icon img { width: 26px; height: 26px; filter: invert(1); }
+        .logo-text {
+            font-family: var(--font-display); font-size: 1.75rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.02em;
+        }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a {
+            color: rgba(255,255,255,0.9); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+            text-transform: uppercase; letter-spacing: 0.05em; transition: color 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+        .nav-cta {
+            background: var(--orange); color: var(--white); padding: 1rem 2rem;
+            font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
+            text-transform: uppercase; letter-spacing: 0.05em; border: none; cursor: pointer;
+            transition: all 0.3s; display: flex; align-items: center; gap: 0.5rem; text-decoration: none;
+        }
+        .nav-cta img { width: 18px; height: 18px; filter: invert(1); }
+        .nav-cta:hover { background: var(--orange-light); transform: translateY(-2px); }
+
+        .page-hero { padding: 10rem 5rem 4rem; background: var(--gray-50); text-align: center; }
+        .page-hero h1 {
+            font-family: var(--font-display); font-size: 3.5rem; text-transform: uppercase; margin-bottom: 1rem;
+        }
+        .page-hero h1 span { color: var(--orange); }
+        .page-hero p { color: var(--gray-600); font-size: 1.15rem; max-width: 600px; margin: 0 auto; line-height: 1.8; }
+
+        .story-section {
+            padding: 5rem 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+            align-items: center; max-width: 1200px; margin: 0 auto;
+        }
+        .story-content h2 {
+            font-family: var(--font-display); font-size: 2.5rem; text-transform: uppercase; margin-bottom: 1.5rem;
+        }
+        .story-content h2 span { color: var(--orange); }
+        .story-content p { color: var(--gray-600); line-height: 1.8; margin-bottom: 1.5rem; }
+        .story-image {
+            height: 400px; border-radius: 8px; background-size: cover; background-position: center;
+        }
+
+        .team-section { padding: 5rem 5rem; background: var(--blue); color: var(--white); }
+        .team-section .section-header { text-align: center; margin-bottom: 3rem; }
+        .team-section .section-tag {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(255,255,255,0.1); color: var(--white); padding: 0.5rem 1.25rem;
+            font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;
+        }
+        .team-section .section-tag img { width: 16px; height: 16px; filter: invert(1); }
+        .team-section .section-title {
+            font-family: var(--font-display); font-size: 2.75rem; text-transform: uppercase;
+        }
+        .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        .team-card { text-align: center; }
+        .team-photo {
+            width: 160px; height: 160px; border-radius: 50%; margin: 0 auto 1.25rem;
+            background-size: cover; background-position: center; border: 3px solid var(--orange);
+        }
+        .team-card h4 { font-family: var(--font-display); font-size: 1.15rem; text-transform: uppercase; margin-bottom: 0.25rem; }
+        .team-card .role { color: var(--orange); font-weight: 600; font-size: 0.85rem; margin-bottom: 0.5rem; }
+        .team-card p { opacity: 0.8; font-size: 0.9rem; line-height: 1.6; }
+
+        .licenses-section { padding: 5rem 5rem; background: var(--gray-50); }
+        .licenses-section .section-header { text-align: center; margin-bottom: 3rem; }
+        .licenses-section .section-tag {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: var(--blue); color: var(--white); padding: 0.5rem 1.25rem;
+            font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;
+        }
+        .licenses-section .section-tag img { width: 16px; height: 16px; filter: invert(1); }
+        .licenses-section .section-title {
+            font-family: var(--font-display); font-size: 2.5rem; text-transform: uppercase;
+        }
+        .license-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+        .license-item {
+            text-align: center; padding: 2rem; background: var(--white); border-radius: 8px;
+        }
+        .license-icon {
+            width: 60px; height: 60px; background: var(--blue); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;
+        }
+        .license-icon img { width: 28px; height: 28px; filter: invert(1); }
+        .license-item h4 { font-family: var(--font-display); font-size: 1rem; text-transform: uppercase; margin-bottom: 0.25rem; }
+        .license-item p { color: var(--gray-600); font-size: 0.85rem; }
+
+        .service-area {
+            padding: 5rem 5rem; max-width: 1000px; margin: 0 auto; text-align: center;
+        }
+        .service-area h2 {
+            font-family: var(--font-display); font-size: 2.5rem; text-transform: uppercase; margin-bottom: 1rem;
+        }
+        .service-area h2 span { color: var(--orange); }
+        .service-area > p { color: var(--gray-600); line-height: 1.8; margin-bottom: 2rem; }
+        .area-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .area-item {
+            display: flex; align-items: center; gap: 0.75rem; padding: 1rem;
+            background: var(--gray-50); border-radius: 8px;
+        }
+        .area-item img {
+            width: 18px; height: 18px;
+            filter: brightness(0) saturate(100%) invert(21%) sepia(74%) saturate(1054%) hue-rotate(191deg) brightness(94%) contrast(89%);
+        }
+        .area-item span { font-weight: 600; font-size: 0.95rem; }
+
+        .cta-banner {
+            padding: 5rem 5rem; text-align: center; background: var(--orange); color: var(--white);
+        }
+        .cta-banner h2 {
+            font-family: var(--font-display); font-size: 2.75rem; text-transform: uppercase; margin-bottom: 1rem;
+        }
+        .cta-banner p { font-size: 1.15rem; opacity: 0.95; margin-bottom: 2rem; max-width: 550px; margin-left: auto; margin-right: auto; }
+        .cta-btn {
+            background: var(--blue); color: var(--white); padding: 1.25rem 2.5rem;
+            font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
+            text-transform: uppercase; letter-spacing: 0.05em; border: none; cursor: pointer;
+            transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none;
+        }
+        .cta-btn img { width: 20px; height: 20px; filter: invert(1); }
+        .cta-btn:hover { background: var(--blue-dark); transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+
+        footer {
+            padding: 4rem 5rem; background: var(--blue-dark); color: var(--white);
+        }
+        .footer-content { display: flex; justify-content: space-between; align-items: center; }
+        .footer-links { display: flex; gap: 2.5rem; }
+        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--orange); }
+        .footer-copyright { opacity: 0.6; font-size: 0.85rem; }
+
+        @media (max-width: 1200px) {
+            .story-section { grid-template-columns: 1fr; }
+            .story-image { display: none; }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .license-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 1024px) {
+            .nav-main { padding: 1rem 2rem; }
+            .nav-top { padding: 0.5rem 2rem; }
+            .nav-links { display: none; }
+        }
+        @media (max-width: 768px) {
+            .page-hero { padding: 8rem 1.5rem 3rem; }
+            .page-hero h1 { font-size: 2.5rem; }
+            .story-section, .team-section, .licenses-section, .service-area { padding: 3rem 1.5rem; }
+            .team-grid, .license-grid { grid-template-columns: 1fr; }
+            .area-grid { grid-template-columns: 1fr; }
+            .cta-banner { padding: 3rem 1.5rem; }
+            footer { padding: 3rem 1.5rem; }
+            .footer-content { flex-direction: column; gap: 2rem; text-align: center; }
+            .nav-top { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-top">
+            <div class="nav-top-left">
+                <div class="nav-top-item">
+                    <img src="https://api.iconify.design/lucide:map-pin.svg" alt="">
+                    Serving the Greater Metro Area
+                </div>
+                <div class="nav-top-item">
+                    <img src="https://api.iconify.design/lucide:mail.svg" alt="">
+                    info@flowproplumbing.com
+                </div>
+            </div>
+            <div class="emergency-badge">
+                <img src="https://api.iconify.design/lucide:alert-triangle.svg" alt="">
+                24/7 Emergency Service
+            </div>
+        </div>
+        <div class="nav-main">
+            <a href="../" class="logo">
+                <div class="logo-icon">
+                    <img src="https://api.iconify.design/lucide:wrench.svg" alt="">
+                </div>
+                <div class="logo-text">FlowPro</div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="../services/">Services</a></li>
+                <li><a href="../about/" class="active">About</a></li>
+                <li><a href="../gallery/">Our Work</a></li>
+                <li><a href="../contact/">Contact</a></li>
+            </ul>
+            <a href="tel:5551233569" class="nav-cta">
+                <img src="https://api.iconify.design/lucide:phone.svg" alt="">
+                (555) 123-FLOW
+            </a>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <h1>About <span>FlowPro</span></h1>
+        <p>For over 25 years, we've been the trusted plumbing experts for homeowners and businesses across the greater metro area.</p>
+    </section>
+
+    <section class="story-section">
+        <div class="story-content">
+            <h2>Our <span>Story</span></h2>
+            <p>FlowPro Plumbing was founded in 1998 by master plumber Frank DiMaggio with a simple philosophy: honest work at fair prices. Starting with a single truck and a commitment to excellence, Frank built FlowPro into one of the most trusted plumbing companies in the region.</p>
+            <p>Today, FlowPro has grown to a team of 35+ licensed professionals serving thousands of residential and commercial customers. While we've grown significantly, our core values remain the same: integrity, quality craftsmanship, and treating every customer like family.</p>
+            <p>We're proud to be a family-owned business that invests in our community. From sponsoring local youth sports teams to participating in Habitat for Humanity builds, giving back is part of who we are.</p>
+        </div>
+        <div class="story-image" style="background-image: url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80&auto=format&fit=crop');"></div>
+    </section>
+
+    <section class="team-section">
+        <div class="section-header">
+            <span class="section-tag">
+                <img src="https://api.iconify.design/lucide:users.svg" alt="">
+                Our Team
+            </span>
+            <h2 class="section-title">Meet the Crew</h2>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-photo" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80&auto=format&fit=crop');"></div>
+                <h4>Frank DiMaggio</h4>
+                <p class="role">Founder & Master Plumber</p>
+                <p>35+ years experience. Licensed master plumber and company founder.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-photo" style="background-image: url('https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80&auto=format&fit=crop');"></div>
+                <h4>Tony Reeves</h4>
+                <p class="role">Operations Manager</p>
+                <p>20 years in the industry. Ensures every job meets our high standards.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-photo" style="background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80&auto=format&fit=crop');"></div>
+                <h4>Maria Santos</h4>
+                <p class="role">Customer Relations</p>
+                <p>Your first point of contact. Dedicated to scheduling and customer satisfaction.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-photo" style="background-image: url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&q=80&auto=format&fit=crop');"></div>
+                <h4>Jake DiMaggio</h4>
+                <p class="role">Lead Technician</p>
+                <p>Licensed journeyman plumber specializing in commercial systems.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="licenses-section">
+        <div class="section-header">
+            <span class="section-tag">
+                <img src="https://api.iconify.design/lucide:award.svg" alt="">
+                Credentials
+            </span>
+            <h2 class="section-title">Licensed & Certified</h2>
+        </div>
+        <div class="license-grid">
+            <div class="license-item">
+                <div class="license-icon"><img src="https://api.iconify.design/lucide:shield-check.svg" alt=""></div>
+                <h4>State Licensed</h4>
+                <p>Master Plumber License #MP-28451</p>
+            </div>
+            <div class="license-item">
+                <div class="license-icon"><img src="https://api.iconify.design/lucide:file-check.svg" alt=""></div>
+                <h4>Fully Insured</h4>
+                <p>$2M liability coverage on every job</p>
+            </div>
+            <div class="license-item">
+                <div class="license-icon"><img src="https://api.iconify.design/lucide:award.svg" alt=""></div>
+                <h4>BBB A+ Rated</h4>
+                <p>Better Business Bureau accredited</p>
+            </div>
+            <div class="license-item">
+                <div class="license-icon"><img src="https://api.iconify.design/lucide:badge-check.svg" alt=""></div>
+                <h4>EPA Certified</h4>
+                <p>Lead-safe work practices certified</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-area">
+        <h2>Service <span>Area</span></h2>
+        <p>We proudly serve homeowners and businesses throughout the greater metro area. Our fleet of fully-stocked trucks ensures fast response times across all service zones.</p>
+        <div class="area-grid">
+            <div class="area-item"><img src="https://api.iconify.design/lucide:map-pin.svg" alt=""><span>Downtown Metro</span></div>
+            <div class="area-item"><img src="https://api.iconify.design/lucide:map-pin.svg" alt=""><span>Westfield</span></div>
+            <div class="area-item"><img src="https://api.iconify.design/lucide:map-pin.svg" alt=""><span>Brookhaven</span></div>
+            <div class="area-item"><img src="https://api.iconify.design/lucide:map-pin.svg" alt=""><span>Riverside Heights</span></div>
+            <div class="area-item"><img src="https://api.iconify.design/lucide:map-pin.svg" alt=""><span>Oak Park</span></div>
+            <div class="area-item"><img src="https://api.iconify.design/lucide:map-pin.svg" alt=""><span>Lakewood</span></div>
+            <div class="area-item"><img src="https://api.iconify.design/lucide:map-pin.svg" alt=""><span>Greenville</span></div>
+            <div class="area-item"><img src="https://api.iconify.design/lucide:map-pin.svg" alt=""><span>Maplewood</span></div>
+            <div class="area-item"><img src="https://api.iconify.design/lucide:map-pin.svg" alt=""><span>Cedar Hills</span></div>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <h2>Ready to Work With Us?</h2>
+        <p>Join the thousands of satisfied customers who trust FlowPro for all their plumbing needs.</p>
+        <a href="../contact/" class="cta-btn">
+            <img src="https://api.iconify.design/lucide:phone.svg" alt="">
+            Get a Free Quote
+        </a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <a href="../" class="logo">
+                <div class="logo-icon">
+                    <img src="https://api.iconify.design/lucide:wrench.svg" alt="">
+                </div>
+                <div class="logo-text">FlowPro</div>
+            </a>
+            <div class="footer-links">
+                <a href="../services/">Services</a>
+                <a href="../about/">About</a>
+                <a href="../gallery/">Our Work</a>
+                <a href="../contact/">Contact</a>
+            </div>
+            <div class="footer-copyright">&copy; 2024 FlowPro Plumbing. All rights reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

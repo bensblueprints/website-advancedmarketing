@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | FORGE Fitness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --black:#0a0a0a;--charcoal:#1a1a1a;--gray:#2a2a2a;--lime:#84cc16;--lime-light:#a3e635;--lime-dark:#65a30d;--white:#ffffff;--gray-text:#a1a1aa;--font-display:'Anton',sans-serif;--font-body:'Archivo',sans-serif; }
+        * { margin:0;padding:0;box-sizing:border-box; } html { scroll-behavior:smooth; } body { font-family:var(--font-body);background:var(--black);color:var(--white); }
+        nav { position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.25rem 4rem;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--gray); }
+        .logo { font-family:var(--font-display);font-size:2rem;letter-spacing:0.1em;text-decoration:none;color:var(--white); }
+        .logo span { color:var(--lime); }
+        .nav-links { display:flex;gap:2.5rem;list-style:none; }
+        .nav-links a { color:var(--gray-text);text-decoration:none;font-weight:600;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.1em;transition:color 0.3s; }
+        .nav-links a:hover,.nav-links a.active { color:var(--lime); }
+        .nav-cta { background:var(--lime);color:var(--black);padding:1rem 2rem;font-weight:800;font-size:0.85rem;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none; }
+
+        .page-hero { padding:8rem 4rem 4rem;text-align:center;background:var(--charcoal); }
+        .section-tag { display:inline-block;background:var(--lime);color:var(--black);padding:0.5rem 1.25rem;font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem; }
+        .page-hero h1 { font-family:var(--font-display);font-size:4rem;text-transform:uppercase; }
+        .page-hero h1 span { color:var(--lime); }
+
+        .trainer-section { padding:5rem 4rem; }
+        .trainer-grid { display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1200px;margin:0 auto; }
+        .trainer-image { height:500px;background:url('https://images.unsplash.com/photo-1594381898411-846e7d193883?w=600&q=80&auto=format&fit=crop') center/cover; }
+        .trainer-content h2 { font-family:var(--font-display);font-size:3rem;text-transform:uppercase;margin-bottom:1.5rem; }
+        .trainer-content h2 span { color:var(--lime); }
+        .trainer-content p { color:var(--gray-text);line-height:1.8;margin-bottom:1.5rem; }
+        .trainer-certs { display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:2rem; }
+        .cert-badge { background:var(--gray);padding:0.5rem 1rem;font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em; }
+        .cert-badge.highlight { background:var(--lime);color:var(--black); }
+
+        .stats-section { padding:5rem 4rem;background:var(--charcoal); }
+        .stats-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;max-width:1000px;margin:0 auto; }
+        .stat-card { text-align:center;padding:2rem;border-left:4px solid var(--lime); }
+        .stat-number { font-family:var(--font-display);font-size:3.5rem;color:var(--lime); }
+        .stat-label { font-size:0.9rem;color:var(--gray-text);text-transform:uppercase;letter-spacing:0.1em;margin-top:0.5rem; }
+
+        .facility-section { padding:5rem 4rem; }
+        .facility-section h2 { font-family:var(--font-display);font-size:3rem;text-transform:uppercase;text-align:center;margin-bottom:3rem; }
+        .facility-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:1200px;margin:0 auto; }
+        .facility-img { height:300px;background-size:cover;background-position:center;filter:grayscale(30%);transition:all 0.4s; }
+        .facility-img:hover { filter:grayscale(0%);transform:scale(1.02); }
+
+        footer { padding:3rem 4rem;background:var(--black);color:var(--white);display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--gray); }
+        .footer-links { display:flex;gap:2rem; }
+        .footer-links a { color:var(--gray-text);text-decoration:none;font-size:0.9rem;transition:color 0.3s; }
+        .footer-links a:hover { color:var(--lime); }
+
+        @media (max-width:1024px) { .trainer-grid{grid-template-columns:1fr;} .stats-grid{grid-template-columns:repeat(2,1fr);} .facility-grid{grid-template-columns:1fr;} nav{padding:1rem 2rem;} .nav-links{display:none;} }
+        @media (max-width:768px) { .page-hero h1{font-size:2.5rem;} .stats-grid{grid-template-columns:1fr;} footer{flex-direction:column;gap:1.5rem;text-align:center;} }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../" class="logo">FORGE<span>.</span></a>
+        <ul class="nav-links"><li><a href="../programs/">Programs</a></li><li><a href="../about/" class="active">About</a></li><li><a href="../contact/">Contact</a></li></ul>
+        <a href="../contact/" class="nav-cta">Start Training</a>
+    </nav>
+
+    <section class="page-hero">
+        <span class="section-tag">About Us</span>
+        <h1>MEET YOUR <span>COACH</span></h1>
+    </section>
+
+    <section class="trainer-section">
+        <div class="trainer-grid">
+            <div class="trainer-image"></div>
+            <div class="trainer-content">
+                <h2>MARCUS <span>CHEN</span></h2>
+                <p>I've been in the fitness industry for over 12 years, and I've helped more than 500 clients transform their bodies and their lives. But this isn't just my job -- it's my purpose.</p>
+                <p>After struggling with my own health in my early twenties, I discovered the transformative power of structured training and proper nutrition. That experience drives me to help others find the same breakthrough.</p>
+                <p>My approach combines cutting-edge exercise science with real-world practicality. No gimmicks, no shortcuts -- just proven methods that deliver lasting results. Every program is built around your unique body, goals, and schedule.</p>
+                <div class="trainer-certs">
+                    <span class="cert-badge highlight">NASM-CPT</span>
+                    <span class="cert-badge">CSCS</span>
+                    <span class="cert-badge">Precision Nutrition L2</span>
+                    <span class="cert-badge">FMS Certified</span>
+                    <span class="cert-badge">USAW Level 1</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-number">500+</div><div class="stat-label">Clients Transformed</div></div>
+            <div class="stat-card"><div class="stat-number">12+</div><div class="stat-label">Years Experience</div></div>
+            <div class="stat-card"><div class="stat-number">98%</div><div class="stat-label">Success Rate</div></div>
+            <div class="stat-card"><div class="stat-number">5.0</div><div class="stat-label">Average Rating</div></div>
+        </div>
+    </section>
+
+    <section class="facility-section">
+        <h2>THE GYM</h2>
+        <div class="facility-grid">
+            <div class="facility-img" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80&auto=format&fit=crop')"></div>
+            <div class="facility-img" style="background-image:url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80&auto=format&fit=crop')"></div>
+            <div class="facility-img" style="background-image:url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80&auto=format&fit=crop')"></div>
+        </div>
+    </section>
+
+    <footer>
+        <a href="../" class="logo">FORGE<span>.</span></a>
+        <div class="footer-links"><a href="../programs/">Programs</a><a href="../about/">About</a><a href="../contact/">Contact</a></div>
+        <div style="color:var(--gray-text);font-size:0.85rem;">© 2024 FORGE Fitness</div>
+    </footer>
+</body>
+</html>

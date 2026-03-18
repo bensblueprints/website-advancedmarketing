@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Lumiere Aesthetics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --blush:#f5e6e0;--blush-dark:#e8d5cd;--rose:#c9a396;--rose-dark:#a67c6d;--cream:#fdfbf9;--sage:#a8b5a0;--charcoal:#2d2d2d;--charcoal-light:#4a4a4a;--white:#ffffff;--font-display:'Cormorant Garamond',Georgia,serif;--font-body:'Montserrat',sans-serif; }
+        * { margin:0;padding:0;box-sizing:border-box; } html { scroll-behavior:smooth; } body { font-family:var(--font-body);background:var(--cream);color:var(--charcoal);font-weight:400; }
+        nav { position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.25rem 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(253,251,249,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,163,150,0.15); }
+        .logo { display:flex;align-items:center;gap:0.75rem;text-decoration:none;color:var(--charcoal); }
+        .logo-mark { width:40px;height:40px;background:linear-gradient(135deg,var(--rose),var(--rose-dark));border-radius:50%;display:flex;align-items:center;justify-content:center; }
+        .logo-mark img { width:20px;height:20px;filter:brightness(0) invert(1); }
+        .logo-text { font-family:var(--font-display);font-size:1.5rem;font-weight:500;letter-spacing:0.1em; }
+        .nav-links { display:flex;gap:2.5rem;list-style:none; }
+        .nav-links a { color:var(--charcoal-light);text-decoration:none;font-size:0.75rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;transition:color 0.3s; }
+        .nav-links a:hover,.nav-links a.active { color:var(--rose); }
+        .nav-cta { background:var(--rose);color:var(--white);padding:0.875rem 1.75rem;font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;border:none;cursor:pointer;transition:all 0.3s;text-decoration:none; }
+        .nav-cta:hover { background:var(--rose-dark); }
+
+        .page-hero { padding:8rem 5% 4rem;text-align:center;background:var(--white); }
+        .section-label { font-size:0.7rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--rose);margin-bottom:0.75rem; }
+        .page-hero h1 { font-family:var(--font-display);font-size:3.5rem;font-weight:400;margin-bottom:1rem; }
+        .page-hero p { font-size:1rem;color:var(--charcoal-light);max-width:550px;margin:0 auto;line-height:1.9; }
+
+        .story-section { padding:5rem 5%;background:var(--cream); }
+        .story-grid { display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1200px;margin:0 auto; }
+        .story-image { height:500px;background:url('https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=800&q=80&auto=format&fit=crop') center/cover; }
+        .story-content h2 { font-family:var(--font-display);font-size:2.5rem;font-weight:400;margin-bottom:1.5rem; }
+        .story-content h2 em { font-style:italic;color:var(--rose); }
+        .story-content p { color:var(--charcoal-light);line-height:1.9;margin-bottom:1.5rem;font-size:0.95rem; }
+
+        .team-section { padding:5rem 5%;background:var(--blush); }
+        .team-section .section-header { text-align:center;margin-bottom:3rem; }
+        .team-section h2 { font-family:var(--font-display);font-size:2.75rem;font-weight:400; }
+        .team-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;max-width:1200px;margin:0 auto; }
+        .team-card { text-align:center; }
+        .team-photo { width:100%;aspect-ratio:3/4;background-size:cover;background-position:center top;margin-bottom:1.5rem;border-radius:200px 200px 0 0; }
+        .team-card h4 { font-family:var(--font-display);font-size:1.35rem;font-weight:500;margin-bottom:0.25rem; }
+        .team-card .role { font-size:0.75rem;color:var(--rose);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem; }
+        .team-card p { font-size:0.85rem;color:var(--charcoal-light);line-height:1.7; }
+
+        .philosophy-section { padding:5rem 5%;background:var(--sage);color:var(--white); }
+        .philosophy-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:1000px;margin:0 auto;text-align:center; }
+        .philosophy-section h2 { font-family:var(--font-display);font-size:2.5rem;font-weight:400;text-align:center;margin-bottom:3rem; }
+        .phil-card h3 { font-family:var(--font-display);font-size:1.5rem;font-weight:500;margin-bottom:0.75rem; }
+        .phil-card p { font-size:0.9rem;opacity:0.9;line-height:1.8; }
+        .phil-icon { width:50px;height:50px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem; }
+        .phil-icon img { width:22px;height:22px;filter:brightness(0) invert(1); }
+
+        footer { background:var(--charcoal);padding:4rem 5%;border-top:1px solid rgba(255,255,255,0.1); }
+        .footer-content { display:flex;justify-content:space-between;align-items:center;color:var(--white); }
+        .footer-logo { display:flex;align-items:center;gap:0.75rem;text-decoration:none;color:var(--white); }
+        .footer-logo .logo-mark { width:36px;height:36px; }
+        .footer-logo span { font-family:var(--font-display);font-size:1.25rem;font-weight:500;letter-spacing:0.1em; }
+        .footer-links { display:flex;gap:2rem; }
+        .footer-links a { color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.85rem;transition:color 0.3s; }
+        .footer-links a:hover { color:var(--rose); }
+        .footer-copyright { color:rgba(255,255,255,0.4);font-size:0.8rem; }
+
+        @media (max-width:1024px) { .story-grid{grid-template-columns:1fr;} .team-grid{grid-template-columns:repeat(2,1fr);} .philosophy-grid{grid-template-columns:1fr;} nav{padding:1rem 5%;} .nav-links{display:none;} }
+        @media (max-width:768px) { .page-hero h1{font-size:2.5rem;} .footer-content{flex-direction:column;gap:1.5rem;text-align:center;} }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../" class="logo"><div class="logo-mark"><img src="https://api.iconify.design/lucide:sparkles.svg" alt=""></div><span class="logo-text">Lumiere</span></a>
+        <ul class="nav-links">
+            <li><a href="../treatments/">Treatments</a></li>
+            <li><a href="../about/" class="active">About</a></li>
+            <li><a href="../booking/">Book Now</a></li>
+        </ul>
+        <a href="../booking/" class="nav-cta">Book Now</a>
+    </nav>
+
+    <section class="page-hero">
+        <div class="section-label">Our Story</div>
+        <h1>About Lumiere</h1>
+        <p>Where science meets artistry to reveal your most radiant, confident self.</p>
+    </section>
+
+    <section class="story-section">
+        <div class="story-grid">
+            <div class="story-image"></div>
+            <div class="story-content">
+                <h2>Beauty is Our <em>Passion</em></h2>
+                <p>Founded in 2018 by Dr. Sarah Mitchell, Lumiere Aesthetics was born from a vision to create a sanctuary where clients could experience world-class skincare in an environment that feels like a luxury retreat.</p>
+                <p>After 15 years in dermatology, Dr. Mitchell saw a gap between clinical results and the spa experience. Lumiere bridges that divide -- delivering medically-backed treatments in a serene, beautifully designed studio.</p>
+                <p>Today, our team of licensed aestheticians and injection specialists serves hundreds of clients monthly, helping them achieve their skincare goals with personalized, results-driven treatment plans.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="section-header">
+            <div class="section-label">Meet Our Experts</div>
+            <h2>Our Practitioners</h2>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-photo" style="background-image:url('https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=500&q=80&auto=format&fit=crop')"></div>
+                <h4>Dr. Sarah Mitchell</h4>
+                <div class="role">Founder & Lead Aesthetician</div>
+                <p>Board-certified dermatologist with 15+ years of experience in medical aesthetics.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-photo" style="background-image:url('https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80&auto=format&fit=crop')"></div>
+                <h4>Emma Rodriguez</h4>
+                <div class="role">Senior Esthetician</div>
+                <p>Specializes in advanced facial treatments and chemical peels with 8 years of experience.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-photo" style="background-image:url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80&auto=format&fit=crop')"></div>
+                <h4>Jennifer Kim</h4>
+                <div class="role">Injection Specialist</div>
+                <p>Expert in Botox and dermal fillers, trained at the Allergan Medical Institute.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-photo" style="background-image:url('https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=500&q=80&auto=format&fit=crop')"></div>
+                <h4>Ashley Chen</h4>
+                <div class="role">Skincare Therapist</div>
+                <p>Certified laser technician specializing in skin resurfacing and pigmentation treatments.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="philosophy-section">
+        <h2>Our Philosophy</h2>
+        <div class="philosophy-grid">
+            <div class="phil-card">
+                <div class="phil-icon"><img src="https://api.iconify.design/lucide:heart.svg" alt=""></div>
+                <h3>Natural Beauty</h3>
+                <p>We enhance what's already there. Subtle, natural-looking results that let your true beauty shine through.</p>
+            </div>
+            <div class="phil-card">
+                <div class="phil-icon"><img src="https://api.iconify.design/lucide:microscope.svg" alt=""></div>
+                <h3>Science-Backed</h3>
+                <p>Every treatment is grounded in clinical research. We use only FDA-approved products and proven techniques.</p>
+            </div>
+            <div class="phil-card">
+                <div class="phil-icon"><img src="https://api.iconify.design/lucide:user.svg" alt=""></div>
+                <h3>Personalized Care</h3>
+                <p>No two skin types are alike. Every treatment plan is customized to your unique concerns and goals.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <a href="../" class="footer-logo"><div class="logo-mark"><img src="https://api.iconify.design/lucide:sparkles.svg" alt=""></div><span>Lumiere</span></a>
+            <div class="footer-links"><a href="../treatments/">Treatments</a><a href="../about/">About</a><a href="../booking/">Book Now</a></div>
+            <div class="footer-copyright">© 2024 Lumiere Aesthetics. All rights reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

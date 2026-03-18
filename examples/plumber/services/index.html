@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | FlowPro Plumbing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue: #1e3a5f; --blue-light: #2c5282; --blue-dark: #152a45;
+            --orange: #E85D04; --orange-light: #F48C06; --white: #ffffff;
+            --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-200: #e2e8f0;
+            --gray-600: #64748b; --gray-900: #0f172a;
+            --font-display: 'Oswald', sans-serif; --font-body: 'Inter', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background: var(--white); color: var(--gray-900); }
+
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0; background: var(--blue); color: var(--white); }
+        .nav-top {
+            background: var(--blue-dark); padding: 0.5rem 5rem;
+            display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem;
+        }
+        .nav-top-left { display: flex; align-items: center; gap: 2rem; }
+        .nav-top-item { display: flex; align-items: center; gap: 0.5rem; opacity: 0.9; }
+        .nav-top-item img { width: 14px; height: 14px; filter: invert(1); }
+        .emergency-badge {
+            background: var(--orange); color: var(--white); padding: 0.4rem 1rem;
+            font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .emergency-badge img { width: 14px; height: 14px; filter: invert(1); }
+        .nav-main {
+            padding: 1rem 5rem; display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--white); }
+        .logo-icon {
+            width: 48px; height: 48px; background: var(--orange); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .logo-icon img { width: 26px; height: 26px; filter: invert(1); }
+        .logo-text {
+            font-family: var(--font-display); font-size: 1.75rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.02em;
+        }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a {
+            color: rgba(255,255,255,0.9); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+            text-transform: uppercase; letter-spacing: 0.05em; transition: color 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+        .nav-cta {
+            background: var(--orange); color: var(--white); padding: 1rem 2rem;
+            font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
+            text-transform: uppercase; letter-spacing: 0.05em; border: none; cursor: pointer;
+            transition: all 0.3s; display: flex; align-items: center; gap: 0.5rem; text-decoration: none;
+        }
+        .nav-cta img { width: 18px; height: 18px; filter: invert(1); }
+        .nav-cta:hover { background: var(--orange-light); transform: translateY(-2px); }
+
+        .page-hero {
+            padding: 10rem 5rem 4rem; background: var(--gray-50); text-align: center;
+        }
+        .page-hero h1 {
+            font-family: var(--font-display); font-size: 3.5rem; text-transform: uppercase; margin-bottom: 1rem;
+        }
+        .page-hero h1 span { color: var(--orange); }
+        .page-hero p { color: var(--gray-600); font-size: 1.15rem; max-width: 600px; margin: 0 auto; line-height: 1.8; }
+
+        .services-section { padding: 5rem 5rem; max-width: 1200px; margin: 0 auto; }
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+        .service-card {
+            background: var(--gray-50); overflow: hidden; transition: all 0.4s;
+        }
+        .service-card:hover {
+            transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+        .service-image { height: 200px; background-size: cover; background-position: center; }
+        .service-content { padding: 1.5rem; }
+        .service-icon {
+            width: 50px; height: 50px; background: var(--blue); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1rem; margin-top: -3rem; position: relative;
+        }
+        .service-icon img { width: 24px; height: 24px; filter: invert(1); }
+        .service-card h3 {
+            font-family: var(--font-display); font-size: 1.35rem; text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+        .service-card p { color: var(--gray-600); line-height: 1.7; font-size: 0.95rem; margin-bottom: 1rem; }
+        .service-features { list-style: none; }
+        .service-features li {
+            display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0;
+            color: var(--gray-600); font-size: 0.9rem;
+        }
+        .service-features li img {
+            width: 16px; height: 16px;
+            filter: brightness(0) saturate(100%) invert(21%) sepia(74%) saturate(1054%) hue-rotate(191deg) brightness(94%) contrast(89%);
+        }
+
+        .cta-banner {
+            padding: 5rem 5rem; text-align: center; background: var(--orange); color: var(--white);
+        }
+        .cta-banner h2 {
+            font-family: var(--font-display); font-size: 2.75rem; text-transform: uppercase; margin-bottom: 1rem;
+        }
+        .cta-banner p { font-size: 1.15rem; opacity: 0.95; margin-bottom: 2rem; max-width: 550px; margin-left: auto; margin-right: auto; }
+        .cta-btn {
+            background: var(--blue); color: var(--white); padding: 1.25rem 2.5rem;
+            font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
+            text-transform: uppercase; letter-spacing: 0.05em; border: none; cursor: pointer;
+            transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none;
+        }
+        .cta-btn img { width: 20px; height: 20px; filter: invert(1); }
+        .cta-btn:hover { background: var(--blue-dark); transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+
+        footer {
+            padding: 4rem 5rem; background: var(--blue-dark); color: var(--white);
+        }
+        .footer-content { display: flex; justify-content: space-between; align-items: center; }
+        .footer-links { display: flex; gap: 2.5rem; }
+        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--orange); }
+        .footer-copyright { opacity: 0.6; font-size: 0.85rem; }
+
+        @media (max-width: 1200px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .page-hero { padding: 9rem 3rem 4rem; }
+        }
+        @media (max-width: 1024px) {
+            .nav-main { padding: 1rem 2rem; }
+            .nav-top { padding: 0.5rem 2rem; }
+            .nav-links { display: none; }
+        }
+        @media (max-width: 768px) {
+            .page-hero { padding: 8rem 1.5rem 3rem; }
+            .page-hero h1 { font-size: 2.5rem; }
+            .services-section { padding: 3rem 1.5rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .cta-banner { padding: 3rem 1.5rem; }
+            footer { padding: 3rem 1.5rem; }
+            .footer-content { flex-direction: column; gap: 2rem; text-align: center; }
+            .nav-top { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-top">
+            <div class="nav-top-left">
+                <div class="nav-top-item">
+                    <img src="https://api.iconify.design/lucide:map-pin.svg" alt="">
+                    Serving the Greater Metro Area
+                </div>
+                <div class="nav-top-item">
+                    <img src="https://api.iconify.design/lucide:mail.svg" alt="">
+                    info@flowproplumbing.com
+                </div>
+            </div>
+            <div class="emergency-badge">
+                <img src="https://api.iconify.design/lucide:alert-triangle.svg" alt="">
+                24/7 Emergency Service
+            </div>
+        </div>
+        <div class="nav-main">
+            <a href="../" class="logo">
+                <div class="logo-icon">
+                    <img src="https://api.iconify.design/lucide:wrench.svg" alt="">
+                </div>
+                <div class="logo-text">FlowPro</div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="../services/" class="active">Services</a></li>
+                <li><a href="../about/">About</a></li>
+                <li><a href="../gallery/">Our Work</a></li>
+                <li><a href="../contact/">Contact</a></li>
+            </ul>
+            <a href="tel:5551233569" class="nav-cta">
+                <img src="https://api.iconify.design/lucide:phone.svg" alt="">
+                (555) 123-FLOW
+            </a>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <h1>Our <span>Services</span></h1>
+        <p>From emergency repairs to complete remodels, our licensed plumbers handle every job with precision and professionalism. Available 24/7.</p>
+    </section>
+
+    <section class="services-section">
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=500&q=80&auto=format&fit=crop');"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:droplets.svg" alt="">
+                    </div>
+                    <h3>Drain Cleaning</h3>
+                    <p>Professional drain cleaning to restore full flow and prevent future clogs. We use state-of-the-art camera inspection and hydro-jetting technology.</p>
+                    <ul class="service-features">
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Kitchen & Bathroom Drains</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Main Sewer Line Cleaning</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Video Camera Inspection</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Hydro Jetting</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1581244277943-fe4a9c777189?w=500&q=80&auto=format&fit=crop');"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:flame.svg" alt="">
+                    </div>
+                    <h3>Water Heater</h3>
+                    <p>Full-service water heater solutions including installation, repair, and maintenance for traditional tank and tankless systems.</p>
+                    <ul class="service-features">
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Tank & Tankless Installation</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Repair & Troubleshooting</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Annual Maintenance</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Energy-Efficient Upgrades</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1513828583688-c52646db42da?w=500&q=80&auto=format&fit=crop');"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:pipette.svg" alt="">
+                    </div>
+                    <h3>Pipe Repair</h3>
+                    <p>Expert pipe repair and replacement for all types of plumbing. We fix leaks, bursts, and corrosion with minimal disruption to your home.</p>
+                    <ul class="service-features">
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Leak Detection & Repair</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Burst Pipe Emergency</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Copper & PEX Repiping</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Trenchless Repair</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=500&q=80&auto=format&fit=crop');"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:bath.svg" alt="">
+                    </div>
+                    <h3>Bathroom Remodel</h3>
+                    <p>Transform your bathroom with our complete remodeling services. From fixture upgrades to full renovations, we handle every detail.</p>
+                    <ul class="service-features">
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Fixture Installation</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Shower & Tub Conversion</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Toilet Replacement</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Full Bathroom Renovation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=500&q=80&auto=format&fit=crop');"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:construction.svg" alt="">
+                    </div>
+                    <h3>Sewer Line</h3>
+                    <p>Comprehensive sewer line services from inspection to repair and replacement. We use advanced trenchless technology to minimize yard damage.</p>
+                    <ul class="service-features">
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Sewer Camera Inspection</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Trenchless Sewer Repair</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Root Removal</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Sewer Line Replacement</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=500&q=80&auto=format&fit=crop');"></div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <img src="https://api.iconify.design/lucide:alert-triangle.svg" alt="">
+                    </div>
+                    <h3>Emergency Plumbing</h3>
+                    <p>Plumbing emergencies don't wait for business hours, and neither do we. Our team is available 24/7 with a 30-minute average response time.</p>
+                    <ul class="service-features">
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">24/7 Availability</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">30-Minute Response</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">Burst Pipes & Flooding</li>
+                        <li><img src="https://api.iconify.design/lucide:check.svg" alt="">No After-Hours Surcharge</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <h2>Need a Plumber Now?</h2>
+        <p>Our licensed professionals are standing by 24/7. Call for fast, reliable service with upfront pricing and no surprises.</p>
+        <a href="../contact/" class="cta-btn">
+            <img src="https://api.iconify.design/lucide:phone.svg" alt="">
+            Call (555) 123-FLOW
+        </a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <a href="../" class="logo">
+                <div class="logo-icon">
+                    <img src="https://api.iconify.design/lucide:wrench.svg" alt="">
+                </div>
+                <div class="logo-text">FlowPro</div>
+            </a>
+            <div class="footer-links">
+                <a href="../services/">Services</a>
+                <a href="../about/">About</a>
+                <a href="../gallery/">Our Work</a>
+                <a href="../contact/">Contact</a>
+            </div>
+            <div class="footer-copyright">&copy; 2024 FlowPro Plumbing. All rights reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>
