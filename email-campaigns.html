@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cold Outreach Email Campaigns - Advanced Marketing</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0a0a0a;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            color: #c9a962;
+            text-align: center;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 1.05rem;
+            margin-bottom: 48px;
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 56px;
+        }
+
+        .toc h2 {
+            color: #c9a962;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #222;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .toc a {
+            color: #ccc;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: block;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .toc a:hover {
+            background: #1a1a1a;
+            color: #c9a962;
+        }
+
+        .toc a .toc-num {
+            color: #c9a962;
+            font-weight: 700;
+            margin-right: 6px;
+            font-size: 0.85rem;
+        }
+
+        /* Industry Section */
+        .industry-section {
+            margin-bottom: 64px;
+            scroll-margin-top: 24px;
+        }
+
+        .industry-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #c9a962;
+        }
+
+        .industry-header h2 {
+            font-size: 1.6rem;
+            color: #fff;
+        }
+
+        .industry-header .industry-num {
+            background: #c9a962;
+            color: #0a0a0a;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        /* Email Card */
+        .email-card {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .email-card-header {
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .day-badge {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 14px;
+            border-radius: 20px;
+        }
+
+        .day-1 .day-badge {
+            background: rgba(201, 169, 98, 0.15);
+            color: #c9a962;
+        }
+
+        .day-7 .day-badge {
+            background: rgba(220, 80, 80, 0.15);
+            color: #e06060;
+        }
+
+        .day-label {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .email-meta {
+            padding: 20px 24px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .email-meta-row {
+            display: flex;
+            margin-bottom: 8px;
+        }
+
+        .email-meta-row:last-child { margin-bottom: 0; }
+
+        .email-meta-label {
+            color: #666;
+            font-size: 0.85rem;
+            width: 100px;
+            flex-shrink: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding-top: 2px;
+        }
+
+        .email-meta-value {
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .email-meta-value.preview {
+            color: #999;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .email-body-wrap {
+            position: relative;
+            padding: 24px;
+        }
+
+        .email-body {
+            background: #0d0d0d;
+            border: 1px solid #1a1a1a;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.88rem;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            color: #ccc;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 32px;
+            right: 32px;
+            background: #c9a962;
+            color: #0a0a0a;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+            z-index: 2;
+        }
+
+        .copy-btn:hover {
+            background: #dbb96f;
+            transform: translateY(-1px);
+        }
+
+        .copy-btn.copied {
+            background: #4caf50;
+            color: #fff;
+        }
+
+        .back-to-top {
+            display: inline-block;
+            color: #c9a962;
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-top: 12px;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+        .back-to-top:hover { opacity: 1; }
+
+        @media (max-width: 640px) {
+            h1 { font-size: 1.6rem; }
+            .toc-grid { grid-template-columns: 1fr; }
+            .container { padding: 24px 16px; }
+            .email-meta-row { flex-direction: column; gap: 2px; }
+            .email-meta-label { width: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cold Outreach Email Campaigns</h1>
+        <p class="subtitle">30 Emails &mdash; 2 per Industry &times; 15 Industries &mdash; Advanced Marketing</p>
+
+        <nav class="toc" id="toc">
+            <h2>Table of Contents</h2>
+            <div class="toc-grid">
+                <a href="#roofer"><span class="toc-num">01</span> Roofer</a>
+                <a href="#lawyer"><span class="toc-num">02</span> Lawyer</a>
+                <a href="#doctor"><span class="toc-num">03</span> Doctor</a>
+                <a href="#aesthetician"><span class="toc-num">04</span> Aesthetician</a>
+                <a href="#accountant"><span class="toc-num">05</span> Accountant</a>
+                <a href="#dentist"><span class="toc-num">06</span> Dentist</a>
+                <a href="#real-estate"><span class="toc-num">07</span> Real Estate Agent</a>
+                <a href="#plumber"><span class="toc-num">08</span> Plumber</a>
+                <a href="#hvac"><span class="toc-num">09</span> HVAC</a>
+                <a href="#personal-trainer"><span class="toc-num">10</span> Personal Trainer</a>
+                <a href="#restaurant"><span class="toc-num">11</span> Restaurant</a>
+                <a href="#wedding-photographer"><span class="toc-num">12</span> Wedding Photographer</a>
+                <a href="#auto-repair"><span class="toc-num">13</span> Auto Repair</a>
+                <a href="#chiropractor"><span class="toc-num">14</span> Chiropractor</a>
+                <a href="#financial-advisor"><span class="toc-num">15</span> Financial Advisor</a>
+            </div>
+        </nav>
+
+        <!-- =============================== -->
+        <!-- 1. ROOFER -->
+        <!-- =============================== -->
+        <section class="industry-section" id="roofer">
+            <div class="industry-header">
+                <div class="industry-num">1</div>
+                <h2>Roofer</h2>
+            </div>
+
+            <div class="email-card day-1">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 1</span>
+                    <span class="day-label">Missed Call Urgency</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">Tried calling your roofing company twice - no answer</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">I've got something time-sensitive about your storm season leads...</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+I tried calling your office twice today. No answer either time.
+
+I get it - you're probably on a roof right now. Storm season has you slammed. But here's the thing: if I couldn't get through, neither can the homeowner who just found hail damage and is Googling roofers right now.
+
+That call goes to the next company on the list. Every single time.
+
+We built an AI receptionist specifically for roofing companies. It picks up every call 24/7, qualifies the lead, and books the estimate on your calendar - even when you're three stories up.
+
+Take 2 minutes and see how it works:
+website.advancedmarketing.co/roofer
+
+Or just call me back: (855) 993-5893
+
+Ben
+Advanced Marketing</div>
+                </div>
+            </div>
+
+            <div class="email-card day-7">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 7</span>
+                    <span class="day-label">Pain Point Follow-Up</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">You're losing roofing jobs to the guy down the street</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">80% of callers won't leave a voicemail. They just call the next roofer.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Reached out last week. Still haven't connected.
+
+Let me be blunt: every time a homeowner calls your company and nobody picks up, they hang up and call the next roofer on Google. No voicemail. No callback. Gone.
+
+The data backs this up - 80% of callers won't leave a voicemail. They move on immediately.
+
+Now think about storm season. Insurance claims pouring in. Homeowners panicking about leaks. They need someone NOW. If your crew is on a job and your office line goes to voicemail, that $8,000-$15,000 roof replacement just walked to your competitor.
+
+You're probably spending money on Google Ads or SEO to get those calls in the first place. Losing them to a missed ring is burning cash.
+
+Here's what our roofing clients are doing differently: an AI voice receptionist that answers every single call, 24/7. It qualifies the lead, books the inspection, and texts you the details. No more lost jobs.
+
+See it in action here:
+website.advancedmarketing.co/roofer
+
+Or call me direct: (855) 993-5893
+
+Benjamin Boyce
+Founder - Advanced Marketing
+ben@advancedmarketing.co</div>
+                </div>
+            </div>
+            <a href="#toc" class="back-to-top">&uarr; Back to top</a>
+        </section>
+
+        <!-- =============================== -->
+        <!-- 2. LAWYER -->
+        <!-- =============================== -->
+        <section class="industry-section" id="lawyer">
+            <div class="industry-header">
+                <div class="industry-num">2</div>
+                <h2>Lawyer</h2>
+            </div>
+
+            <div class="email-card day-1">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 1</span>
+                    <span class="day-label">Missed Call Urgency</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">RE: Your law firm's Google listing</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">Called your office. Went to voicemail. That's exactly the problem.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Called your law office today. Voicemail.
+
+Here's why that matters: when someone needs a lawyer, they're usually in crisis. Car accident. Arrest. Divorce papers just got served. They're not leaving voicemails - they're calling the next attorney on the list.
+
+And you just lost a case worth thousands.
+
+We have an AI receptionist built for law firms that answers every call instantly, qualifies the lead, and books the consultation. It works 24/7 - nights, weekends, holidays.
+
+Your competitors who never miss a call are eating your lunch.
+
+See how it works: website.advancedmarketing.co/lawyer
+
+Call me back when you get a second: (855) 993-5893
+
+Ben
+Advanced Marketing</div>
+                </div>
+            </div>
+
+            <div class="email-card day-7">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 7</span>
+                    <span class="day-label">Pain Point Follow-Up</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">The #1 reason law firms lose clients before they ever walk in</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">It's not your reviews. It's not your fees. It's the phone.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Following up from last week. Haven't heard back.
+
+I want to share something that might change how you think about intake. The #1 reason law firms lose potential clients has nothing to do with reviews, reputation, or fees. It's unanswered phone calls.
+
+Here's the reality:
+- 80% of callers won't leave a voicemail. They call the next firm.
+- People seeking legal help are in crisis mode. They need to talk to someone NOW.
+- Google shows 10 law firms. If yours doesn't answer, you just funded your competitor's next case.
+- Your front desk is juggling current clients, filings, and walk-ins. They can't catch every call.
+
+Meanwhile, you're spending money on SEO, ads, and marketing to make that phone ring. Then nobody picks up. That's money in the trash.
+
+Our AI receptionist answers every call to your firm instantly. It screens for case type, captures details, and books the consultation. Works 24/7 including nights and weekends when most legal emergencies happen.
+
+See it in action:
+website.advancedmarketing.co/lawyer
+
+Or call: (855) 993-5893
+
+Benjamin Boyce
+Founder - Advanced Marketing
+ben@advancedmarketing.co</div>
+                </div>
+            </div>
+            <a href="#toc" class="back-to-top">&uarr; Back to top</a>
+        </section>
+
+        <!-- =============================== -->
+        <!-- 3. DOCTOR -->
+        <!-- =============================== -->
+        <section class="industry-section" id="doctor">
+            <div class="industry-header">
+                <div class="industry-num">3</div>
+                <h2>Doctor</h2>
+            </div>
+
+            <div class="email-card day-1">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 1</span>
+                    <span class="day-label">Missed Call Urgency</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">Quick question about your practice's phone lines</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">Tried to get through earlier. Busy signal.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Tried calling your practice today. Couldn't get through - your lines were busy.
+
+Which proves my point: if I can't reach you, your patients can't either. And when someone is sick, hurting, or needs an urgent appointment, they're not waiting on hold. They're calling the next doctor.
+
+Your front desk team is overwhelmed. They're checking in patients, handling insurance, and trying to answer the phone all at once. Calls slip through.
+
+We built an AI receptionist for medical practices that picks up every call instantly, schedules appointments, and routes urgent matters - 24/7. No hold times. No missed patients.
+
+Check it out: website.advancedmarketing.co/doctor
+
+Or call me: (855) 993-5893
+
+Ben
+Advanced Marketing</div>
+                </div>
+            </div>
+
+            <div class="email-card day-7">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 7</span>
+                    <span class="day-label">Pain Point Follow-Up</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">Your medical practice is leaking patients. Here's proof.</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">For every call that goes unanswered, that's a patient who chose someone else.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Reached out last week about your phone lines. Still hoping to connect.
+
+Here's what I know about medical practices: your front desk is a bottleneck. They're checking in patients, verifying insurance, handling paperwork - and somehow they're also supposed to answer every incoming call. It's impossible.
+
+The numbers are brutal:
+- 80% of callers who hit voicemail will NOT leave a message. They call the next practice.
+- New patient acquisition costs $200-$500 per patient through marketing. Missing that call wastes every dollar.
+- Patients calling about urgent symptoms need immediate response. Hold music doesn't cut it.
+- After-hours calls for sick kids, sudden pain, prescription issues - all going to voicemail.
+
+You're likely investing in Google Ads or local SEO to drive new patient calls. But if your staff can't pick up, that investment is going straight to the practice down the road.
+
+Our AI voice receptionist answers every call to your practice. It schedules appointments, handles basic patient questions, and flags urgent matters - all 24/7, including after hours and weekends.
+
+See how it works for medical practices:
+website.advancedmarketing.co/doctor
+
+Call me: (855) 993-5893
+
+Benjamin Boyce
+Founder - Advanced Marketing
+ben@advancedmarketing.co</div>
+                </div>
+            </div>
+            <a href="#toc" class="back-to-top">&uarr; Back to top</a>
+        </section>
+
+        <!-- =============================== -->
+        <!-- 4. AESTHETICIAN -->
+        <!-- =============================== -->
+        <section class="industry-section" id="aesthetician">
+            <div class="industry-header">
+                <div class="industry-num">4</div>
+                <h2>Aesthetician</h2>
+            </div>
+
+            <div class="email-card day-1">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 1</span>
+                    <span class="day-label">Missed Call Urgency</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">Missed call from Advanced Marketing - call me back?</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">You were probably with a client. That's exactly the issue.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Left you a message earlier. I know you were probably mid-facial or with a client, so you couldn't pick up.
+
+But that's the whole problem, right? You're hands-on with clients all day. When someone calls to book a Botox consultation or ask about your services, it goes to voicemail. And they don't wait. They book with the next aesthetician who answers.
+
+One missed call could be a $500+ client who was ready to book today.
+
+We have an AI receptionist that answers every call to your business, books appointments, and answers questions about your services - even while you're with clients.
+
+Take a look: website.advancedmarketing.co/aesthetician
+
+Or call me back: (855) 993-5893
+
+Ben
+Advanced Marketing</div>
+                </div>
+            </div>
+
+            <div class="email-card day-7">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 7</span>
+                    <span class="day-label">Pain Point Follow-Up</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">How many consultations did you lose this week?</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">If you missed even 3 calls, that's easily $1,500+ gone.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Sent you an email last week. Haven't heard back, so let me try a different angle.
+
+Quick math: How many calls did your business miss this week? Be honest. If you're doing facials, injectables, or consultations back to back, you're probably missing 5-10 calls a day. Maybe more.
+
+Here's why that's devastating:
+- 80% of people who get your voicemail will not leave a message. They'll call the next med spa.
+- Aesthetics clients are impulse buyers. They want to book NOW - not wait for a callback.
+- A new client interested in fillers, laser treatments, or a skincare package is worth $500-$2,000+ in the first visit alone.
+- You're paying for Instagram ads and Google to make your phone ring. Then nobody answers.
+
+The fix is simple. An AI receptionist that answers every call instantly, books the consultation, and captures the lead. It works 24/7 so you never miss another booking - even at midnight when someone is scrolling and decides to call.
+
+See how aesthetics businesses are using it:
+website.advancedmarketing.co/aesthetician
+
+Call me: (855) 993-5893
+
+Benjamin Boyce
+Founder - Advanced Marketing
+ben@advancedmarketing.co</div>
+                </div>
+            </div>
+            <a href="#toc" class="back-to-top">&uarr; Back to top</a>
+        </section>
+
+        <!-- =============================== -->
+        <!-- 5. ACCOUNTANT -->
+        <!-- =============================== -->
+        <section class="industry-section" id="accountant">
+            <div class="industry-header">
+                <div class="industry-num">5</div>
+                <h2>Accountant</h2>
+            </div>
+
+            <div class="email-card day-1">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 1</span>
+                    <span class="day-label">Missed Call Urgency</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">Called twice, no answer - this is time-sensitive</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">Tax season is about to bury your phone lines.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Tried your office twice today. No pickup.
+
+Let me guess - you're in the middle of tax season chaos. Back-to-back client meetings, deadline after deadline. Your phone is ringing off the hook and nobody can get to it.
+
+That's the problem. Every missed call during tax season is a new client looking for a CPA. They need someone NOW - April 15 isn't waiting. If you don't answer, the accountant down the street does.
+
+We built an AI phone receptionist that answers every call to your firm, qualifies the prospect, and books the consultation. Works around the clock, never takes a sick day.
+
+See it: website.advancedmarketing.co/accountant
+
+Call me back: (855) 993-5893
+
+Ben
+Advanced Marketing</div>
+                </div>
+            </div>
+
+            <div class="email-card day-7">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 7</span>
+                    <span class="day-label">Pain Point Follow-Up</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">Your accounting firm is losing new clients to voicemail</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">One missed call during tax season could be a $3,000/year client.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Following up from last week. I know you're swamped - which is exactly why I'm writing.
+
+Here's the math that should keep you up at night: during tax season, a single new client is worth $1,500-$5,000 in annual revenue. Many become lifetime clients. Now think about how many calls went to voicemail this week.
+
+The reality:
+- 80% of callers won't leave a voicemail. They call the next CPA firm immediately.
+- Business owners looking for an accountant need answers fast - quarterly deadlines don't wait.
+- Your staff is buried in returns, client questions, and IRS correspondence. The phone is an afterthought.
+- You're paying for marketing and a Google presence to attract these callers. Then you lose them at the finish line.
+
+This isn't a slow leak. During peak season, you could be losing 5-10 qualified prospects per week to unanswered calls. At $3,000 average client value, that's $15,000-$30,000 in lost annual revenue. Per week.
+
+Our AI receptionist answers every call, qualifies the lead, and books the consultation instantly. Tax season, after hours, weekends - it never stops working.
+
+See how accounting firms use it:
+website.advancedmarketing.co/accountant
+
+Call: (855) 993-5893
+
+Benjamin Boyce
+Founder - Advanced Marketing
+ben@advancedmarketing.co</div>
+                </div>
+            </div>
+            <a href="#toc" class="back-to-top">&uarr; Back to top</a>
+        </section>
+
+        <!-- =============================== -->
+        <!-- 6. DENTIST -->
+        <!-- =============================== -->
+        <section class="industry-section" id="dentist">
+            <div class="industry-header">
+                <div class="industry-num">6</div>
+                <h2>Dentist</h2>
+            </div>
+
+            <div class="email-card day-1">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 1</span>
+                    <span class="day-label">Missed Call Urgency</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">I tried calling your dental office - important</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">Your front desk put me on hold for 4 minutes. I hung up.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+I called your dental office earlier today. Got put on hold, then voicemail.
+
+Now imagine that was a patient with a cracked tooth. Severe pain. Needs to be seen TODAY. They're not going to sit on hold. They're going to hang up and Google "emergency dentist near me" and call the next one.
+
+That's a $1,000+ emergency visit gone. Plus every cleaning, filling, and crown for the next 20 years.
+
+Your front desk is juggling check-ins, insurance, and scheduling. They physically can't answer every call.
+
+Our AI receptionist can. Every call. Every time. It books the appointment and texts you the details.
+
+Take a look: website.advancedmarketing.co/dentist
+
+Or call me: (855) 993-5893
+
+Ben
+Advanced Marketing</div>
+                </div>
+            </div>
+
+            <div class="email-card day-7">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 7</span>
+                    <span class="day-label">Pain Point Follow-Up</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">The hidden cost of your dental practice's missed calls</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">One new patient is worth $10,000+ over their lifetime. How many did you miss?</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Sent you something last week. Wanted to follow up with some numbers.
+
+The average lifetime value of a dental patient is $10,000-$15,000. Cleanings, fillings, crowns, whitening, referrals. One patient is worth a small fortune.
+
+Now here's the problem:
+- 80% of callers who reach voicemail won't leave a message. They'll call another dentist.
+- Emergency dental patients are in pain. They need someone NOW. Hold music means goodbye.
+- Your front desk handles check-ins, insurance verification, treatment plans, and the phone. Something always slips.
+- Lunch hours, early mornings, after 5pm - your phones are dead but people are still Googling "dentist near me."
+
+Most dental practices spend $2,000-$5,000/month on marketing. Ads, SEO, mailers. All designed to make the phone ring. Then 30-40% of those calls go unanswered during busy hours.
+
+That's thousands of dollars in marketing spend generating leads you never even talk to.
+
+Our AI receptionist fixes this instantly. It answers every call, books appointments, handles emergency routing, and captures new patient info - 24/7.
+
+See how dental practices are using it:
+website.advancedmarketing.co/dentist
+
+Call me: (855) 993-5893
+
+Benjamin Boyce
+Founder - Advanced Marketing
+ben@advancedmarketing.co</div>
+                </div>
+            </div>
+            <a href="#toc" class="back-to-top">&uarr; Back to top</a>
+        </section>
+
+        <!-- =============================== -->
+        <!-- 7. REAL ESTATE AGENT -->
+        <!-- =============================== -->
+        <section class="industry-section" id="real-estate">
+            <div class="industry-header">
+                <div class="industry-num">7</div>
+                <h2>Real Estate Agent</h2>
+            </div>
+
+            <div class="email-card day-1">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 1</span>
+                    <span class="day-label">Missed Call Urgency</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">You keep missing my calls - this is about your leads</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">In real estate, 5 minutes is the difference between a commission and nothing.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+I've tried reaching you a couple times. No answer.
+
+You were probably at a showing or closing. But here's what worries me: if a buyer sees a listing they love and calls you, and you don't pick up, they're calling the next agent in 60 seconds. Real estate leads are the most time-sensitive leads in any industry.
+
+MIT research shows responding to a lead within 5 minutes makes you 100x more likely to connect. After 30 minutes? It's basically over.
+
+Our AI receptionist answers your calls instantly when you can't. It qualifies the buyer or seller, captures their info, and books the showing or consultation. You never miss a hot lead again.
+
+See it: website.advancedmarketing.co/real-estate
+
+Call me back: (855) 993-5893
+
+Ben
+Advanced Marketing</div>
+                </div>
+            </div>
+
+            <div class="email-card day-7">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 7</span>
+                    <span class="day-label">Pain Point Follow-Up</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">How many buyer leads did you lose to voicemail this month?</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">At $8,000-$15,000 per commission, even one hurts.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Haven't heard back, so I'll be direct.
+
+You operate in the most time-sensitive industry there is. A buyer who just found their dream home on Zillow wants to talk to an agent NOW. Not in an hour. Not when you're done with your showing. Now.
+
+The brutal facts:
+- 80% of callers won't leave a voicemail. They'll call the next agent on the page.
+- Speed-to-lead is everything. Responding after 5 minutes drops your conversion rate by 80%.
+- You're paying for Zillow leads, Realtor.com, Google Ads - all to make your phone ring. Then you miss the call at a showing.
+- Seller leads are even worse. A homeowner who wants to list is talking to 3 agents. The one who picks up first wins the listing.
+
+Every missed call in real estate is a potential $8,000-$15,000 commission gone. You only need to lose a few per month for it to be catastrophic.
+
+Our AI receptionist answers instantly when you can't. Qualifies buyer or seller. Captures budget, timeline, and location. Books the appointment. You get a text with all the details before your showing even ends.
+
+See how agents are using it:
+website.advancedmarketing.co/real-estate
+
+Call: (855) 993-5893
+
+Benjamin Boyce
+Founder - Advanced Marketing
+ben@advancedmarketing.co</div>
+                </div>
+            </div>
+            <a href="#toc" class="back-to-top">&uarr; Back to top</a>
+        </section>
+
+        <!-- =============================== -->
+        <!-- 8. PLUMBER -->
+        <!-- =============================== -->
+        <section class="industry-section" id="plumber">
+            <div class="industry-header">
+                <div class="industry-num">8</div>
+                <h2>Plumber</h2>
+            </div>
+
+            <div class="email-card day-1">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 1</span>
+                    <span class="day-label">Missed Call Urgency</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">Called your plumbing company - nobody picked up</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">If I was a homeowner with a burst pipe, I'd have already called your competitor.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Called your company today. No answer.
+
+Now picture this: it's 11pm, a homeowner has water pouring through their ceiling, and they call you. Voicemail. They're panicking. They call the next plumber. Then the next. Whoever answers first gets a $500-$2,000 emergency job.
+
+Plumbing emergencies don't wait for business hours. Burst pipes, backed-up sewage, water heater failures - these calls come at all hours. And your customers need someone NOW.
+
+Our AI receptionist answers your calls 24/7. Captures the emergency details. Books the service call. Texts you the info so you can dispatch.
+
+Never lose another emergency call: website.advancedmarketing.co/plumber
+
+Call me: (855) 993-5893
+
+Ben
+Advanced Marketing</div>
+                </div>
+            </div>
+
+            <div class="email-card day-7">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 7</span>
+                    <span class="day-label">Pain Point Follow-Up</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">Every missed call = a $1,500 plumbing job to your competitor</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">You can't answer the phone when you're under someone's sink.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Reached out last week. Haven't connected yet.
+
+I know why you're not picking up. You're literally under a sink, in a crawl space, or elbow-deep in a water heater install. You can't exactly answer the phone.
+
+But here's what's happening while you work:
+- Homeowners with emergencies are calling. Getting voicemail. Calling the next plumber.
+- 80% of callers won't leave a message. They need help NOW.
+- Weekend and after-hours calls - your highest-value jobs - are going completely unanswered.
+- You're paying for Google Local Services, HomeAdvisor, or SEO. Those leads are calling you. And dying on the vine.
+
+Plumbing is one of the most time-sensitive service businesses. A burst pipe, a clogged main line, a gas leak - these customers are calling through the list until someone picks up. The first to answer wins.
+
+Our AI receptionist answers every call, day or night. It captures the problem, the address, and the urgency level, then books the service call and texts you everything. Even at 2am on a Saturday.
+
+See how plumbing companies use it:
+website.advancedmarketing.co/plumber
+
+Call: (855) 993-5893
+
+Benjamin Boyce
+Founder - Advanced Marketing
+ben@advancedmarketing.co</div>
+                </div>
+            </div>
+            <a href="#toc" class="back-to-top">&uarr; Back to top</a>
+        </section>
+
+        <!-- =============================== -->
+        <!-- 9. HVAC -->
+        <!-- =============================== -->
+        <section class="industry-section" id="hvac">
+            <div class="industry-header">
+                <div class="industry-num">9</div>
+                <h2>HVAC</h2>
+            </div>
+
+            <div class="email-card day-1">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 1</span>
+                    <span class="day-label">Missed Call Urgency</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">RE: Your HVAC company's missed calls</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">It's only getting hotter. Your phone's about to explode.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Tried your HVAC company today. Went straight to voicemail.
+
+Here's what's coming: the first 95-degree day hits, and your phone will ring 50+ times. ACs crashing left and right. Families with no cooling. Businesses overheating. Every single one of them needs service TODAY.
+
+Your dispatcher can't handle that volume. Nobody can. And every call that goes to voicemail is a $300-$500 service call walking to the competition.
+
+Our AI receptionist handles unlimited simultaneous calls. It captures the issue, schedules the appointment, and texts your dispatch team. Nobody waits on hold. Nobody hears voicemail.
+
+Get ahead of it now: website.advancedmarketing.co/hvac
+
+Call me: (855) 993-5893
+
+Ben
+Advanced Marketing</div>
+                </div>
+            </div>
+
+            <div class="email-card day-7">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 7</span>
+                    <span class="day-label">Pain Point Follow-Up</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">Your HVAC company can't survive another peak season like this</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">Last summer, you probably lost $50K+ in missed calls alone.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Following up on my email from last week.
+
+Let me paint a picture you already know: Peak summer. Every AC in the neighborhood is dying. Your phone rings nonstop. Your team is out on calls. Your one office person is drowning. Calls stack up. Voicemails pile up. By the time you call back, they've already booked with someone else.
+
+Peak season reality:
+- 80% of callers who get voicemail won't leave one. They call the next HVAC company.
+- The first company to answer gets the job. Period.
+- AC emergencies in July/August can be worth $3,000-$10,000+ per unit replacement.
+- Your marketing spend doubles in summer. So does the cost of every missed call.
+- After-hours breakdowns (evenings, weekends) are your highest-margin work - and most likely to go unanswered.
+
+Winter is the same story with furnace failures. Heating goes out at midnight with kids in the house? They're calling until someone picks up.
+
+Our AI handles every call simultaneously. No hold times. No voicemail. It captures the issue, schedules the visit, and dispatches your team. Summer or winter, 3pm or 3am.
+
+See it work: website.advancedmarketing.co/hvac
+
+Call: (855) 993-5893
+
+Benjamin Boyce
+Founder - Advanced Marketing
+ben@advancedmarketing.co</div>
+                </div>
+            </div>
+            <a href="#toc" class="back-to-top">&uarr; Back to top</a>
+        </section>
+
+        <!-- =============================== -->
+        <!-- 10. PERSONAL TRAINER -->
+        <!-- =============================== -->
+        <section class="industry-section" id="personal-trainer">
+            <div class="industry-header">
+                <div class="industry-num">10</div>
+                <h2>Personal Trainer</h2>
+            </div>
+
+            <div class="email-card day-1">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 1</span>
+                    <span class="day-label">Missed Call Urgency</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">Tried reaching you between sessions - quick question</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">Someone who's finally motivated to get in shape just called you. Did you answer?</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Tried calling you earlier. I figured you were mid-session with a client, which is exactly the point I want to make.
+
+When someone finally gets the motivation to call a personal trainer, that window is small. They're fired up RIGHT NOW. If they call and you don't answer, that motivation fades. They tell themselves "I'll call back later." They never do. Or worse, they call someone else.
+
+You're literally too busy training to answer the calls that keep your business full.
+
+Our AI receptionist answers for you. It books the consultation, captures what their goals are, and schedules it on your calendar. Even when you're mid-set with a client.
+
+See it: website.advancedmarketing.co/personal-trainer
+
+Call me back: (855) 993-5893
+
+Ben
+Advanced Marketing</div>
+                </div>
+            </div>
+
+            <div class="email-card day-7">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 7</span>
+                    <span class="day-label">Pain Point Follow-Up</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">You're losing clients to trainers who just answer the phone</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">Motivation is fleeting. If you don't capture it immediately, it's gone.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Still hoping to connect from my email last week.
+
+Here's something you probably already feel: your schedule is packed back-to-back with sessions. That's great for today's revenue. But it's killing tomorrow's.
+
+Why? Because while you're training clients, new prospects are calling and nobody's there. And here's the thing about fitness leads:
+
+- They're emotional buyers. They just saw themselves in a mirror, got a bad health report, or made a resolution. That motivation has a shelf life of hours, not days.
+- 80% won't leave a voicemail. The moment passes, they move on.
+- January, spring break, summer - your peak lead seasons are also your busiest training seasons. Impossible to answer every call.
+- You don't have a front desk or receptionist. It's just you.
+
+Every consultation you don't book is a client worth $200-$500/month in recurring revenue. A few missed calls per week is $10K-$25K in lost annual revenue.
+
+Our AI receptionist answers every call, books the free consultation, captures their fitness goals, and adds it to your calendar. Works 24/7 - even when someone gets motivated at midnight.
+
+Check it out: website.advancedmarketing.co/personal-trainer
+
+Call: (855) 993-5893
+
+Benjamin Boyce
+Founder - Advanced Marketing
+ben@advancedmarketing.co</div>
+                </div>
+            </div>
+            <a href="#toc" class="back-to-top">&uarr; Back to top</a>
+        </section>
+
+        <!-- =============================== -->
+        <!-- 11. RESTAURANT -->
+        <!-- =============================== -->
+        <section class="industry-section" id="restaurant">
+            <div class="industry-header">
+                <div class="industry-num">11</div>
+                <h2>Restaurant</h2>
+            </div>
+
+            <div class="email-card day-1">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 1</span>
+                    <span class="day-label">Missed Call Urgency</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">Tried calling your restaurant during the lunch rush</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">If a party of 12 just called for a reservation, would anyone have answered?</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Called your restaurant earlier. Ring ring ring. Nobody picked up.
+
+Your staff was probably slammed - running food, taking orders, handling the line. I get it. But what if that call was a party of 12 wanting to book for Saturday night? Or a corporate catering inquiry worth $2,000+?
+
+Those callers aren't leaving voicemails. They're opening Google and calling the next restaurant.
+
+Our AI receptionist handles calls during your busiest rushes. It books reservations, answers menu questions, takes catering inquiries, and routes urgent calls to you. All without pulling your staff off the floor.
+
+Take a look: website.advancedmarketing.co/restaurant
+
+Call me: (855) 993-5893
+
+Ben
+Advanced Marketing</div>
+                </div>
+            </div>
+
+            <div class="email-card day-7">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 7</span>
+                    <span class="day-label">Pain Point Follow-Up</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">Empty tables on a Friday night? This might be why.</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">Your phone rang. Nobody answered. That reservation went to the place across the street.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Following up from last week.
+
+Restaurant owners always tell me the same thing: "We're too busy to answer the phone during service." I believe it. Your team is handling tables, tickets, and the kitchen. Nobody's standing by the phone.
+
+But here's what you're losing:
+- Reservation calls during peak hours go unanswered. Those diners book elsewhere.
+- Catering inquiries worth $1,000-$5,000+ go to voicemail. They call the next option.
+- 80% of callers won't leave a message. They want to book NOW, not wait for a callback.
+- Large party reservations - your highest-revenue tables - often require a call. If nobody answers, they go somewhere else.
+- After-hours calls for next-day reservations and events get completely missed.
+
+You're spending money on Yelp, Instagram, Google - all driving people to pick up the phone and call you. Then your staff is too busy to answer.
+
+Our AI receptionist handles every call during service and after hours. Books reservations, takes catering details, answers hours/menu questions, and handles large party requests. Your staff stays on the floor.
+
+See it in action: website.advancedmarketing.co/restaurant
+
+Call: (855) 993-5893
+
+Benjamin Boyce
+Founder - Advanced Marketing
+ben@advancedmarketing.co</div>
+                </div>
+            </div>
+            <a href="#toc" class="back-to-top">&uarr; Back to top</a>
+        </section>
+
+        <!-- =============================== -->
+        <!-- 12. WEDDING PHOTOGRAPHER -->
+        <!-- =============================== -->
+        <section class="industry-section" id="wedding-photographer">
+            <div class="industry-header">
+                <div class="industry-num">12</div>
+                <h2>Wedding Photographer</h2>
+            </div>
+
+            <div class="email-card day-1">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 1</span>
+                    <span class="day-label">Missed Call Urgency</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">Missed call - this is about your bookings</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">An engaged couple just called you. You were at a shoot. They already booked someone else.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Tried calling you. No answer - I'm guessing you were at a shoot or editing.
+
+Here's what's scary about that: engaged couples move FAST. When they start shopping for a photographer, they call 3-5 people in one sitting. The first one who picks up, builds a connection, and sounds excited to shoot their wedding? Booked.
+
+The ones who don't answer? Not even a callback matters. They've already put down a deposit with someone else.
+
+A single wedding booking is worth $3,000-$10,000+. And you missed it because you were behind a camera.
+
+Our AI receptionist answers your calls when you can't. It engages the couple, captures their wedding date and details, and books the consultation. You never miss a booking opportunity again.
+
+See it: website.advancedmarketing.co/wedding-photographer
+
+Call me: (855) 993-5893
+
+Ben
+Advanced Marketing</div>
+                </div>
+            </div>
+
+            <div class="email-card day-7">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 7</span>
+                    <span class="day-label">Pain Point Follow-Up</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">Engaged couples aren't waiting for your callback</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">They called 4 photographers. The one who answered got a $5,000 deposit.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Following up from last week.
+
+Wedding photography is one of the most competitive local businesses. Couples have dozens of options and they narrow it down fast. Here's how the decision usually goes:
+
+They get engaged. They start Googling. They pick 3-5 photographers. They call them all in one afternoon. The first one who answers, sounds passionate, and can talk about their date? That's who gets the deposit.
+
+The reality you're living:
+- You're at shoots every weekend. You can't answer the phone.
+- Weekday evenings (when couples are planning together) are prime calling hours - and you're editing.
+- 80% of callers won't leave a voicemail. They move to the next photographer on their list.
+- Each missed booking is $3,000-$10,000+ in revenue. Just one or two per season is devastating.
+- Wedding season = your busiest shooting season = your worst time for answering calls. The cruel irony.
+
+You're investing in The Knot, Instagram, SEO, and referrals to get those calls. Then you can't answer because you're doing the work.
+
+Our AI receptionist answers every inquiry call. It asks about their date, venue, style preferences, and budget. Books the consultation. You follow up with all the info already captured.
+
+Check it out: website.advancedmarketing.co/wedding-photographer
+
+Call: (855) 993-5893
+
+Benjamin Boyce
+Founder - Advanced Marketing
+ben@advancedmarketing.co</div>
+                </div>
+            </div>
+            <a href="#toc" class="back-to-top">&uarr; Back to top</a>
+        </section>
+
+        <!-- =============================== -->
+        <!-- 13. AUTO REPAIR -->
+        <!-- =============================== -->
+        <section class="industry-section" id="auto-repair">
+            <div class="industry-header">
+                <div class="industry-num">13</div>
+                <h2>Auto Repair</h2>
+            </div>
+
+            <div class="email-card day-1">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 1</span>
+                    <span class="day-label">Missed Call Urgency</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">Called your shop - went straight to the back</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">If a car just broke down on the highway, they need your shop to answer. Right now.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Called your shop earlier. Nobody picked up.
+
+You were probably under a hood or talking to a customer at the counter. That's the reality of running an auto repair shop - everyone's busy.
+
+But someone's car just died. They're on the side of the road Googling "auto repair near me." They call you. No answer. They call the next shop. Boom - a $800 repair job just drove to your competitor.
+
+Or someone needs a brake quote. Or their check engine light is on. They're not leaving voicemails. They're calling until someone picks up.
+
+Our AI receptionist answers every call, gets the vehicle info and problem, and books the appointment. Even when your whole team is in the bays.
+
+Check it out: website.advancedmarketing.co/auto-repair
+
+Call me: (855) 993-5893
+
+Ben
+Advanced Marketing</div>
+                </div>
+            </div>
+
+            <div class="email-card day-7">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 7</span>
+                    <span class="day-label">Pain Point Follow-Up</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">Your auto shop's phone is costing you more than you think</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">Breakdown calls, quote requests, tow-ins - all going to voicemail while your team works.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Sent you something last week. Wanted to circle back.
+
+Auto repair shops have a unique problem: your most skilled employees are your mechanics, and they can't answer the phone. Your service writer is juggling walk-ins, write-ups, and parts ordering. The phone is the thing that suffers.
+
+Here's the damage:
+- 80% of callers won't leave a voicemail. They'll call the next shop on Google.
+- Breakdown/emergency calls are your highest-ticket work ($500-$2,000+) and the most time-sensitive. Those callers need an answer in seconds.
+- Quote requests are comparison shoppers. First shop to answer and give a number wins.
+- Regular maintenance leads (oil changes, brakes, tires) turn into lifetime customers worth thousands per year.
+- You're paying for Google Ads or local SEO to drive these calls. Unanswered calls = wasted ad spend.
+
+Your bays could be fuller. Your revenue could be higher. The calls are coming in - they're just not getting answered.
+
+Our AI receptionist picks up every call. It captures the vehicle make, model, and year. Gets the problem description. Books the drop-off appointment. Provides basic quotes if you set them up. Works 24/7 for after-hours breakdowns.
+
+See how shops are using it:
+website.advancedmarketing.co/auto-repair
+
+Call: (855) 993-5893
+
+Benjamin Boyce
+Founder - Advanced Marketing
+ben@advancedmarketing.co</div>
+                </div>
+            </div>
+            <a href="#toc" class="back-to-top">&uarr; Back to top</a>
+        </section>
+
+        <!-- =============================== -->
+        <!-- 14. CHIROPRACTOR -->
+        <!-- =============================== -->
+        <section class="industry-section" id="chiropractor">
+            <div class="industry-header">
+                <div class="industry-num">14</div>
+                <h2>Chiropractor</h2>
+            </div>
+
+            <div class="email-card day-1">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 1</span>
+                    <span class="day-label">Missed Call Urgency</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">Called your chiropractic office - need to talk</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">Someone in pain just called you. Your phone went to voicemail. They called the next chiropractor.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+I called your office earlier. Couldn't get through.
+
+Here's why that matters more than you think: when someone's back goes out, or they wake up with a pinched nerve, or they can barely turn their neck - they need relief NOW. They're in pain. They're desperate. They Google "chiropractor near me" and start calling.
+
+First office that picks up and says "we can see you today"? That's where they're going.
+
+If your phone goes to voicemail, they're not waiting. They can't wait. The pain is making them call the next one immediately.
+
+Our AI receptionist answers every call and books the appointment on the spot. Pain patients get an answer in seconds, not hours.
+
+See it work: website.advancedmarketing.co/chiropractor
+
+Call me back: (855) 993-5893
+
+Ben
+Advanced Marketing</div>
+                </div>
+            </div>
+
+            <div class="email-card day-7">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 7</span>
+                    <span class="day-label">Pain Point Follow-Up</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">Patients in pain won't wait for your callback</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">By the time you call back, they're already on someone else's table.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Following up from last week. This is worth 2 minutes of your time.
+
+Chiropractic has a unique advantage: your patients are in active pain. They're not casually browsing. They NEED relief. They're highly motivated to book right now.
+
+But that same urgency is your biggest vulnerability:
+- A patient in pain calls and gets voicemail. They can't wait. They call the next chiropractor.
+- 80% of first-time callers won't leave a message. They're too uncomfortable to wait for a callback.
+- You're adjusting patients back-to-back all day. Your front desk is doing intake, insurance, and checkout. The phone gets missed.
+- After-hours calls from people who threw out their back at the gym, at work, or at home - all going unanswered.
+- A new chiropractic patient is worth $1,500-$4,000+ in treatment plans. That's a lot to lose to a voicemail.
+
+You're spending money on marketing to be at the top of Google when someone searches "chiropractor near me." That investment pays off only if someone answers the phone.
+
+Our AI receptionist answers instantly, captures the patient's pain issue, and books the appointment. It works 24/7, handles multiple calls at once, and never puts anyone on hold.
+
+See how chiropractors use it:
+website.advancedmarketing.co/chiropractor
+
+Call: (855) 993-5893
+
+Benjamin Boyce
+Founder - Advanced Marketing
+ben@advancedmarketing.co</div>
+                </div>
+            </div>
+            <a href="#toc" class="back-to-top">&uarr; Back to top</a>
+        </section>
+
+        <!-- =============================== -->
+        <!-- 15. FINANCIAL ADVISOR -->
+        <!-- =============================== -->
+        <section class="industry-section" id="financial-advisor">
+            <div class="industry-header">
+                <div class="industry-num">15</div>
+                <h2>Financial Advisor</h2>
+            </div>
+
+            <div class="email-card day-1">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 1</span>
+                    <span class="day-label">Missed Call Urgency</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">I've been trying to reach your office - it's about your client pipeline</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">A high-net-worth prospect just called. You missed it.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Tried reaching your office today. No luck.
+
+Let me ask you something: when a high-net-worth individual decides they need a financial advisor, how many do they call? Usually 2-3. And they're meeting with the first one who picks up and sounds competent.
+
+These aren't tire-kicker leads. These are people with $500K+ in assets who are ready to have a conversation about their money. They don't leave voicemails. They call the next advisor.
+
+You were probably in a client meeting. I respect that. But every call you miss could be a client worth $5,000-$15,000+ per year in management fees. For the life of the relationship.
+
+Our AI receptionist answers, qualifies the prospect, and books the consultation. It works while you're in meetings.
+
+See it: website.advancedmarketing.co/financial-advisor
+
+Call me: (855) 993-5893
+
+Ben
+Advanced Marketing</div>
+                </div>
+            </div>
+
+            <div class="email-card day-7">
+                <div class="email-card-header">
+                    <span class="day-badge">Day 7</span>
+                    <span class="day-label">Pain Point Follow-Up</span>
+                </div>
+                <div class="email-meta">
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Subject</span>
+                        <span class="email-meta-value">The most expensive phone call you never answered</span>
+                    </div>
+                    <div class="email-meta-row">
+                        <span class="email-meta-label">Preview</span>
+                        <span class="email-meta-value preview">One missed call from a qualified prospect could be $200K+ in AUM. Gone.</span>
+                    </div>
+                </div>
+                <div class="email-body-wrap">
+                    <button class="copy-btn" onclick="copyEmail(this)">Copy</button>
+                    <div class="email-body">Hey,
+
+Haven't heard back from my email last week. I want to share something important.
+
+Financial advisory is the highest-value-per-call business I work with. A single qualified prospect could represent $500K-$2M+ in assets under management. At 1% AUM, that's $5,000-$20,000 in annual recurring revenue. For decades.
+
+Now think about what's happening with your phone:
+- You're in client meetings most of the day. Calls go to voicemail.
+- 80% of high-value callers won't leave a message. They'll call the next advisor on Google.
+- Prospects shopping for advisors are typically talking to 2-3 firms. The first one to engage wins the relationship.
+- Referral calls from existing clients' friends and family - your warmest leads - go unanswered during meetings.
+- After-hours calls from executives and business owners (who can only call after their own workday) are missed entirely.
+
+You're investing in marketing, seminars, and SEO to attract these prospects. You only need one missed $1M AUM prospect per quarter for the math to be catastrophic.
+
+Our AI receptionist answers every call, qualifies the prospect's assets and goals, and books the consultation. It handles your phones 24/7 with the professionalism your high-value prospects expect.
+
+See how advisors are using it:
+website.advancedmarketing.co/financial-advisor
+
+Call: (855) 993-5893
+
+Benjamin Boyce
+Founder - Advanced Marketing
+ben@advancedmarketing.co</div>
+                </div>
+            </div>
+            <a href="#toc" class="back-to-top">&uarr; Back to top</a>
+        </section>
+
+    </div>
+
+    <script>
+        function copyEmail(btn) {
+            const emailBody = btn.parentElement.querySelector('.email-body');
+            const text = emailBody.textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                btn.textContent = 'Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = 'Copy';
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(() => {
+                // Fallback for older browsers
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                btn.textContent = 'Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = 'Copy';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Smooth scroll for TOC links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

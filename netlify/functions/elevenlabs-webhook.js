@@ -5,6 +5,26 @@ const GHL_NEW_LEAD_STAGE = "88d86bfe-25fc-457e-bb94-098867ff4519";
 const GHL_API_BASE = "https://services.leadconnectorhq.com";
 const CLICKUP_API_TOKEN = "pk_306728756_PAMBIWTJU040ZANKZR4H1ZWCEOS2GUSC";
 const CLICKUP_CHAT_VIEW = "7-90182459032-8";
+const RESEND_API_KEY = "re_TqppzRWt_LdZL9X1dzPPB4bpS4riMeNHV";
+
+// Map industry names to URL slugs for demo pages
+const INDUSTRY_SLUG_MAP = {
+  "Roofer": "roofer",
+  "Lawyer": "lawyer",
+  "Doctor": "doctor",
+  "Aesthetician": "aesthetician",
+  "Accountant": "accountant",
+  "Dentist": "dentist",
+  "Real Estate": "real-estate",
+  "Plumber": "plumber",
+  "HVAC": "hvac",
+  "Personal Trainer": "personal-trainer",
+  "Restaurant": "restaurant",
+  "Wedding Photographer": "wedding-photographer",
+  "Auto Repair": "auto-repair",
+  "Chiropractor": "chiropractor",
+  "Financial Advisor": "financial-advisor",
+};
 
 // Map agent IDs to their industry/page for tracking
 const AGENT_INDUSTRY_MAP = {
@@ -97,6 +117,16 @@ exports.handler = async (event) => {
       if (fullNotes) {
         await updateContactNotes(contactId, fullNotes);
         console.log("Contact notes updated with call data");
+      }
+    }
+
+    // Send post-call demo link email
+    if (conversationData.email && conversationData.industry) {
+      try {
+        await sendDemoEmail(conversationData);
+        console.log("Demo email sent to:", conversationData.email);
+      } catch (emailErr) {
+        console.error("Demo email failed (non-blocking):", emailErr.message);
       }
     }
 
@@ -358,6 +388,61 @@ async function updateContactNotes(contactId, newNotes) {
   } catch (error) {
     console.error("Error adding contact note:", error);
   }
+}
+
+async function sendDemoEmail(data) {
+  const slug = INDUSTRY_SLUG_MAP[data.industry];
+  const demoUrl = slug
+    ? `https://website.advancedmarketing.co/${slug}`
+    : "https://website.advancedmarketing.co";
+  const firstName = data.firstName || "there";
+  const industry = data.industry || "your industry";
+
+  const html = `
+<div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0a0a0a; border-radius: 12px; overflow: hidden;">
+  <div style="background: linear-gradient(135deg, #c9a962, #a88c4a); padding: 32px 40px;">
+    <h1 style="color: #0a0a0a; margin: 0; font-size: 24px; font-weight: 700;">Advanced Marketing</h1>
+  </div>
+  <div style="padding: 40px; color: #f5f3ef;">
+    <p style="font-size: 18px; margin-top: 0;">Hey ${firstName},</p>
+    <p style="font-size: 16px; line-height: 1.6; color: #ccc;">Thanks for chatting with our AI assistant. As promised, here's your personalized demo page showing exactly what we build for <strong style="color: #c9a962;">${industry}</strong> businesses:</p>
+    <div style="text-align: center; margin: 32px 0;">
+      <a href="${demoUrl}" style="display: inline-block; background: linear-gradient(135deg, #c9a962, #a88c4a); color: #0a0a0a; text-decoration: none; padding: 16px 40px; border-radius: 50px; font-weight: 700; font-size: 16px; letter-spacing: 0.5px;">See Your Demo Page</a>
+    </div>
+    <p style="font-size: 16px; line-height: 1.6; color: #ccc;">On this page you'll see:</p>
+    <ul style="font-size: 15px; line-height: 1.8; color: #ccc; padding-left: 20px;">
+      <li>A professional website designed specifically for ${industry} businesses</li>
+      <li>Live AI voice agents you can talk to right now</li>
+      <li>Lead capture and booking systems in action</li>
+      <li>How we turn website visitors into booked appointments</li>
+    </ul>
+    <p style="font-size: 16px; line-height: 1.6; color: #ccc;">Want to see how this would work for your business specifically? Book a strategy call and we'll map it out:</p>
+    <div style="text-align: center; margin: 32px 0;">
+      <a href="https://advancedmarketing.co/#contact" style="display: inline-block; background: transparent; color: #c9a962; text-decoration: none; padding: 14px 36px; border-radius: 50px; font-weight: 700; font-size: 15px; border: 2px solid #c9a962;">Book a Strategy Call</a>
+    </div>
+    <p style="font-size: 14px; color: #888; margin-top: 32px;">— Benjamin Boyce<br>Founder, Advanced Marketing<br>(855) 993-5893 | ben@advancedmarketing.co</p>
+  </div>
+</div>`;
+
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: "Advanced Marketing <noreply@advancedmarketing.co>",
+      to: [data.email],
+      subject: `${firstName}, here's your ${industry} demo — Advanced Marketing`,
+      html: html,
+    }),
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Resend failed: ${res.status} ${errText}`);
+  }
+  return res.json();
 }
 
 async function notifyClickUp(message) {
